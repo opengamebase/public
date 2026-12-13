@@ -59,12 +59,12 @@ These are machine-verified contract counts, not marketing estimates. They come f
 | MCP tools (§7.1) | 7 | 7 | **7/7**, all with input/output schemas |
 | Protocol assertions (§7.0) | — | — | **17/17** · MCP `2026-07-28` |
 | Analytics boundary | — | — | **9/9** · zero L1 violations |
-| Database schema | v6.1: 40 PG tables + 1 partition; plus 1 registered L2 extension `source_probes` (pending v6.2) | 40 + 1 + 1 registered | **aligned** (spec 40, migrations 41, unregistered extra 0) |
+| Database schema | v6.4: 40 PG tables + the first-class `addons` table (41 listed), 1 partition; plus 2 registered L2 extensions `source_probes`, `agent_grants` | 41 listed + 2 registered L2 | **aligned** (spec 41, migrations 43, unregistered extra 0) |
 | Enum parity | 25 PG enum names | 25 Python `StrEnum` classes | **25/25** · 36 mapped columns · 10/10 ORM checks |
 | Third-party audit regressions | — | — | **12/12** locked |
 | Contract-layer checks | — | — | `python tools/verify_spec.py` and `python scripts/check_agent_layer.py --snapshot` report from the actual run |
 
-The eight-section result is recorded in the committed `tools/alignment_report.json`; the strict run itself lives in the engineering mother copy (a registered L2 table extension does not rewrite the specification as 41 tables). **Read this precisely:** this is a *static contract result*. It does not start Docker / PostgreSQL / Redis / Meilisearch or prove the complete service end-to-end. The current engineering environment has some backend dependencies and a verified local MCP stdio path, but the full service has not passed runtime acceptance; static alignment does not mean it boots or is hosted.
+The eight-section result is recorded in the committed `tools/alignment_report.json`; the strict run itself lives in the engineering mother copy (registered L2 extensions are counted separately and are not unregistered extra tables). **Read this precisely:** this is a *static contract result*. It does not start Docker / PostgreSQL / Redis / Meilisearch or prove the complete service end-to-end. The current engineering environment has some backend dependencies and a verified local MCP stdio path, but the full service has not passed runtime acceptance; static alignment does not mean it boots or is hosted.
 
 ## Architecture
 
@@ -106,11 +106,11 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 | MIT for code, CC BY-SA 4.0 for documentation; no obfuscation, anti-scraping or hidden interfaces | `LICENSE`, `docs/LICENSE-DOCS` |
 | Fork, mirror and self-host are first-class; signed `ogb-archive` export, `ogbctl` CLI and mirror semantics are in the contract | §20, §22 |
 | No vendor lock-in: a versioned, signed export keeps the catalog and any derived instance portable | §20, §22 |
-| Within the scope of v6.2: no checkout, billing or recurring-charge implementation, no paid placement or sponsored ranking, no paywall on core access; limits apply only to abuse quotas and sandbox compute | §1 note 8, §17.6, §18.9, §21.7 |
+| Within the scope of v6.4: no checkout, billing or recurring-charge implementation, no paid placement or sponsored ranking, no paywall on core access; limits apply only to abuse quotas and sandbox compute | §1 note 8, §17.6, §18.9, §21.7 |
 | The specification, the reference implementation and open content stay **permanently open source** under MIT / CC BY-SA 4.0 — forkable, self-hostable and exportable regardless of any future service. The reference implementation is not part of this repository | §1 note 11, `LICENSE`, `docs/LICENSE-DOCS` |
 | No promotion of unimplemented capabilities — publish status instead of promises | §17.6, V3-21 |
 
-> **Scope note.** The constraints above describe **specification v6.2**. They are engineering scope, not a declaration of the project's long-term direction, and equally not a "never commercial" promise. Any change belongs in a formal, public specification revision. What v6.2 does commit to is the open core: the published specification and open content stay permanently open source.
+> **Scope note.** The constraints above describe **specification v6.4**. They are engineering scope, not a declaration of the project's long-term direction, and equally not a "never commercial" promise. Any change belongs in a formal, public specification revision. What v6.4 does commit to is the open core: the published specification and open content stay permanently open source.
 
 > **Publication scope (adopted; carried out 2026-12-13).** On 2026-11-29 the owner recorded decision `OGB-DR-2026-11-29-01`: a contracts-first publication boundary. That decision was carried out on 2026-12-13 by publishing the generated Tier A snapshot as `opengamebase/public`; the engineering mother copy stays private. The conflict between that decision and the prior v6.1 reading notes was resolved by adopting v6.2 on 2026-12-05 (see reading notes 10–11 of the v6.2 body); the specification is now v6.4 (adopted 2026-12-13). We do not describe the decision as having been in force before 2026-12-13. See [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md).
 
@@ -195,7 +195,7 @@ content policies, and a scored risk register. These are engineering and operatio
 > and open content stay permanently open source. Decision
 > `OGB-DR-2026-11-29-01` (contracts-first publication) was carried out on 2026-12-13 through `opengamebase/public`;
 > see `docs/RELEASE_SCOPE_ERRATUM.md` and the v6.2 adoption record
-> `docs/SPEC_V6.2_DRAFT.md`. Statements about v6.2 scope
+> `docs/SPEC_V6.2_DRAFT.md`. Statements about v6.4 scope
 > are not a long-term direction pledge either way.
 
 ## Contributing
