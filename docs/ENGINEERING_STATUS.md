@@ -1,5 +1,11 @@
 **OpenGameBase · Engineering Status & Verification** (archived document)
 
+> **Status note (2026-12-13).** The repository was published as `opengamebase/public` on
+> 2026-12-13, which supersedes the 2026-11-30 note below that says the official repository must
+> stay private. The enum counts in the body (23/23/23) are the state recorded at that time; the
+> current contract layer reports 25 enums (`machine/contracts/contract-summary.json`). The body
+> is kept verbatim as an archived document.
+
 > **Note (2026-11-29):** This is the former repository `README.md`, preserved verbatim except for the two relative link paths adjusted to its new location. It is maintained in Chinese and documents the engineering/contract-alignment status, validation commands and known limitations. The repository introduction is now a bilingual marketing page: [README.md](../README.md) (English, canonical) and [README.zh-CN.md](../README.zh-CN.md) (简体中文). All status claims here remain the authoritative technical detail behind the "Status" section of that page.
 >
 > **Caveat:** `ALL ALIGNED` below is a **static contract result**. Backend dependencies were not installed, no Docker / PostgreSQL / Redis / Meilisearch instance was started, and no end-to-end run was performed. It does not mean the service starts or that a hosted catalog exists.

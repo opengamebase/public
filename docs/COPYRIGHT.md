@@ -6,9 +6,10 @@
 
 ## 0. Scope — read this first
 
-**Today:** `opengamebase.com` is a static UI prototype. It does **not** host a catalog, accept
-uploads, run a submission pipeline or hold user accounts. The only material we publish is this
-repository (specification, reference code, documentation, brand assets) and the static pages.
+**Today:** `opengamebase.com` is a static public information site. It does **not** host a catalog,
+accept uploads, run a submission pipeline or hold user accounts. The only material we publish is
+this repository (specification, machine-readable contracts, documentation and an installable
+offline verifier package) and the static pages.
 
 **We still accept and act on infringement notices** about that published material — for example a
 logo, a screenshot, a document or a code fragment. If you believe anything we publish infringes

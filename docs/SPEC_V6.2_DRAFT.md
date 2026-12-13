@@ -8,7 +8,7 @@
 | Release candidate assembled | 2026-12-05 (Asia/Shanghai) |
 | Adopted | 2026-12-05 (Asia/Shanghai), owner decision |
 | Status | **ADOPTED** — the v6.2 body is now the operative specification |
-| Current authority | [Technical specification v6.2 (Chinese)](../OpenGameBase技术规格书_v6.2_公开版.md) is now the **single source of truth** |
+| Current authority | Technical specification v6.2 (Chinese) — the v6.2 body is not part of this repository; the operative specification is v6.4 |
 | Related records | [`RELEASE_SCOPE_ERRATUM.md`](RELEASE_SCOPE_ERRATUM.md) (decision `OGB-DR-2026-11-29-01`, adopted, **still not yet in force** as a publication boundary); [`SPEC_GAP_REGISTER.md`](SPEC_GAP_REGISTER.md) (G-01 / G-02 / G-07 `ADOPTED in v6.2`); `NOTICE_HISTORY_DRAFT.md` (private working draft, not published in Tier A) |
 
 > **Status note (2026-12-13).** Decision `OGB-DR-2026-11-29-01` was carried out on 2026-12-13 by
@@ -17,8 +17,8 @@
 > verbatim as the adoption record of this draft.
 
 > **Read this first.** This file is retained as the adoption record of the
-> candidate text. The operative specification is now
-> [v6.2 (Chinese)](../OpenGameBase技术规格书_v6.2_公开版.md). Adoption of v6.2 is a
+> candidate text. The operative specification is now v6.4; the v6.2 body is not part of
+> this repository. Adoption of v6.2 is a
 > specification-authority change; it does **not** put the contracts-first
 > publication boundary (OGB-DR-2026-11-29-01) into force, does not make the
 > repository public, and does not close the counsel-review pre-publication

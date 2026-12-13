@@ -185,25 +185,28 @@ def main() -> int:
           "llms.txt links resolve to real repository files",
           f"links={len(linked)} broken={broken_links[:5]}")
 
-    # 3b. Snapshot mode: the published document index is generated from the
-    # mother-copy index, so it must carry no dangling link and must still name
-    # every document the snapshot actually carries.
+    # 3b. Snapshot mode: no published Markdown file may carry a dangling
+    # relative link, and the generated document index must still name every
+    # document the snapshot actually carries.
     if snapshot:
+        dead_all = []
+        for md in sorted(ROOT.rglob("*.md")):
+            relp = md.relative_to(ROOT).as_posix()
+            body = md.read_text(encoding="utf-8")
+            for t in re.findall(r"\]\(([^)\s]+)\)", body):
+                if t.startswith(("http://", "https://", "#", "mailto:")):
+                    continue
+                p = posixpath.normpath(
+                    posixpath.join(posixpath.dirname(relp),
+                                   urllib.parse.unquote(t.split("#")[0].split("?")[0])))
+                if not (ROOT / p).exists():
+                    dead_all.append(f"{relp}: {t}")
+        check(not dead_all, "no published Markdown file carries a dangling link",
+              f"dead={dead_all[:5]}")
         idx = ROOT / "docs" / "README.md"
         check(idx.is_file(), "snapshot carries the document index")
         if idx.is_file():
             idx_text = idx.read_text(encoding="utf-8")
-            dead_idx = []
-            for t in re.findall(r"\]\(([^)\s]+)\)", idx_text):
-                if t.startswith(("http://", "https://", "#", "mailto:")):
-                    continue
-                p = posixpath.normpath(
-                    posixpath.join("docs",
-                                   urllib.parse.unquote(t.split("#")[0].split("?")[0])))
-                if not (ROOT / p).is_file():
-                    dead_idx.append(t)
-            check(not dead_idx, "snapshot document index has no dangling links",
-                  f"dead={dead_idx[:5]}")
             missing_docs = sorted(p.name for p in (ROOT / "docs").glob("*.md")
                                   if p.name not in idx_text)
             check(not missing_docs,

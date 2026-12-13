@@ -59,7 +59,7 @@ This file is for coding agents and automated assistants reading this repository.
 
 ## 3. How to verify a change
 
-The single offline delivery gate is ``make check``. The block below is exactly what
+The single offline delivery gate is ``make check``. It lives in the engineering mother copy; the published Tier A snapshot carries no Makefile and runs only the two contract-layer checks through ``.github/workflows/contract-ci.yml``. The block below is exactly what
 it runs, in Makefile order. Those checks are offline and use the Python standard
 library (pytest itself is the exception). The commands from
 ``scripts/run_trust_pipeline.py`` onward additionally require ``internal/`` and Tier B

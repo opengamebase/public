@@ -134,21 +134,13 @@ material stay mappable.
 ## 8. Verify locally
 
 ```bash
-python tools/verify_spec.py                 # P0 = 0, P1 = 0
-python tools/verify_imports.py             # PASS
-python scripts/check_error_codes.py        # 78 / 78
-python scripts/check_enums.py              # 23 / 23 / 23 parity
-python scripts/check_upstream_repos.py
-python tools/check_alignment.py            # ALL ALIGNED (8 sections)
-python tools/check_alignment.py --section=<s> --strict
-python -m unittest discover -s tests/unit  # 17 tests
-python scripts/build_site.py --check
-python scripts/check_site_ui.py
-python scripts/check_codegen_guard.py
-python scripts/check_brand_guard.py
-python scripts/check_legal_guard.py
-python scripts/check_lockfiles.py
+python tools/verify_spec.py                      # P0 = 0, P1 = 0
+python scripts/check_agent_layer.py --snapshot   # contract layer and snapshot integrity
 ```
+
+The remaining commands (import graph, error-code registry, enum parity, upstream repos,
+strict alignment, unit tests, site build) run in the engineering mother copy, which is not
+part of this repository.
 
 All checkers use only the Python standard library.
 

@@ -64,7 +64,7 @@ These are machine-verified contract counts, not marketing estimates. They come f
 | Third-party audit regressions | — | — | **12/12** locked |
 | Contract-layer checks | — | — | `python tools/verify_spec.py` and `python scripts/check_agent_layer.py --snapshot` report from the actual run |
 
-The eight-section result must be taken from a real `python tools/check_alignment.py --strict` run (a registered L2 table extension does not rewrite the specification as 41 tables). **Read this precisely:** this is a *static contract result*. It does not start Docker / PostgreSQL / Redis / Meilisearch or prove the complete service end-to-end. The current engineering environment has some backend dependencies and a verified local MCP stdio path, but the full service has not passed runtime acceptance; static alignment does not mean it boots or is hosted.
+The eight-section result is recorded in the committed `tools/alignment_report.json`; the strict run itself lives in the engineering mother copy (a registered L2 table extension does not rewrite the specification as 41 tables). **Read this precisely:** this is a *static contract result*. It does not start Docker / PostgreSQL / Redis / Meilisearch or prove the complete service end-to-end. The current engineering environment has some backend dependencies and a verified local MCP stdio path, but the full service has not passed runtime acceptance; static alignment does not mean it boots or is hosted.
 
 ## Architecture
 
@@ -90,7 +90,7 @@ Submission is gated, verified and signed before publication. The analytical path
 A commercial-grade project should be able to show its work. This one does:
 
 - **One authoritative specification.** Code that disagrees with it is changed, not excused.
-- **Machine-checked diffs.** `tools/check_alignment.py` compares spec and implementation across eight independent sections in strict mode.
+- **Machine-checked diffs.** The committed `tools/alignment_report.json` records eight independent sections compared in strict mode; the comparison tool lives in the engineering mother copy.
 - **No false green.** A validator that parses nothing, or runs without its dependencies, must fail explicitly. Two such false-green defects have already been found and fixed — this is a written project rule, not a slogan.
 - **No fake data.** Signed URLs come from real S3 presigning; missing configuration raises `STORAGE_ERROR`. The ETL returns `0` for an empty source table and never writes placeholder metrics.
 - **History is preserved.** Older audit reports are kept verbatim with a status note, so stale numbers are never mistaken for the current state.
@@ -107,7 +107,7 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 | Fork, mirror and self-host are first-class; signed `ogb-archive` export, `ogbctl` CLI and mirror semantics are in the contract | §20, §22 |
 | No vendor lock-in: a versioned, signed export keeps the catalog and any derived instance portable | §20, §22 |
 | Within the scope of v6.2: no checkout, billing or recurring-charge implementation, no paid placement or sponsored ranking, no paywall on core access; limits apply only to abuse quotas and sandbox compute | §1 note 8, §17.6, §18.9, §21.7 |
-| The published specification, reference implementation and open content stay **permanently open source** under MIT / CC BY-SA 4.0 — forkable, self-hostable and exportable regardless of any future service | §1 note 11, `LICENSE`, `docs/LICENSE-DOCS` |
+| The specification, the reference implementation and open content stay **permanently open source** under MIT / CC BY-SA 4.0 — forkable, self-hostable and exportable regardless of any future service. The reference implementation is not part of this repository | §1 note 11, `LICENSE`, `docs/LICENSE-DOCS` |
 | No promotion of unimplemented capabilities — publish status instead of promises | §17.6, V3-21 |
 
 > **Scope note.** The constraints above describe **specification v6.2**. They are engineering scope, not a declaration of the project's long-term direction, and equally not a "never commercial" promise. Any change belongs in a formal, public specification revision. What v6.2 does commit to is the open core: the published specification and open content stay permanently open source.
@@ -191,7 +191,7 @@ content policies, and a scored risk register. These are engineering and operatio
 > No mailbox address is published; a monitored legal mailbox and registered copyright agent
 > remain open pre-launch blockers.
 >
-> **Open-source commitment (current v6.3):** the published specification
+> **Open-source commitment (current v6.4):** the published specification
 > and open content stay permanently open source. Decision
 > `OGB-DR-2026-11-29-01` (contracts-first publication) was carried out on 2026-12-13 through `opengamebase/public`;
 > see `docs/RELEASE_SCOPE_ERRATUM.md` and the v6.2 adoption record
@@ -204,7 +204,7 @@ OpenGameBase is pre-alpha and the specification is the source of truth: a behavi
 
 ## License
 
-- **Code** (`apps/`, `packages/`, `scripts/`, `tools/`, `site/`): [MIT](LICENSE)
+- **Code** (`packages/`, `scripts/`, `tools/`): [MIT](LICENSE)
 - **Documentation, specification, project copy and logo**: [CC BY-SA 4.0](docs/LICENSE-DOCS); name and logo are additionally subject to the fork-renaming rules in §22.4.
 - **User-submitted content**: each artifact keeps its own LICENSE; export must carry attribution.
 
