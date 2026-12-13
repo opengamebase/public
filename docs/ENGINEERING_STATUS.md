@@ -9,7 +9,7 @@
 > pointers to files that are not part of this repository — implementation paths, mother-copy checkers
 > and internal records — were removed or reworded.
 
-> **Note (2026-11-29):** This is the former repository `README.md`, preserved as the archived engineering record except for the two relative link paths adjusted to its new location and the 2026-12-13 corrections listed in the status note above. It is maintained in Chinese and documents the engineering/contract-alignment status, validation commands and known limitations. The repository introduction is now a bilingual marketing page: [README.md](../README.md) (English, canonical) and [README.zh-CN.md](../README.zh-CN.md) (简体中文). All status claims here remain the authoritative technical detail behind the "Status" section of that page.
+> **Note (2026-11-29):** This is the former repository `README.md`, preserved as the archived engineering record except for the two relative link paths adjusted to its new location and the 2026-12-13 corrections listed in the status note above. Its body is in Chinese and the status notes at the top are in English; it documents the engineering/contract-alignment status, validation commands and known limitations. The repository introduction is now a bilingual marketing page: [README.md](../README.md) (English, canonical) and [README.zh-CN.md](../README.zh-CN.md) (简体中文). All status claims here remain the authoritative technical detail behind the "Status" section of that page.
 >
 > **Caveat:** `ALL ALIGNED` below is a **static contract result**. Backend dependencies were not installed, no Docker / PostgreSQL / Redis / Meilisearch instance was started, and no end-to-end run was performed. It does not mean the service starts or that a hosted catalog exists.
 
