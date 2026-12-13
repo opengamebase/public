@@ -20,7 +20,7 @@
 | Bug in the code, spec inconsistency, improvement idea | GitHub Issues — use `bug_report.yml` or `feature_request.yml` |
 | Question or open-ended idea | GitHub Issues → `issues/new/choose` (Discussions is not enabled yet) |
 | **Security vulnerability** | **`SECURITY.md`** — private reporting only, never a public issue |
-| **Copyright / trademark infringement, takedown or delisting** | **`docs/COPYRIGHT.md`** — current intake is a private message via the GitHub project profile; the structured `takedown.yml` form is prepared but not anonymously reachable while the official repository is private |
+| **Copyright / trademark infringement, takedown or delisting** | **`docs/COPYRIGHT.md`** — current intake is the takedown issue form in this public repository (`issues/new?template=takedown.yml`); filing it requires signing in to GitHub |
 | Privacy or data request | Channel in `docs/PRIVACY.md`, marked "Privacy request" |
 | Conduct concern | `CODE_OF_CONDUCT.md` reporting section |
 | Legal / compliance overview and disclaimers | `docs/LEGAL.md` |

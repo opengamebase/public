@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="docs/assets/ogb-mark.svg" width="76" height="76" alt="OpenGameBase mark" />
-
 # OpenGameBase
 
 **The Infrastructure for Open Game Development.**
 
 A planned, specification-first catalog for games, art assets, and agent-ready Skills — intended to be author-submitted, license-checked, content-addressed, and signed. There are no verified public entries yet.
 
-[![Spec v6.3](https://img.shields.io/badge/spec-v6.3-0B6E4F?style=flat-square)](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.3_%E5%85%AC%E5%BC%80%E7%89%88.md)
+[![Spec v6.4](https://img.shields.io/badge/spec-v6.4-0B6E4F?style=flat-square)](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.4_%E5%85%AC%E5%BC%80%E7%89%88.md)
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-9A6512?style=flat-square)](#status--roadmap)
 [![Contract 8/8 aligned](https://img.shields.io/badge/contract-8%2F8%20aligned-0B6E4F?style=flat-square)](tools/alignment_report.json)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
@@ -20,7 +18,7 @@ A planned, specification-first catalog for games, art assets, and agent-ready Sk
 
 ---
 
-> **Status, plainly:** OpenGameBase is **pre-alpha**. The specification is complete and the codebase is statically aligned to it, but the full service has **not** been started end-to-end on real infrastructure. There is no hosted catalog, no public API, no beta and no live catalog service. The public catalog size is **0**: there are no verified, author-authorized public entries yet, and discovery candidates are not listed. There is no public MCP service; the seven frozen tools have a real, locally tested stdio implementation, not a hosted endpoint. The public site at **[opengamebase.com](https://opengamebase.com/)** is a static introduction with an honest empty evidence surface, not a running catalog. Interface prototypes live under [`internal/web/`](internal/web/) and are **not** published on the website. Local tool availability and test evidence are scoped explicitly; neither is a public-service availability claim. See [Status & roadmap](#status--roadmap).
+> **Status, plainly:** OpenGameBase is **pre-alpha**. The specification is complete and the codebase is statically aligned to it, but the full service has **not** been started end-to-end on real infrastructure. There is no hosted catalog, no public API, no beta and no live catalog service. The public catalog size is **0**: there are no verified, author-authorized public entries yet, and discovery candidates are not listed. There is no public MCP service; the seven frozen tools have a real, locally tested stdio implementation, not a hosted endpoint. The public site at **[opengamebase.com](https://opengamebase.com/)** is a static introduction with an honest empty evidence surface, not a running catalog. Local tool availability and test evidence are scoped explicitly; neither is a public-service availability claim. See [Status & roadmap](#status--roadmap).
 
 OpenGameBase is **open at the core and engineered to a commercial standard**: one public specification, machine-checked contracts, portable data and open licenses. It is built so studios, tool authors, researchers and future operators can adopt, fork or self-host it without asking permission — and without lock-in.
 
@@ -38,7 +36,7 @@ Most catalogs optimise for volume. OpenGameBase optimises for **what you can pro
 
 ## What the specification defines
 
-Every capability below is defined in [specification v6.3](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.3_%E5%85%AC%E5%BC%80%E7%89%88.md) **before** it is implemented. That document is the single source of truth.
+Every capability below is defined in [specification v6.4](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.4_%E5%85%AC%E5%BC%80%E7%89%88.md) **before** it is implemented. That document is the single source of truth.
 
 | Capability | What the contract guarantees | Reference |
 |---|---|---|
@@ -64,7 +62,7 @@ These are machine-verified contract counts, not marketing estimates. They come f
 | Database schema | v6.1: 40 PG tables + 1 partition; plus 1 registered L2 extension `source_probes` (pending v6.2) | 40 + 1 + 1 registered | **aligned** (spec 40, migrations 41, unregistered extra 0) |
 | Enum parity | 23 `CREATE TYPE` | 23 migrations / 23 Python | **23/23/23** · 8/8 ORM assertions |
 | Third-party audit regressions | — | — | **12/12** locked |
-| Unit tests | — | — | whatever `python -m pytest tests/unit` actually reports (unittest + pytest style, including `test_policy_v61.py`) |
+| Contract-layer checks | — | — | `python tools/verify_spec.py` and `python scripts/check_agent_layer.py --snapshot` report from the actual run |
 
 The eight-section result must be taken from a real `python tools/check_alignment.py --strict` run (a registered L2 table extension does not rewrite the specification as 41 tables). **Read this precisely:** this is a *static contract result*. It does not start Docker / PostgreSQL / Redis / Meilisearch or prove the complete service end-to-end. The current engineering environment has some backend dependencies and a verified local MCP stdio path, but the full service has not passed runtime acceptance; static alignment does not mean it boots or is hosted.
 
@@ -104,7 +102,7 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 
 | Design constraint | Where it is defined |
 |---|---|
-| One public specification is the single source of truth; eight independent contract diffs are machine-checked in strict mode | v6.3, `tools/check_alignment.py` |
+| One public specification is the single source of truth; eight independent contract diffs are machine-checked in strict mode | v6.4, `tools/alignment_report.json` |
 | MIT for code, CC BY-SA 4.0 for documentation; no obfuscation, anti-scraping or hidden interfaces | `LICENSE`, `docs/LICENSE-DOCS` |
 | Fork, mirror and self-host are first-class; signed `ogb-archive` export, `ogbctl` CLI and mirror semantics are in the contract | §20, §22 |
 | No vendor lock-in: a versioned, signed export keeps the catalog and any derived instance portable | §20, §22 |
@@ -114,81 +112,44 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 
 > **Scope note.** The constraints above describe **specification v6.2**. They are engineering scope, not a declaration of the project's long-term direction, and equally not a "never commercial" promise. Any change belongs in a formal, public specification revision. What v6.2 does commit to is the open core: the published specification and open content stay permanently open source.
 
-> **Publication scope (adopted; carried out 2026-12-13).** On 2026-11-29 the owner recorded decision `OGB-DR-2026-11-29-01`: a contracts-first publication boundary for the official repository. That decision was carried out on 2026-12-13 by publishing the generated Tier A snapshot as `opengamebase/public`; the reserve repository `opengamebase/opengamebase` stays private. It would narrow what the official public repository contains. The conflict between that decision and the prior v6.1 reading notes was resolved by adopting v6.2 on 2026-12-05 (see reading notes 10–11 of the v6.2 body); the specification is now v6.3 (adopted 2026-12-07). The reserve repository stays private, and we do not describe the decision as having been in force before 2026-12-13. See [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md) and [`docs/SPEC_V6.2_DRAFT.md`](docs/SPEC_V6.2_DRAFT.md) (now the adoption record).
+> **Publication scope (adopted; carried out 2026-12-13).** On 2026-11-29 the owner recorded decision `OGB-DR-2026-11-29-01`: a contracts-first publication boundary. That decision was carried out on 2026-12-13 by publishing the generated Tier A snapshot as `opengamebase/public`; the engineering mother copy stays private. The conflict between that decision and the prior v6.1 reading notes was resolved by adopting v6.2 on 2026-12-05 (see reading notes 10–11 of the v6.2 body); the specification is now v6.4 (adopted 2026-12-13). We do not describe the decision as having been in force before 2026-12-13. See [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md).
 
 ## Status & roadmap
 
 | Phase | State | What it means |
 |---|---|---|
-| Specification v6.3 | **Complete** | 29 chapters, 13 appendices, 158 regression verification points |
+| Specification v6.4 | **Complete** | 29 chapters, 13 appendices, 158 regression verification points |
 | Static contract alignment | Take the committed `tools/alignment_report.json` from a full `--strict` run | 8 strict sections, 12/12 audit regressions; unit-test totals come only from the current complete run, with unmet target gates left failing |
 | Runtime bring-up | **In progress** | The seven MCP tools have a real SDK 2.3 stdio smoke test; local CLI 6.1.0, Skill packaging and signed `ogb-archive v1` are implemented. The complete Docker / API / PostgreSQL / Redis / Meilisearch / live-ETL path is not accepted end-to-end. |
 | Hosted catalog & public beta | **Planned** | Open submissions, review queue, public MCP endpoint, operator docs |
-| Remaining acceptance | **Planned** | Item-by-item acceptance of the 214 historical audit checks, and the remaining 18 L2 analytics routes. Contract CI workflows (R2) and dependency lockfiles (R3) are already in the repository. |
+| Remaining acceptance | **Planned** | Item-by-item acceptance of the recorded audit checks and the remaining analytics routes. The contract-layer CI workflow in this repository runs `tools/verify_spec.py` and `scripts/check_agent_layer.py --snapshot`. |
 
 The repository is currently pre-alpha while contracts stabilise. The public site is a **static introduction only** — the public catalog size is 0 and no runtime is hosted. Decision `OGB-DR-2026-11-29-01` (contracts-only publication) was carried out on 2026-12-13 through `opengamebase/public`; see [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the specification-first change process and [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
 
 ## What you can do today
 
-There is no hosted service for external use. The local reference implementation, machine-readable contracts and offline validators are available to inspect. With Python 3.12+ and `uv` installed, the following quickstart runs entirely from this checkout. It installs editable local packages, checks the local catalog, writes a stdio MCP JSON configuration, installs the bundled Skill and exercises the seven tools with the official MCP client. It does not upload a private catalog, evidence, credentials or keys:
+There is no hosted service for external use. This repository carries the specification, the
+machine-readable contract layer, the policy set and an installable offline verifier package.
+With Python 3.12+, two checks run entirely from this checkout:
 
 ```bash
-uv pip install --python .venv -e ./packages/shared_schemas -e ./apps/cli -e ./apps/mcp
-uv run --python .venv python apps/cli/ogbctl.py doctor
-uv run --python .venv python apps/cli/ogbctl.py mcp-config --client generic --out ./ogb-mcp.json
-uv run --python .venv python apps/cli/ogbctl.py skill install ./skills/opengamebase --into ./.agents/skills
-uv run --python .venv python scripts/smoke_mcp_stdio.py
+python tools/verify_spec.py                      # specification structure and regression points
+python scripts/check_agent_layer.py --snapshot   # contract layer and snapshot integrity
 ```
 
-The default `docs/catalog.json` is an empty public-format catalog, not an imported private trust list. Review `ogb-mcp.json` before importing it into an MCP client. `ogbctl` also provides `archive keygen/export/verify/import`, `skill validate/test/install` and loopback-only `selfhost init/up/down/doctor`; Skill execution requires an explicit offline Docker command, and the full self-hosted stack has not been accepted. Packages are installed from this checkout, not represented as published PyPI releases.
-
-The offline contract checks remain available independently:
-
-```bash
-python tools/verify_spec.py                       # specification structure
-python tools/verify_imports.py                     # internal import graph
-python scripts/check_error_codes.py                # 78/78 ALL ALIGNED
-python scripts/check_enums.py                      # 25/25/25 parity
-python scripts/check_upstream_repos.py             # OK
-python -m pytest tests/unit -q --timeout=60        # current unit-test total comes from the actual run
-python tools/check_alignment.py --strict           # full static alignment gate
-python tools/check_alignment.py --section=schema --strict
-python scripts/check_site_ui.py                    # bilingual UI checks
-python scripts/build_site.py --check               # Pages copies are current
-```
-
-`verify_imports.py` PASS only proves internal symbols resolve; it is not a runtime claim. See [Engineering status](docs/ENGINEERING_STATUS.md) for the full picture.
-
-To preview the generated public static site locally, run `npm run dev` and open `http://127.0.0.1:7101/`. The zero-dependency preview checks that `docs/` is current first and serves its HTML byte-for-byte, with no-store and local-environment response headers. It does not inject a visible local banner, rewrite the title or deploy anything; the page is deliberately the same final surface intended for later publication. Use `npm run dev -- --host 127.0.0.1 --port 7101` to override the defaults.
-
-## Product UI prototype
-
-The marketing page is one surface of a larger product shell. Sign-in, a developer console, submission management and provenance receipts are designed as **one system**, following specification §26.4 and the `/users/me/submissions` contract.
-
-> **Prototype, not a service.** These inner pages are static, zero-dependency interface prototypes. **No authentication service, database or catalog is connected.** No account is created, no submission is stored and no form is sent. Every record, hash, signature and number is explicitly labelled **sample data**. Specification §4 defines GitHub OAuth as the only sign-in path; the email/password interface beside it is a UI placeholder, not a second authentication contract.
-
-| Page | What it shows | Contract basis |
-|---|---|---|
-| [Sign in](internal/web/login.html) · [Create account](internal/web/signup.html) (local prototypes; not on the public website) | GitHub OAuth primary path + email/password placeholder | §4 |
-| [Console](internal/web/console.html) (local prototype; not on the public website) | Six developer-panel blocks | §26.4 |
-| [My submissions](internal/web/products.html) (local prototype; not on the public website) | Status filters, search, empty / loading / error states | `/users/me/submissions`, §26.5 |
-| [Submission detail](internal/web/product.html) (local prototype; not on the public website) | Status timeline, per-gate pass / fail, sample provenance receipt | §19, §21, §26.4 |
-| [New submission](internal/web/submit.html) · [Account](internal/web/profile.html) (local prototypes; not on the public website) | Three-type submission form, profile, API keys, session rules | §12.2, §4, §22 |
-
-Shared design system: `site/assets/app.css` / `app.js` — bilingual (EN primary, 中文 switch), `?lang=zh` and localStorage, responsive, no external dependencies. `python scripts/check_site_ui.py` verifies i18n parity, prototype disclosures and links; `python scripts/build_site.py` regenerates every Pages copy under `docs/`.
+Both are static contract checks. They do not start an API, a catalog, an account system or an
+MCP server, and they are not evidence of a running service. See
+[Engineering status](docs/ENGINEERING_STATUS.md) for the full picture.
 
 ## Documentation
 
 | Document | Purpose |
 |---|---|
-| [Specification v6.3](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.3_%E5%85%AC%E5%BC%80%E7%89%88.md) | **Single source of truth** — 29 chapters, 13 appendices |
+| [Specification v6.4](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.4_%E5%85%AC%E5%BC%80%E7%89%88.md) | **Single source of truth** — 29 chapters, 13 appendices |
 | [Engineering status](docs/ENGINEERING_STATUS.md) | Validation commands, alignment detail, known limitations |
 | [Batches 3-B → 5 report](docs/批次3-B至5完成报告.md) | Latest completion report and honest limitations |
 | [Third-party audit cross-study](docs/第三方审计对照研究.md) | 12 P0 findings, 6 corrections, spec errata |
 | [v6.1 alignment plan](docs/v6.1对齐实施方案.md) | Batch roadmap and acceptance criteria |
-| [Landing page](site/index.html) | Bilingual marketing page (EN primary / 中文 switch), zero external dependencies |
-| [Product UI prototype](internal/web/console.html) (local only; not on the public website) | Sign-in, console, submissions, detail and settings — **interface prototypes only** |
-| [Pages-ready copies](docs/) | All site HTML + shared assets, generated byte-for-byte by `python scripts/build_site.py`; enables GitHub Pages via `main` / `docs`. **Pages is not enabled yet** |
 
 ## Language & the specification
 

@@ -18,9 +18,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import posixpath
 import re
 import subprocess
 import sys
+import urllib.parse
 from functools import lru_cache
 from pathlib import Path
 
@@ -182,6 +184,31 @@ def main() -> int:
     check(len(linked) >= 10 and not broken_links,
           "llms.txt links resolve to real repository files",
           f"links={len(linked)} broken={broken_links[:5]}")
+
+    # 3b. Snapshot mode: the published document index is generated from the
+    # mother-copy index, so it must carry no dangling link and must still name
+    # every document the snapshot actually carries.
+    if snapshot:
+        idx = ROOT / "docs" / "README.md"
+        check(idx.is_file(), "snapshot carries the document index")
+        if idx.is_file():
+            idx_text = idx.read_text(encoding="utf-8")
+            dead_idx = []
+            for t in re.findall(r"\]\(([^)\s]+)\)", idx_text):
+                if t.startswith(("http://", "https://", "#", "mailto:")):
+                    continue
+                p = posixpath.normpath(
+                    posixpath.join("docs",
+                                   urllib.parse.unquote(t.split("#")[0].split("?")[0])))
+                if not (ROOT / p).is_file():
+                    dead_idx.append(t)
+            check(not dead_idx, "snapshot document index has no dangling links",
+                  f"dead={dead_idx[:5]}")
+            missing_docs = sorted(p.name for p in (ROOT / "docs").glob("*.md")
+                                  if p.name not in idx_text)
+            check(not missing_docs,
+                  "snapshot document index covers every snapshot document",
+                  f"missing={missing_docs[:5]}")
 
     # 4. Every export parses and its record count equals the real list length.
     codes = jload("machine/contracts/error-codes.json")

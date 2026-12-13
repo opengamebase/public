@@ -48,11 +48,11 @@ opengamebase/public; the reserve repository opengamebase/opengamebase stays
 private. It applies to future versions and
 future publications only; it does not withdraw licences already granted.
 
-The specification was adopted at v6.2 (owner decision, 2026-12-05): the v6.2
-text is now the operative specification, and the Chinese v6.2 body is the single
-source of truth for the contract. Counsel review of the publication history and
-of the revised long-term wording remains a pre-publication blocker for making
-the repository public; adoption of v6.2 does not by itself close that blocker.
+The specification was adopted at v6.2 (owner decision, 2026-12-05) and advanced to v6.4
+on 2026-12-13: the Chinese v6.4 body is the single source of truth for the contract.
+Counsel review of the publication history and of the revised long-term wording has
+not been performed; on 2026-12-13 the owner recorded that it is no longer a gate for
+publishing this repository and accepts the residual risk.
 
 This project is pre-alpha. The candidate public snapshot contains contract
 definitions and static verification evidence; no API, catalog, account system

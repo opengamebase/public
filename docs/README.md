@@ -46,13 +46,7 @@ a Chinese filename contains.
 | [`SPEC_GAP_REGISTER.md`](SPEC_GAP_REGISTER.md) | Proposed v6.2 gaps from the ecosystem review — G-01/G-02/G-07 `ADOPTED in v6.2`; G-23 and G-40 are `DONE` (G-40's verification-read narrow exception was written into the v6.3 body on 2026-12-07); G-41…G-44 were registered on 2026-12-08 as `PROPOSED / NOT APPLIED`; every remaining item carries its own status in the register table, so read that status column rather than assuming `NOT APPLIED`. The register is not a specification amendment |
 | [`RELEASE_SCOPE_ERRATUM.md`](RELEASE_SCOPE_ERRATUM.md) | Publication-scope decision record: conflicts with v6.1, already-distributed history, effective conditions, Go/No-Go blockers |
 | [`SPEC_ERRATUM_2026-12-13.md`](SPEC_ERRATUM_2026-12-13.md) | Dated, versioned specification erratum: v6.3 → v6.4, correcting the §28.0 column references (G-46). Text correction only — no table, enum, error code, endpoint or MCP tool changed |
-| [`DECISION_2026-12-13-01.md`](DECISION_2026-12-13-01.md) | Dated decision record `OGB-DR-2026-12-13-01`: the trust constitution v1.2 disclose-then-list clause does **not** override v6.4 §11.1; trusted-band entries may not be listed publicly first. Status-quo ruling, v6.4 text unchanged |
-| [`DECISION_2026-12-13-02.md`](DECISION_2026-12-13-02.md) | Dated decision record `OGB-DR-2026-12-13-02`: first-batch authorisation for the read-only catalogue — keep the public catalogue at zero entries and do local preparation first; no entry is listed and the zero-entry lock stays |
-| [`DECISION_2026-12-13-03.md`](DECISION_2026-12-13-03.md) | Dated decision record `OGB-DR-2026-12-13-03`: no counsel is engaged, so erratum items 8 and 9 stay `NOT DONE` and the official repository stays private; no counsel conclusion is fabricated; all other work is unaffected |
 | [`RELEASE_SCOPE_ERRATUM_AMENDMENT_2026-12-13.md`](RELEASE_SCOPE_ERRATUM_AMENDMENT_2026-12-13.md) | Dated amendment `OGB-DR-2026-11-29-01-A1`: erratum items 8 and 9 are no longer gates for making the repository public; neither has been performed and the owner accepts the residual risk. Items 10 and 11 still gate publication |
-| [`SELF-REVIEW_2026-12-13.md`](SELF-REVIEW_2026-12-13.md) | Engineering self-review of the two questions behind erratum item 8 and the facts behind item 9. **Not legal advice and not counsel review** — it does not close either item; it records the dispute points, the text already in place and what only counsel can answer |
-| [`LAUNCH_READINESS_SNAPSHOT.md`](LAUNCH_READINESS_SNAPSHOT.md) | 中文 | 2026-12-05 工程状态快照：只记录已机器验证的事实，未验证一律写「未验证」；不是上线公告，也不是法律意见 |
-| [`V6.2_上线前深度解读与回归验证.md`](V6.2_上线前深度解读与回归验证.md) | 中文 | 2026-12-05 v6.2 上线前机器回归记录（可公开）。**注意**：其正文仍写「v6.2 尚未被 Owner 采纳」，而 v6.2 已于 2026-12-05 采纳；按「历史中文报告原文保留」不改写，需另加日期状态注记 |
 | [`SPEC_V6.2_DRAFT.md`](SPEC_V6.2_DRAFT.md) | **Release candidate — pending formal adoption, not in force.** Candidate v6.2 wording for the publication boundary, service limits and Agent trust channel. Does not amend v6.1 |
 | `NOTICE_HISTORY_DRAFT.md` | **Private working draft — not published in Tier A.** The candidate NOTICE now contains the publication-history wording; counsel review remains a blocker |
 | [`landscape/out_of_scope.yaml`](landscape/out_of_scope.yaml) | Machine-readable §29.5 out-of-scope register with `since` / `revisit_at` |
@@ -68,9 +62,7 @@ of what was decided at the time. English summaries below are navigation aids onl
 | Document | Lang | English summary | Status |
 |---|---|---|---|
 | [`v6.1对齐实施方案.md`](v6.1对齐实施方案.md) | 中文 | Execution plan for aligning the codebase to specification v6.1, batch by batch | Historic; current status in `ENGINEERING_STATUS.md` |
-| [`代码深度审计报告.md`](代码深度审计报告.md) | 中文 | Deep code audit that produced the P0/P1 defect list | Historic; superseded numbers must not be read as current |
 | [`深度验证报告.md`](深度验证报告.md) | 中文 | Deep verification of specification consistency and the v6.1 errata | Historic |
-| [`审计报告_2026-11-28_复核.md`](审计报告_2026-11-28_复核.md) | 中文 | Re-review of the audit findings | Historic |
 | [`第三方审计对照研究.md`](第三方审计对照研究.md) | 中文 | Comparison against 12 third-party P0 findings | Historic; 12/12 regression recorded in the alignment report |
 | [`决策记录_Q1-Q4.md`](决策记录_Q1-Q4.md) | 中文 | Four open decisions (protocol version, permission tiers, analytical store, architecture) | Historic; header carries the current-state note. Private-repo address redacted |
 | [`批次3-B至5完成报告.md`](批次3-B至5完成报告.md) | 中文 | Completion report for batches 3-B through 5 | Latest batch report; known limitations listed honestly |
@@ -95,9 +87,9 @@ byte count, `sha256` and stable raw URL. Verify the digest before use.
 | Path | Purpose |
 |---|---|
 | [`../AGENTS.md`](../AGENTS.md) | Guidance for coding agents: status, authority, verification commands, red lines |
-| [`../llms.txt`](../llms.txt) | Short link index; discloses that the repository is currently private |
+| [`../llms.txt`](../llms.txt) | Short link index; discloses the published snapshot and the private engineering mother copy |
 | `../machine/contracts/error-codes.json` | Complete 78 error codes |
-| `../machine/contracts/enums.json` | Complete 23 enums with three-way parity asserted |
+| `../machine/contracts/enums.json` | Complete 25 enums with three-way parity asserted |
 | `../machine/contracts/mcp-tools.json` | The 7 MCP tool names and protocol contract |
 | `../machine/contracts/contract-summary.json` | Verified **counts only**, with an explicit completeness limitation |
 | `../machine/contracts/capabilities.json` | What is and is not available today (no live service) |

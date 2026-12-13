@@ -14,7 +14,7 @@
   "contactSecurity": "https://github.com/opengamebase/public/security/policy",
   "contactLegal": "https://github.com/opengamebase",
   "contactLegalConfigured": false,
-  "contactNote": "No monitored legal mailbox or registered DMCA agent is configured. The intake route for rights and takedown requests is the takedown issue form in the public repository: https://github.com/opengamebase/public/issues/new?template=takedown.yml — a public form, so redact identity documents and unnecessary personal data. See docs/COPYRIGHT.md, docs/LEGAL.md and docs/RISK_ASSESSMENT.md.",
+  "contactNote": "No monitored legal mailbox or registered DMCA agent is configured. The intake route for rights and takedown requests is the takedown issue form in the public repository: https://github.com/opengamebase/public/issues/new?template=takedown.yml — filing it requires signing in to GitHub and the issue is public, so redact identity documents and unnecessary personal data. See docs/COPYRIGHT.md, docs/LEGAL.md and docs/RISK_ASSESSMENT.md.",
   "codeLicense": "MIT",
   "contentLicenseDefault": "CC-BY-SA-4.0",
   "trademarkNotice": "OpenGameBase 名称与 Logo 为项目维护者标识，未宣称已注册商标；fork / 自托管实例须按 22.4 规则改名或标注。",

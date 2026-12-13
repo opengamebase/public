@@ -1,3 +1,6 @@
+# This Makefile targets the engineering mother copy: the local stack, the reference
+# implementation and its tests are not part of this published repository. Only the
+# contract-layer checks run here — see .github/workflows/contract-ci.yml.
 SHELL := /bin/bash
 # Local loopback stack. Secrets stay in gitignored env files; ports are bound
 # only to 127.0.0.1 by deploy/docker-compose.local.yml. Do not use this

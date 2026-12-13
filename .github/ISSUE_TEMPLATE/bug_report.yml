@@ -17,12 +17,8 @@ body:
     attributes:
       label: Component
       options:
-        - apps/api (FastAPI)
-        - apps/mcp (MCP server)
-        - apps/web (Next.js)
-        - site/ (landing page)
-        - sandbox image / runner
         - specification text
+        - machine-readable contracts
         - contract checks / tooling
         - docs
     validations:

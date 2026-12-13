@@ -6,8 +6,8 @@
 
 - [ ] No contract change
 - [ ] Specification revised in this PR (section: §__)
-- [ ] Error code added/changed (code: ____) and `scripts/check_error_codes.py` passes
-- [ ] Endpoint added/changed and `tools/check_alignment.py` stays aligned
+- [ ] Error code added/changed (code: ____) and the registry check still passes
+- [ ] Endpoint added/changed and the alignment report stays aligned
 
 ## Verification
 
@@ -15,10 +15,7 @@ Paste the commands you ran and their result:
 
 ```text
 python tools/verify_spec.py
-python tools/verify_imports.py
-python tools/check_alignment.py --strict
-python scripts/check_error_codes.py
-python -m pytest tests/unit -q --timeout=60
+python scripts/check_agent_layer.py --snapshot
 ```
 
 ## Screenshots

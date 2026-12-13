@@ -34,18 +34,12 @@ Run what the change touches. The full list and known limitations live in
 # 1. Specification self-consistency
 python tools/verify_spec.py
 
-# 2. Imports resolve across the tree
-python tools/verify_imports.py
-
-# 3. Eight contract sections vs. the specification (strict)
-python tools/check_alignment.py --strict
-
-# 4. Error-code registry and generated artifacts agree
-python scripts/check_error_codes.py
-
-# 5. Unit tests, including unittest-style cases and the target gates
-python -m pytest tests/unit -q --timeout=60
+# 2. Contract layer and snapshot integrity
+python scripts/check_agent_layer.py --snapshot
 ```
+
+The remaining checks (import graph, strict alignment, error-code registry, unit tests) run in the
+engineering mother copy, which is not part of this repository.
 
 If a check fails because of missing services (Postgres, Redis, Meilisearch, Docker), say so in the PR
 instead of weakening the check.
@@ -55,8 +49,8 @@ instead of weakening the check.
 - **Commits:** Conventional Commits, e.g. `fix(api): reject revoked API keys`,
   `spec(§6.2): add 3024 SKILL_MD_INVALID`. Keep specification changes and code changes in separate
   commits when they are conceptually separate.
-- **Error codes:** every `AppException` uses a registered code from §6.2; never invent one inline.
-  Run `python scripts/check_error_codes.py` after touching `apps/api/app/core/errors.py`.
+- **Error codes:** every registered code comes from §6.2; never invent one inline. The registry check
+  runs in the engineering mother copy, which is not part of this repository.
 - **API shape:** snake_case JSON on the wire, matching §6; the web client owns its own casing.
 - **Types:** Python 3.12+, full type hints on public functions; no `Any` to silence a real mismatch.
 - **Tests:** a behavior change ships with a test. Prefer a failing test first.

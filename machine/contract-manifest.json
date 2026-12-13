@@ -67,13 +67,13 @@
       "stability": "stable"
     },
     {
-      "bytes": 9829,
+      "bytes": 10207,
       "completeness": "declaration",
       "format": "application/json",
       "licence": "CC-BY-SA-4.0",
       "path": "machine/public-manifest.json",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/machine/public-manifest.json",
-      "sha256": "5ba6c8117d9d1852290e8460e9fc4806e8b5e994c9559968ac4e9186e9d67916",
+      "sha256": "eb33a9a6ecab0bdac913ef0218d57d728067be36397154038346b5fdef0cccae",
       "stability": "stable"
     },
     {

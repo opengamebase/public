@@ -22,25 +22,24 @@ item leaves the search index immediately while its detail page stays reachable w
 
 ## 1. How to send a notice — "please remove / delist this"
 
-**Current channel (the official repository is private):**
-Contact the repository owner privately through the GitHub project profile and state clearly
-that the message is a legal notice:
+**Current channel (this repository is public):**
+Open the takedown issue form in this repository and state clearly that the message is a
+legal notice:
 
 ```
-https://github.com/opengamebase
+https://github.com/opengamebase/public/issues/new?template=takedown.yml
 ```
 
-A structured GitHub issue form (`takedown.yml`) and the repository Security tab are prepared
-in the engineering tree, but they are **not anonymously reachable** while the official
-repository remains private. Do not treat those repository URLs as a working public intake
-path today. A monitored `contactLegal` mailbox and a registered copyright agent are listed
-as pre-launch blockers in `docs/LEGAL.md`. No mailbox or agent address is invented or
+Filing it requires signing in to GitHub, and the issue is public — do not paste identity
+documents, confidential evidence or unnecessary personal data into it. A monitored
+`contactLegal` mailbox and a registered copyright agent are listed as pre-launch blockers in
+`docs/LEGAL.md` and have not been configured. No mailbox or agent address is invented or
 published here. `contactLegalConfigured` in `packages/ogb-identity/identity.json` remains
 `false`.
 
 If your notice contains personal data or confidential evidence, do **not** paste it into a
-public page or public issue. Use the project-profile private contact and include only what is
-needed to identify the material and reach you.
+public page or public issue. Include only what is needed to identify the material and reach
+you; no private intake channel is configured today.
 
 **Not accepted:** social-media direct messages, replies to release posts, or messages to
 individual contributors. Only the current channel above is offered as intake today. This is
