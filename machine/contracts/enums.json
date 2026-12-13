@@ -1,0 +1,196 @@
+{
+  "enums": {
+    "access_tier": [
+      "free",
+      "restricted"
+    ],
+    "action_type": [
+      "approved",
+      "build_checked",
+      "delisted",
+      "flagged",
+      "rejected",
+      "restored",
+      "resubmitted",
+      "review_started",
+      "submitted",
+      "updated"
+    ],
+    "addon_kind": [
+      "library",
+      "middleware",
+      "plugin",
+      "template"
+    ],
+    "asset_type": [
+      "animation",
+      "audio_bgm",
+      "audio_sfx",
+      "font",
+      "model_3d",
+      "other",
+      "shader",
+      "sprite",
+      "texture",
+      "tileset",
+      "ui_kit",
+      "vfx"
+    ],
+    "attestation_kind": [
+      "authorized_agent",
+      "original_author",
+      "upstream_owner"
+    ],
+    "attribution_relation": [
+      "derived_from",
+      "remix_of",
+      "same_as",
+      "translated_from",
+      "uses"
+    ],
+    "claim_origin": [
+      "fingerprint",
+      "manifest",
+      "self_declared"
+    ],
+    "claim_state": [
+      "confirmed",
+      "disputed",
+      "pending_author",
+      "rejected",
+      "withdrawn"
+    ],
+    "claim_status": [
+      "confirmed",
+      "pending_author_confirm",
+      "rejected"
+    ],
+    "data_freedom_type": [
+      "commercial",
+      "free",
+      "open",
+      "swappable"
+    ],
+    "engine_type": [
+      "bevy",
+      "defold",
+      "gdevelop",
+      "godot",
+      "love2d",
+      "other",
+      "phaser",
+      "pixi",
+      "pygame",
+      "rpgmaker",
+      "threejs",
+      "unity",
+      "unreal"
+    ],
+    "feedback_category": [
+      "bug_report",
+      "content_issue",
+      "feature_request",
+      "other",
+      "performance",
+      "security",
+      "usability"
+    ],
+    "file_status": [
+      "active",
+      "deleted",
+      "orphaned",
+      "pending"
+    ],
+    "game_kind": [
+      "complete_game",
+      "demo",
+      "framework",
+      "mini_game",
+      "template"
+    ],
+    "item_type": [
+      "addon",
+      "asset",
+      "game",
+      "skill"
+    ],
+    "item_visibility": [
+      "private",
+      "public",
+      "unlisted"
+    ],
+    "license_category": [
+      "content",
+      "copyleft",
+      "other",
+      "permissive",
+      "public_domain",
+      "weak_copyleft"
+    ],
+    "review_status": [
+      "approved",
+      "delisted",
+      "draft",
+      "in_review",
+      "pending",
+      "rejected"
+    ],
+    "skill_category": [
+      "asset_processor",
+      "build_pipeline",
+      "code_generator",
+      "doc_generator",
+      "game_logic",
+      "other",
+      "testing_utility"
+    ],
+    "storage_tier": [
+      "archive",
+      "cold",
+      "hot",
+      "warm"
+    ],
+    "submission_source": [
+      "agent",
+      "human",
+      "migration"
+    ],
+    "test_status": [
+      "error",
+      "failing",
+      "not_applicable",
+      "passing",
+      "queued",
+      "running",
+      "untested"
+    ],
+    "upload_status": [
+      "expired",
+      "failed",
+      "requested",
+      "uploaded",
+      "verified"
+    ],
+    "usage_metric": [
+      "api_call",
+      "download",
+      "mcp_tool_call",
+      "preview_generate",
+      "sandbox_cpu_ms",
+      "sandbox_run",
+      "search_query",
+      "upload_byte",
+      "webhook_delivery"
+    ],
+    "user_role": [
+      "admin",
+      "reviewer",
+      "user"
+    ]
+  },
+  "generatedOn": "2026-12-13",
+  "kind": "opengamebase.enums",
+  "recordCount": 25,
+  "schemaVersion": "1.0.0",
+  "source": "scripts/check_enums.spec_enums() with Python and migration parity asserted"
+}

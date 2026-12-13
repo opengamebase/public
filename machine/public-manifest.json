@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "opengamebase.public-manifest",
+  "title": "Tier A public repository file manifest",
+  "decision": "OGB-DR-2026-11-29-01",
+  "decisionRecord": "docs/RELEASE_SCOPE_ERRATUM.md",
+  "createdOn": "2026-11-29",
+  "status": "adopted, NOT YET IN FORCE",
+  "effectiveWhen": "when the repository owner makes opengamebase/opengamebase public",
+  "sourceRepository": "private engineering mother copy (all tracked files)",
+  "note": "Whitelist, not blacklist. build_public_snapshot.py copies only files matching include; check_agent_layer.py --snapshot then asserts that no excluded file is present. Empty match is an explicit failure. docs/*.md was narrowed to an explicit list; docs/代码包原始README.md and docs/NOTICE_HISTORY_DRAFT.md are excluded. The v6.1 specification and docs/SPEC_V6.2_DRAFT.md remain listed. v6.2 was adopted on 2026-12-05 and v6.3 on 2026-12-07; OpenGameBase技术规格书_v6.3_公开版.md is the current authoritative specification and is included. This include list was extended with the v6.3 specification on 2026-12-09. This is a snapshot-allowlist statement, not a publication of the official repository. The 2026-11-30 launch-readiness audit is archived at internal/audit/ and is not in this include list. Historical Chinese audit reports that remain listed carry a 2026-11-30 public-snapshot date note; their bodies were not rewritten. On 2026-12-12 machine/** was replaced by an explicit list: the seven machine resources named in machine/contract-manifest.json plus machine/contract-manifest.json itself, and additionally machine/registered-gaps.json and machine/mirror-blocklist.json because AGENTS.md and docs/SPEC_GAP_REGISTER.md reference them. machine/contracts/catalog-entry.json and machine/contracts/verification-record.json are PROPOSED / NOT APPLIED and are excluded, as are machine/guard-waivers.json and machine/historical-re-review-urls.json, which no Tier A file references. docs/代码深度审计报告.md and docs/审计报告_2026-11-28_复核.md were removed from include on 2026-12-12 because they carry local working paths; their bodies were not rewritten and they stay in the private mother copy. docs/mirror-blocklist.md was added to include on 2026-12-12: specification 11.1 (and RV-11.8 / RV-28.13) name it as the normative mirror blocklist, and machine/mirror-blocklist.json declares it as its source; the domain list is empty and the file carries no host, key or local-path material. OpenGameBase技术规格书_v6.2_公开版.md exists and is tracked at the repository root but is deliberately not in include: v6.3 is the single source of truth, and a superseded specification body must not be reachable in the snapshot as if it were current. If the owner later decides to publish it, it must enter with an explicit historical-version marker, not as a second specification. openapi.json is tracked but is not Tier A: it describes the reference implementation's HTTP surface and belongs to Tier B, which the publication boundary keeps in the private mother copy, so it is excluded by omission rather than added to the public contract. On 2026-12-13 the specification advanced to v6.4 (see docs/SPEC_ERRATUM_2026-12-13.md): OpenGameBase技术规格书_v6.4_公开版.md is the current authoritative specification and is included, while v6.3 and v6.1 are retained as historical versions carrying a dated status note. On 2026-12-13 docs/RELEASE_SCOPE_ERRATUM_AMENDMENT_2026-12-13.md was added to include: docs/README.md and docs/RELEASE_SCOPE_ERRATUM.md reference it, and leaving it out would publish four dangling links.",
+  "tiers": {
+    "A": "Contract and knowledge layer — public",
+    "B": "Reference implementation — private mother copy",
+    "C": "Brand and site appearance — private mother copy; compiled site stays publicly readable",
+    "D": "Operations — never committed to any repository that could become public"
+  },
+  "include": [
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE",
+    "CONTRIBUTING.md",
+    "GOVERNANCE.md",
+    "SUPPORT.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    ".gitattributes",
+    ".gitignore",
+    "Makefile",
+    "AGENTS.md",
+    "llms.txt",
+    "OpenGameBase技术规格书_v6.1_校验修订版.md",
+    "OpenGameBase技术规格书_v6.3_公开版.md",
+    "OpenGameBase技术规格书_v6.4_公开版.md",
+    "docs/AGENT_ACCESS.md",
+    "docs/CONTENT_POLICY.md",
+    "docs/COPYRIGHT.md",
+    "docs/ECOSYSTEM_TAXONOMY.md",
+    "docs/ENGINEERING_STATUS.md",
+    "docs/EXTERNAL_REVIEW_2026-11-29.md",
+    "docs/LEGAL.md",
+    "docs/mirror-blocklist.md",
+    "docs/PRIVACY.md",
+    "docs/README.md",
+    "docs/RELEASE_SCOPE_ERRATUM.md",
+    "docs/RELEASE_SCOPE_ERRATUM_AMENDMENT_2026-12-13.md",
+    "docs/RISK_ASSESSMENT.md",
+    "docs/SPECIFICATION-en.md",
+    "docs/SPEC_V6.2_DRAFT.md",
+    "docs/SPEC_ERRATUM_2026-12-13.md",
+    "docs/SPEC_GAP_REGISTER.md",
+    "docs/TERMS.md",
+    "docs/TRADEMARK.md",
+    "docs/brand-status.md",
+    "docs/index.html.md",
+    "docs/legal.html.md",
+    "docs/license.html.md",
+    "docs/spec.html.md",
+    "docs/v6.1对齐实施方案.md",
+    "docs/决策记录_Q1-Q4.md",
+    "docs/批次3-B至5完成报告.md",
+    "docs/深度验证报告.md",
+    "docs/第三方审计对照研究.md",
+    "docs/错误码迁移映射.md",
+    "docs/LICENSE-DOCS",
+    "docs/landscape/*.yaml",
+    "docs/.nojekyll",
+    "machine/contract-manifest.json",
+    "machine/contracts/capabilities.json",
+    "machine/contracts/contract-summary.json",
+    "machine/contracts/enums.json",
+    "machine/contracts/error-codes.json",
+    "machine/contracts/mcp-tools.json",
+    "machine/ecosystem-sources.json",
+    "machine/public-manifest.json",
+    "machine/registered-gaps.json",
+    "machine/mirror-blocklist.json",
+    "packages/ogb-identity/**",
+    "packages/shared_schemas/**",
+    "tools/*.json",
+    "tools/verify_spec.py",
+    "scripts/check_agent_layer.py",
+    ".github/ISSUE_TEMPLATE/**",
+    ".github/pull_request_template.md"
+  ],
+  "exclude": [
+    "apps/**",
+    "tests/**",
+    "site/**",
+    "docs/*.html",
+    "docs/assets/**",
+    "docs/favicon.ico",
+    "docs/robots.txt",
+    "docs/sitemap.xml",
+    "docs/代码深度审计报告.md",
+    "docs/审计报告_2026-11-28_复核.md",
+    "brand/**",
+    "deploy/**",
+    "packages/sandbox-images/**",
+    "machine/contracts/catalog-entry.json",
+    "machine/contracts/verification-record.json",
+    "machine/guard-waivers.json",
+    "machine/historical-re-review-urls.json",
+    "tools/check_alignment.py",
+    "tools/verify_imports.py",
+    "scripts/build_site.py",
+    "scripts/check_brand_guard.py",
+    "scripts/check_codegen_guard.py",
+    "scripts/check_docs_i18n.py",
+    "scripts/check_enums.py",
+    "scripts/check_error_codes.py",
+    "scripts/check_legal_guard.py",
+    "scripts/check_lockfiles.py",
+    "scripts/check_site_ui.py",
+    "scripts/check_upstream_repos.py",
+    "scripts/init_meili.py",
+    "scripts/seed_data.py",
+    "scripts/smoke.sh",
+    "scripts/wait-healthy.sh",
+    ".github/workflows/*.yml",
+    ".github/social-preview.png",
+    ".env.example",
+    ".workbuddy/**",
+    ".shots/**"
+  ],
+  "allowedEmptyFiles": [
+    "docs/.nojekyll"
+  ],
+  "generatedInSnapshot": [
+    ".github/workflows/contract-ci.yml"
+  ],
+  "publicCi": {
+    "workflow": ".github/workflows/contract-ci.yml",
+    "checks": [
+      "python tools/verify_spec.py",
+      "python scripts/check_agent_layer.py --snapshot"
+    ],
+    "honestSummary": "Contract-layer CI only. Site, implementation, brand, legal and i18n validators require Tier B/C files and run in the private mother repository; they are deliberately not part of the public snapshot."
+  },
+  "validatorsNotInPublicSnapshot": [
+    "tools/check_alignment.py",
+    "tools/verify_imports.py",
+    "scripts/check_error_codes.py",
+    "scripts/check_enums.py",
+    "scripts/check_codegen_guard.py",
+    "scripts/check_upstream_repos.py",
+    "scripts/build_site.py --check",
+    "scripts/check_site_ui.py",
+    "scripts/check_brand_guard.py",
+    "scripts/check_lockfiles.py",
+    "scripts/check_legal_guard.py",
+    "scripts/check_docs_i18n.py",
+    "python -m unittest discover -s tests/unit"
+  ],
+  "rationaleForExcludingValidators": "These parse apps/, packages/, site/ or brand/. In a trimmed snapshot their minimum-target protection would either fail loudly or be silently skipped. Rather than relax any of them, they stay in the private mother repository where their full target set exists. The public workflow says this explicitly instead of appearing green.",
+  "sensitiveScan": {
+    "fragmentPairs": [
+      [
+        "66.85.",
+        "92.72"
+      ],
+      [
+        "2602:",
+        "f38e"
+      ],
+      [
+        "d4",
+        "networks"
+      ],
+      [
+        "BEGIN ",
+        "OPENSSH PRIVATE KEY"
+      ],
+      [
+        ".workbuddy/",
+        "vps"
+      ],
+      [
+        "id_",
+        "ed25519"
+      ]
+    ],
+    "tokenDigests": [
+      "74a47e57d9679eec8ababb9ce131be8f9bcc73d6c5ff051029ff1bbc5d276d3e",
+      "e5766a569dab4e69ac3e44383c62de5b1fdafa6ad3c3cb5274091301477a1662"
+    ],
+    "note": "fragmentPairs are joined at runtime for host/key detection. Private-account tokens are matched only by one-way SHA-256 digest over lowercase [a-z0-9_]+ tokens, so no reconstructible identity fragment is shipped in the public tree. Empty tokenDigests is a hard failure. Any hit is a hard failure, not a warning."
+  }
+}

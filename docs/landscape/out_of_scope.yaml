@@ -1,0 +1,73 @@
+# Out-of-scope register — specification §29.5
+#
+# MUST: every row of the §29.5 table has one record here, with `since` and `revisit_at`.
+# Quarterly review confirms whether a decision should be flipped.
+# Flipping requires a version bump + documentation change + tests; it is never a verbal change.
+# This is a scope record, NOT a declaration of the project's long-term direction.
+
+schema_version: 1
+spec_version: v6.1
+generated: "2026-11-29"
+review_cadence: quarterly
+next_review: "2027-02-28"
+flip_requires:
+  - specification version bump
+  - documentation update (including docs/LEGAL.md where legal scope is affected)
+  - regression tests
+  - public, dated decision record
+
+items:
+  - id: self_hosted_skill_runtime
+    decision: not_implemented
+    scope: v6.1
+    summary: "Self-hosting remote Skill execution (Smithery-style gateway); only the ogb://gateway declaration exists."
+    reason: "Execution sandbox cost and security responsibility would undermine unattended operation (chapter 23)."
+    since: v6.1
+    revisit_at: "2027-02-28"
+    status: active
+
+  - id: payments_subscriptions_revenue_share
+    decision: out_of_scope_for_this_version
+    scope: v6.1
+    summary: "No checkout, billing or revenue-share implementation in the v6.1 delivery."
+    reason: "YAGNI and version scope control (spec 18.7, 18.8, V3-20). This is NOT a 'never commercialise' pledge; reversal requires a formal public specification revision per reading note 8."
+    since: v6.1
+    revisit_at: "2027-02-28"
+    status: active
+
+  - id: full_site_mirroring
+    decision: prohibited
+    scope: all_versions
+    summary: "Bulk mirroring or scraping third-party content into the catalog."
+    reason: "Licensing and legal risk; spec 11.1 single-entry principle. Mirrors of official content are allowed only with attribution and instanceRole=mirror (20.7, 22.4)."
+    since: v6.1
+    revisit_at: "2027-02-28"
+    status: active
+
+  - id: commercial_asset_price_aggregation
+    decision: not_implemented
+    scope: v6.1
+    summary: "Price comparison or aggregation against commercial asset stores."
+    reason: "Outside the open-source scope of this version; not a directional statement."
+    since: v6.1
+    revisit_at: "2027-02-28"
+    status: active
+
+  - id: full_i18n
+    decision: deferred
+    target: v1.1
+    summary: "Full i18n framework; v1 externalises user-visible copy into messages/en.json with the structure reserved."
+    reason: "Structure must exist now to avoid a rewrite; full translation waits for real usage."
+    since: v6.1
+    revisit_at: "2027-02-28"
+    status: active
+    note: "The static marketing/prototype site is bilingual (EN default, ZH via ?lang=zh) independently of this backend item."
+
+  - id: yanked_version_semantics
+    decision: deferred
+    target: v1.1
+    summary: "npm/crates-style `yanked` version semantics."
+    reason: "Soft delete and delisting (11.7) are sufficient for v1; yank needs immutable version semantics to avoid a half-feature."
+    since: v6.1
+    revisit_at: "2027-02-28"
+    status: active

@@ -1,0 +1,37 @@
+{
+  "legalName": "OpenGameBase",
+  "projectName": "OpenGameBase",
+  "tagline": "The Infrastructure for Open Game Development",
+  "since": "2026",
+  "specVersion": "6.4",
+  "status": "pre-alpha",
+  "instanceRole": "origin",
+  "canonicalOrigin": "https://opengamebase.com",
+  "canonicalOrigins": [
+    "https://opengamebase.com",
+    "https://www.opengamebase.com"
+  ],
+  "contactSecurity": "https://github.com/opengamebase/public/security/policy",
+  "contactLegal": "https://github.com/opengamebase",
+  "contactLegalConfigured": false,
+  "contactNote": "No monitored legal mailbox or registered DMCA agent is configured; contact the repository owner through the GitHub project profile at https://github.com/opengamebase and state that the message is a legal notice. Rights and takedown requests are handled through the verifiable takedown-intake flow (docs/COPYRIGHT.md). See docs/COPYRIGHT.md, docs/LEGAL.md and docs/RISK_ASSESSMENT.md.",
+  "codeLicense": "MIT",
+  "contentLicenseDefault": "CC-BY-SA-4.0",
+  "trademarkNotice": "OpenGameBase 名称与 Logo 为项目维护者标识，未宣称已注册商标；fork / 自托管实例须按 22.4 规则改名或标注。",
+  "assets": {
+    "logoLight": "/assets/ogb-mark.svg",
+    "logoDark": "/assets/ogb-mark-inverse.svg",
+    "favicon": "/assets/ogb-favicon.svg",
+    "brandSource": "/site/assets/"
+  },
+  "legalDocuments": {
+    "disclaimer": "docs/LEGAL.md",
+    "takedown": "docs/COPYRIGHT.md",
+    "privacy": "docs/PRIVACY.md",
+    "terms": "docs/TERMS.md",
+    "trademark": "docs/TRADEMARK.md",
+    "contentPolicy": "docs/CONTENT_POLICY.md",
+    "riskRegister": "docs/RISK_ASSESSMENT.md",
+    "security": "SECURITY.md"
+  }
+}

@@ -1,0 +1,36 @@
+# contract-layer CI only: the public Tier A snapshot carries no apps/, tests/,
+# site/ or brand/ tree and only the explicitly listed packages/ paths, so the
+# full validator set cannot honestly run here.
+name: Contract-layer CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Specification integrity (P0 = 0, P1 = 0)
+        run: python tools/verify_spec.py
+      - name: Agent-readable contract layer and snapshot integrity
+        run: python scripts/check_agent_layer.py --snapshot
+      - name: Write honest CI summary
+        run: |
+          {
+            echo "## Contract-layer CI only"
+            echo ""
+            echo "Only checks that are genuinely executable on the public Tier A snapshot run here."
+            echo "Site, implementation, brand, legal and i18n validators require Tier B/C files"
+            echo "and run in the private engineering mother repository instead."
+            echo "These are static contract checks; no API, catalog, account or MCP server is running."
+          } >> "$GITHUB_STEP_SUMMARY"

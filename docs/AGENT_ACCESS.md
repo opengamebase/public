@@ -1,0 +1,56 @@
+# Agent access and verification boundary
+
+Version: `OGB-AGENT-ACCESS-2026-12-05`  
+Status: proposed L2 access baseline, implemented in the private reference code; **not a hosted service offer**.
+
+OpenGameBase is pre-alpha. There is no public API, hosted MCP endpoint, account system or verified public catalogue entry. The public catalogue size is 0. This document tells an Agent what to check and when to stop; it does not create an account, credential, grant or verification receipt.
+
+## 1. Start here
+
+1. Read `https://opengamebase.com/llms.txt` and report the current service status.
+2. Do not scrape, bulk export, bypass an access control, or treat discovery as listing permission.
+3. Never submit a private key, API token, password, secret, unpublished private corpus or unnecessary personal data.
+4. If public verification is unavailable, stop and use the GitHub verification-request route when the repository is public:
+   `https://github.com/opengamebase/public/issues/new?template=verification_request.yml`
+5. Never claim that a resource or work was verified without a verifiable receipt. A source URL, licence label, HTTP 200 response or completed download is not a verification receipt.
+
+## 2. Free boundary
+
+Public open material remains reusable under its own licence. Limited basic verification is intended to be available without charge when a service is separately approved and deployed. That intention does not promise unlimited computation, bulk export, the private candidate corpus, every future feature or unrestricted automated collection.
+
+Higher-demand hosted access would require a separate public specification revision and explicit terms before being offered. No checkout, price or commercial tier is currently offered. Ranking, review outcomes and trust results are not for sale.
+
+## 3. Controller and Agent grant
+
+An Agent acts for its human or organisation controller. The proposed grant binds:
+
+- a revocable Agent identity and Ed25519 public key;
+- this access version and a digest of the acceptance statement;
+- explicit disclaimer acceptance and controller confirmation;
+- independent `serviceUpdatesOptIn`, defaulting to false;
+- scopes, grant state and revocation.
+
+A grant is pseudonymous. It is not KYC, proof of authorship, proof of resource ownership, a licence grant or permission to publish. Service updates are optional and can be disabled independently. Task receipts and necessary security/revocation notices are not marketing consent.
+
+## 4. Signed requests
+
+Agent credentials require an Ed25519 signature over a domain-separated canonical request containing the access version, Agent id, method, path/query, Unix timestamp, one-time nonce and request-body SHA-256. The corresponding headers are:
+
+- `X-OGB-Agent-Id`
+- `X-OGB-Timestamp`
+- `X-OGB-Nonce`
+- `X-OGB-Signature`
+
+The private reference implementation rejects stale requests, altered bodies, revoked or outdated grants, reused nonces and replay-cache failure. No private signing key is sent to OpenGameBase. These protocol rules do not assert that a public endpoint is deployed.
+
+## 5. Callbacks and two-way communication
+
+A callback URL must use HTTPS and echo a fresh activation challenge before becoming active. Callback control proves only control of that endpoint, not authorship or licensing rights. Signed deliveries bind event id, timestamp, nonce and body digest. Rotation and revocation are supported in the private reference route.
+
+Private, loopback, link-local, multicast and other non-public destinations are rejected. Redirects are bounded and may not forward a challenge or signed payload to another origin. Production deployment additionally requires an outbound egress policy, secrets management and multi-instance replay/quota testing.
+
+## 6. Verification and legal limits
+
+Static alignment, a protocol test, a licence finding or a local dry-run is not production certification, legal advice or a safety guarantee. Verification scope and limitations must be stated in the receipt.
+
+The current static-site terms remain in force. A hosted service requires separately published and reviewed service terms before launch. No monitored legal mailbox or registered copyright agent is configured; do not invent one. Rights and legal routes are described at `https://opengamebase.com/legal.html`.

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "opengamebase.registered-gaps",
+  "status": "documentation-of-implemented-extensions",
+  "note": "These are L2 schema extensions implemented in the private reference code and formally registered in docs/SPEC_GAP_REGISTER.md. They are NOT part of the specification body; v6.4 was adopted on 2026-12-13. Checkers may treat a table listed here as an explained extra; they must not pretend the specification already lists 41 tables. specTextGaps are documentation/specification-text items only; they are not schema extensions and they are not in force as v6.2.",
+  "pgTableExtensions": [
+    {
+      "id": "G-20",
+      "table": "source_probes",
+      "migration": "0004_directory_layer",
+      "status": "REGISTERED_IMPLEMENTED_PENDING_V62",
+      "summary": "Outbound source-liveness probes attached to games/assets/skills. Implemented in the directory layer. Pending v6.2 recognition. Do not treat as a v6.1 contract table."
+    },
+    {
+      "id": "G-38",
+      "table": "agent_grants",
+      "migration": "0006_agent_trust_channels",
+      "status": "REGISTERED_IMPLEMENTED_PENDING_V62",
+      "summary": "Versioned Agent controller grants bind an mcp identity to an Ed25519 public key, agreement digest, disclaimer acceptance and independent notification choice. Implemented as a private L2 reference pending v6.2; not a v6.1 table, KYC or authorship proof."
+    }
+  ],
+  "specTextGaps": [
+    {
+      "id": "G-21",
+      "topic": "section-1.2-stack-drift",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "v6.1 §1.2 still locks Next.js 14.2.x, Pydantic 2.9.x and Meilisearch 1.10. The private reference implementation currently uses Next.js 15.1.x, React 19, Pydantic 2.14.x and Meilisearch v1.12. Registered for a future v6.2 pin update. Does not amend v6.1 and does not require downgrading the implementation.",
+      "doesNotAmend": "v6.1 §1.2"
+    },
+    {
+      "id": "G-22",
+      "topic": "undefined-RV-6.1-to-6.5",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Chapter 15 P0-4 cites RV-6.1…6.5, but chapter 6 has no RV-6.x definition lines. verify_report.json flags RV-6.1 as referenced without a definition. Proposed wording is in SPEC_V6.2_DRAFT.md only. Does not backfill the in-force v6.1 body.",
+      "doesNotAmend": "v6.1 chapter 6"
+    },
+    {
+      "id": "G-23",
+      "topic": "missing-normative-mirror-blocklist",
+      "status": "DONE",
+      "summary": "v6.1 references docs/mirror-blocklist.md at lines 2850, 5664, 6580 and RV-28.13. Applied 2026-12-07: the file exists with an ownership statement and an integer list version, scripts/mirror_blocklist.py parses it and exports machine/mirror-blocklist.json, scripts/check_mirror_blocklist.py is a Makefile gate covering the export, 7306 candidate urls and fail-closed behaviour, and scripts/import_qc_candidates.py refuses a blocklisted source at admission. The list is empty because no aggregator has been verified as refusing mirroring.",
+      "doesNotAmend": "v6.1 mirror-blocklist references; no list entry is claimed to exist or be verified, and RV-28.13 is not covered because its project_url admission path belongs to the chapter 28 usage-claim surface, which has no implementation"
+    },
+    {
+      "id": "G-24",
+      "topic": "unstructured-license-expressions-and-file-evidence",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Licence expressions such as MIT OR Apache-2.0, per-file exceptions, and multi-facet evidence cannot be preserved by a single license_spdx string or one evidence URL. Proposed expression-tree, facet/file scopes, evidence hashes and attribution maps remain not in force.",
+      "doesNotAmend": "v6.1 licence string fields; additional_license_evidence is an internal experiment only"
+    },
+    {
+      "id": "G-25",
+      "topic": "external-dependency-freedom-and-engine-compatibility",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Open plugin or tool code does not make a required external SDK, account, or service free. Current facets do not record dependency freedom or engine-version compatibility matrices. Proposed metadata remains not in force.",
+      "doesNotAmend": "v6.1 facet model"
+    },
+    {
+      "id": "G-26",
+      "topic": "default-distribution-unit-and-component-scope",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "A record-level data_freedom label cannot safely erase a hard reject on a required component. Propose defining the default redistributable unit and required/optional/excluded component scopes before any contract change.",
+      "doesNotAmend": "v6.1 data_freedom and hard-reject rules"
+    },
+    {
+      "id": "G-27",
+      "topic": "agent-adoption-capability-and-verification-facets",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Internal batch 5 separates real resource_role, network/filesystem/process/secrets/external-account permissions, dependency freedom, coverage IDs, Skill shape, MCP manifest validation and runtime verification. These facets are needed to prevent licence text from being misread as adoption permission or a safety result.",
+      "doesNotAmend": "v6.1 game/asset/skill types, permission schema and verification contract; agent_adoption is internal only and not a safety score"
+    },
+    {
+      "id": "G-28",
+      "topic": "discovery-topic-coverage-for-internal-expansion",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "The scale-wave1 collector searches a narrow game-specific topic set, which is the binding constraint on the per-category floors. A read-only upstream probe on 2026-12-02 measured topic:audio 6244, topic:music 6639, topic:font 1772, topic:3d-models 874 and topic:pixel-art 1372, versus topic:game-audio 55 and topic:game-assets 162. Wider topics are discovery only: every candidate still requires the same root licence body, README body, category-specific tree-path evidence and adversarial role review.",
+      "doesNotAmend": "v6.1 evidence thresholds, role-evidence rules or the quality floor; a wider topic is not evidence of a resource role"
+    },
+    {
+      "id": "G-29",
+      "topic": "game-domain-semantic-role-and-external-content-evidence",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Internal classifiers accepted forkrun as an engine from generic software language and shabda as a template from samples/project markers, without using README evidence. Conservative internal guards must distinguish semantic role from direct game-development relevance and surface external account, network and third-party-content licence facets. Forkrun is general shell parallelisation; shabda is a Freesound download tool whose root MIT licence does not clear downloaded samples.",
+      "doesNotAmend": "v6.1 types, licence whitelist, evidence thresholds or quality floors; unresolved facets remain held and root licences never cover external downloads"
+    },
+    {
+      "id": "G-30",
+      "topic": "agent-skill-frontmatter-and-package-directory-contract",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "The shared SKILL.md validator parses nine mandatory sections but no YAML frontmatter, and does not check that name equals the directory name, that referenced references/scripts/assets paths exist, that the package directory stays clean, or that the catalogue index agrees with the directory tree. The widely used Agent Skills shape carries frontmatter name/description plus optional license/compatibility/metadata/allowed-tools. Any support must be an optional additional layer that maps onto the existing sections, must keep the standard-library-only rule, and must record the migration scope before it is applied to the existing skills records.",
+      "doesNotAmend": "v6.1 section 8.1 SKILL.md shape or the evidence gate"
+    },
+    {
+      "id": "G-31",
+      "topic": "verification-tier-depth",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Skill shape, MCP manifest and runtime verification are binary not_run/passed states, and every internal candidate currently reports runtime_verification = not_run. The enum cannot express static shape checks, deterministic multi-route simulation, sandbox execution, preview generation and a pre-publication re-check as separate tiers. A tiering must never let a higher tier imply a lower one, must keep not_run truthful while other tiers are pending, and must not turn a static check into a runtime claim.",
+      "doesNotAmend": "v6.1 verification states or the prohibition on claiming unexecuted checks"
+    },
+    {
+      "id": "G-32",
+      "topic": "publisher-identity-bound-to-artifact-digest",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "No record carries a verifiable statement that this publisher produced this digest at this time. The industrial answers are Sigstore keyless signing with a Rekor transparency log, in-toto Statement v1, SLSA provenance predicates, npm provenance and PyPI Trusted Publishing. Any mechanism must keep the offline-verifiable property, must not be presented as proof of authorisation, and must be optional for records that cannot yet produce one.",
+      "doesNotAmend": "v6.1 attestation fields or any ownership or authorisation transfer"
+    },
+    {
+      "id": "G-33",
+      "topic": "ai-generation-provenance-facet",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "No field distinguishes human-authored, AI-assisted, partially AI-generated and AI-generated content, or states which parts of a work were machine-produced. Nearby conventions are itch.io's six-value AI Assistance facet, Fab's is_ai_generated boolean, the Godot Asset Store #ai/#noai tags, and an evidence-based wording standard that layers claims as observed/derived/inferred with evidence ids. A provenance facet must express partial contribution, must not be a boolean, and must not be presented as legal advice for any jurisdiction.",
+      "doesNotAmend": "v6.1 item fields or any AI-labelling legal conclusion"
+    },
+    {
+      "id": "G-34",
+      "topic": "local-actor-action-resource-hash-audit-chain",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Usage records, analytics events and hash history do not form a queryable actor-action-item-hash-time chain. A local append-only sidecar may bind an explicitly configured pseudonymous actor, client, action, item and exact hash kind/resource SHA-256 to a timestamp and previous/event hashes. It must reject PII and secret leakage, distinguish metadata from artifact content hashes, verify the full chain before append, and remain outside the public site and frozen MCP tool contract.",
+      "doesNotAmend": "v6.1 endpoints, tables, MCP tools or identity claims; offline copies and non-reporting clients remain unobservable"
+    },
+    {
+      "id": "G-35",
+      "topic": "ai-native-artifact-game-domain-evidence",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "The AI-native scale collector checks licences, fixed revisions, content hashes and artifact roles but does not require direct game-development relevance. A conservative internal guard may require explicit game, game-engine or game-AI evidence in the frozen repository identity or tags, retain the matched evidence, and hold unresolved models and datasets outside the formal candidate export. Existing records must be re-reviewed without being presumed relevant or irrelevant.",
+      "doesNotAmend": "v6.1 categories, licence or evidence thresholds; missing relevance evidence means held rather than non-game, and static relevance is not runtime, authorisation or public-listing approval"
+    },
+    {
+      "id": "G-36",
+      "topic": "limited-free-verification-and-hosted-compute-boundary",
+      "status": "REGISTERED_IMPLEMENTED_PENDING_V62",
+      "summary": "Public open material and limited verification are separated from metered hosted computation, bulk export and private sample collections. No checkout, pricing, paid ranking or commercial launch is implemented.",
+      "doesNotAmend": "v6.1 or any adopted commercial term; v6.2 remains unadopted"
+    },
+    {
+      "id": "G-37",
+      "topic": "early-request-cost-and-trusted-proxy-guard",
+      "status": "REGISTERED_IMPLEMENTED_PENDING_V62",
+      "summary": "A private pre-database Redis budget, trusted-proxy boundary, weighted request costs and per-worker concurrency breaker are implemented with adversarial tests. Process-local concurrency is not fleet-wide and no public endpoint is deployed.",
+      "doesNotAmend": "v6.1 endpoints, tiers or public-service status"
+    },
+    {
+      "id": "G-39",
+      "topic": "verified-webhook-activation-signing-and-replay-protection",
+      "status": "REGISTERED_IMPLEMENTED_PENDING_V62",
+      "summary": "The existing webhook route now supports challenge activation, encrypted signing secrets, rotation and revocation. The private service adds SSRF destination checks, same-origin bounded redirects, HMAC delivery signatures, replay protection and bounded retries. Production egress firewall and a deployed dispatcher remain separate requirements.",
+      "doesNotAmend": "v6.1 route count, ownership or authorship evidence, or public deployment status"
+    },
+    {
+      "id": "G-40",
+      "topic": "verification-read-narrow-exception",
+      "status": "DONE",
+      "summary": "Section 11.1 admitted content only from author submissions and the reading notes stated no crawling without qualification, leaving re-reading an upstream public licence file for an existing candidate in an undefined zone. Adopted in v6.3 on 2026-12-07: single file, read-only, rate-limited, observed_commit and observed_at recorded, no mirroring, no discovery of new entries, mirror blocklist takes precedence, authorisation status unchanged, multi-token rotation still forbidden.",
+      "doesNotAmend": "nothing further; the exception explicitly does not resolve data_freedom, which needs repository-tree reads and is out of scope. No fetcher is implemented and none is claimed: the specification now permits the read, the repository does not perform it"
+    },
+    {
+      "id": "G-41",
+      "topic": "ai-generated-asset-weights-and-output-rights",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "A single license_spdx field and the G-02 facets cannot separate the licence of the code, the licence of the model weights and the rights in generated output. Verified 2026-12-08: tencent-hunyuan/Hunyuan3D-2.1 ships a custom agreement (GitHub API NOASSERTION) while its Hugging Face weights are other / tencent-hunyuan-community, and the agreement states that Tencent claims no rights in Outputs while the user is solely responsible for them; VAST-AI-Research/TripoSR code is MIT and the stabilityai/TripoSR weights are mit on Hugging Face; OpenDCAI/GameFactory-3A is Apache-2.0 while its models/README.md lists an audio model whose weights are CC-BY-NC. UNVERIFIED: the microsoft/TRELLIS weight licence (the Hugging Face model card returned HTTP 401).",
+      "doesNotAmend": "v6.1 licence fields; not an admission decision, not legal advice, not a claim that any model or output may be used commercially, and not a statement that the G-02 facets already cover this"
+    },
+    {
+      "id": "G-42",
+      "topic": "territory-restriction-facet",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "No facet can express a geographic exclusion. Verified 2026-12-08: the Hunyuan3D 2.1 agreement defines Territory as worldwide excluding the European Union, United Kingdom and South Korea (section 1.l) and states that use outside the Territory is unlicensed (section 5.c).",
+      "doesNotAmend": "v6.1 facet model; not a claim that any specific record or user is affected, not a compliance determination and not legal advice"
+    },
+    {
+      "id": "G-43",
+      "topic": "licence-scale-threshold-facet",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "No facet can express a condition that depends on the licensee's size. Verified 2026-12-08: section 4 of the Hunyuan3D 2.1 agreement requires a separate licence from Tencent when the licensee's products exceed 1 million monthly active users on the release date.",
+      "doesNotAmend": "v6.1 facet model; not a claim about any user's monthly active users, not a compliance determination, and not permission for a record to state a threshold it has not verified"
+    },
+    {
+      "id": "G-44",
+      "topic": "asset-redistribution-restriction-and-label-mismatch",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "No facet separates use inside a product from redistribution of the assets themselves, and nothing requires the licence page to be read rather than the label. Verified 2026-12-08: Quaternius site metadata reads CC0 License while quaternius.com/license.html is the Quaternius Asset License v1.0 (last updated 2026-08-28), which allows personal, educational and commercial use with no credit but prohibits reselling or redistributing the assets themselves (including modified) as assets and prohibits misrepresenting authorship; Kenney (kenney.nl/support) and ambientCG (homepage) state CC0 with commercial use and no attribution. UNVERIFIED: the KayKit licence; the Poly Pizza per-model licence mix (site returned HTTP 403); the exact Sketchfab Creative Commons variant list; Poly Haven's CC0 statement page (only its live counts were read: 1001 HDRIs, 875 textures, 522 models); Kenney's logo restriction.",
+      "doesNotAmend": "v6.1 licence whitelist, which G-07 still decides; not a claim that any of these sites is unsafe or non-compliant, not a crawl or import permission (section 11.1 is author-submission only), and not a statement that a label check can replace reading the licence page"
+    }
+  ]
+}

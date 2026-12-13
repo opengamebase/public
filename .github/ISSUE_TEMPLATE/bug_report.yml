@@ -1,0 +1,85 @@
+name: Bug report
+description: Something in the code, the contract checks, or the specification contradicts itself.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. OpenGameBase is pre-alpha — there is no hosted service, so please test
+        against a local checkout and say so below.
+
+        **Do not report security vulnerabilities here.** Use the Security tab → "Report a
+        vulnerability" (see SECURITY.md).
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - apps/api (FastAPI)
+        - apps/mcp (MCP server)
+        - apps/web (Next.js)
+        - site/ (landing page)
+        - sandbox image / runner
+        - specification text
+        - contract checks / tooling
+        - docs
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or version
+      description: Output of `git rev-parse --short HEAD`.
+      placeholder: e.g. a4587ae
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Actual behavior, including the full error text or HTTP status.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: Quote the specification section if the expectation comes from the contract (e.g. §6.2, §12.4).
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python/Node version, Docker version, and which services were running.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
+        - label: I ran the relevant contract checks and included their output where useful.
+          required: false

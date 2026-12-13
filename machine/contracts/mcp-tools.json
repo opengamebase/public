@@ -1,0 +1,19 @@
+{
+  "generatedOn": "2026-12-13",
+  "kind": "opengamebase.mcp-tools",
+  "note": "Names and the protocol contract are statically aligned. No MCP server is running end-to-end.",
+  "protocolVersion": "2026-07-28",
+  "recordCount": 7,
+  "schemaVersion": "1.0.0",
+  "sdkConstraint": "mcp>=2.0,<3",
+  "source": "tools/alignment_report.json -> mcp.spec",
+  "tools": [
+    "ogb_check_license",
+    "ogb_get_skill",
+    "ogb_install_skill",
+    "ogb_search_assets",
+    "ogb_search_games",
+    "ogb_search_skills",
+    "ogb_submit_skill"
+  ]
+}

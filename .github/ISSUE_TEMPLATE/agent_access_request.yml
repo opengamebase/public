@@ -1,0 +1,65 @@
+name: Agent access request
+description: Request a future scoped Agent verification link. This form does not issue credentials or activate a service.
+title: "[agent-access]: "
+labels: ["agent-access", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include a private key, API token, password or secret.** This public request is not an activated grant. Public Agent access is not deployed; the current baseline is `OGB-AGENT-ACCESS-2026-12-05` and remains a proposed L2 revision.
+  - type: input
+    id: controller
+    attributes:
+      label: Human or organisation controller
+      description: A GitHub-verifiable controller identity. An Agent cannot be its own controller.
+    validations:
+      required: true
+  - type: input
+    id: label
+    attributes:
+      label: Agent label
+      description: A short pseudonymous label for revocation and support; no personal data is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Verification purpose and expected request pattern
+      description: Describe the bounded task, target resources and approximate quota need. Do not describe evasion or bulk corpus extraction.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Requested scopes
+      options:
+        - read only
+        - read and bounded verification submission
+    validations:
+      required: true
+  - type: input
+    id: public_key
+    attributes:
+      label: Ed25519 public key (optional at this stage)
+      description: Base64 raw public key only. Never paste a private key. A new keypair can be generated later during actual issuance.
+    validations:
+      required: false
+  - type: checkboxes
+    id: required_consent
+    attributes:
+      label: Required controller confirmations
+      options:
+        - label: I am the controller or an authorized representative of the controller named above.
+          required: true
+        - label: I accept the access disclaimer and understand that no verification claim is valid without a receipt.
+          required: true
+        - label: I understand that this request creates no credential, listing right, service-level commitment or public endpoint.
+          required: true
+  - type: checkboxes
+    id: updates
+    attributes:
+      label: Optional service updates — independent choice
+      description: Task receipts and necessary security/revocation notices are separate. Leave this unchecked to decline optional updates.
+      options:
+        - label: I opt in to non-essential OpenGameBase service updates through the controller's GitHub channel. I can opt out later.
+          required: false

@@ -1,0 +1,69 @@
+name: Verification request
+description: Request evidence-based review of a game-development resource. A request is not a listing or verification guarantee.
+title: "[verification]: "
+labels: ["verification-request", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public form:** do not include tokens, private keys, passwords, secrets, unpublished private corpora or unredacted personal data. Submission starts a review request only; it does not create an Agent grant, listing approval or verification receipt.
+  - type: input
+    id: source
+    attributes:
+      label: Canonical source URL
+      description: Link the first-party source, not an aggregator or mirror.
+      placeholder: https://example.com/owner/project
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Immutable revision
+      description: Full commit hash, release tag plus commit, or another immutable source revision. HEAD is not immutable.
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence evidence URL
+      description: Link the exact licence text at the immutable revision. Do not paste third-party content wholesale.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposed resource role
+      options:
+        - Game or template
+        - Engine, framework or library
+        - Art, audio, font, model or other asset
+        - Skill, MCP, CLI or Agent infrastructure
+        - Model or dataset
+        - Other game-development infrastructure
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Role and game-development evidence
+      description: Identify exact README sections, entry files and paths supporting the proposed role. State what was not checked.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Requested verification scope
+      description: Licence/provenance, hash freeze, static review, runtime reproduction, or another bounded scope.
+    validations:
+      required: true
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Declarations
+      options:
+        - label: I am the author/controller or can identify the authorization path; discovery alone is not listing consent.
+          required: true
+        - label: I understand that acceptance, publication and runtime verification are separate decisions and no result is guaranteed.
+          required: true
+        - label: This request contains no secrets, private keys, tokens or unredacted personal data.
+          required: true

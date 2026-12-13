@@ -1,0 +1,66 @@
+name: Feature or specification change
+description: Propose a capability, an API change, or an edit to specification v6.1.
+title: "[proposal]: "
+labels: ["proposal", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The specification is the source of truth, so a change to behavior is usually a change to
+        specification v6.1 first. Use this form to make that case.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of change
+      options:
+        - Specification clarification (no behavior change)
+        - Specification revision (behavior change)
+        - New capability
+        - Developer experience / tooling
+        - Documentation
+        - Site / public copy
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard, missing, or contradictory today? Be concrete.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change, and in which section of the specification?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including "do nothing" and the cost of each option.
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility and migration
+      description: Does this break existing clients, archives, mirrors, or exported data?
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the current specification text and this is not already specified.
+          required: true
+        - label: I understand the scope constraints in v6.1 §1 (no payment, no paid placement, no lock-in).
+          required: true

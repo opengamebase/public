@@ -1,0 +1,32 @@
+{
+  "format": "ogb-archive",
+  "version": 1,
+  "exportedAt": "2026-12-09T04:16:46.020214+00:00",
+  "sourceSite": "http://127.0.0.1:8000",
+  "sourceSiteId": "00000000-0000-0000-0000-0000000000f1",
+  "instanceKeyId": "synthetic-fixture-key",
+  "counts": {
+    "games": 0,
+    "assets": 1,
+    "skills": 0,
+    "files": 1
+  },
+  "bytes": 26,
+  "filters": {
+    "status": [
+      "approved"
+    ],
+    "since": null,
+    "until": "2026-12-09T04:16:46.020214+00:00"
+  },
+  "chunks": [
+    {
+      "name": "items/asset.part-001.jsonl",
+      "sha256": "1cb0dc8730945d18e0d7c6cdbafbfd3f1c107fbc6bf035d4f8402d81ca9151cf",
+      "bytes": 243
+    }
+  ],
+  "filesIndexSha256": "b71fb14d38bc56f64f28dd24e48d737bbe10687ac3c2812395f04dd3e0f2c9a8",
+  "attestationsSha256": "645b787ff27fb5d05dc4d16914f3f91a6c7777d2653d82284424d3bb1005f289",
+  "licenseNotice": "This archive transfers no rights; each item retains its own license and attribution obligations."
+}

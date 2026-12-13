@@ -1,0 +1,90 @@
+name: "Report infringement / request takedown — 侵权下架申请"
+description: "Rights holders: ask us to remove or delist published material. / 权利人：请求删除或下架已发布内容。"
+title: "[Takedown] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Read `docs/COPYRIGHT.md` first.** This project is pre-alpha: the site is a static UI
+        prototype with no hosted catalog, no user submissions and no accounts. We still accept
+        and act on notices about anything published in this repository or on the site.
+
+        **Do not post personal data or confidential evidence here.** This is a public issue.
+        Redact identity documents and unnecessary personal details. If you need a private
+        channel, use the repository's Security tab → *Report a vulnerability* and state clearly
+        that this is a legal notice, or contact the repository owner privately. We do not publish
+        the reporter's identity.
+
+        请先阅读 `docs/COPYRIGHT.md`。本项目处于 pre-alpha，网站是静态界面原型，暂无托管目录、
+        用户投稿或账号体系；但仓库与站点上的任何材料若涉嫌侵权，均可提交本通知。
+        本表单是**公开**的，请勿张贴身份证件或不必要的个人信息；如需私下提交，请走仓库
+        Security 页的私有报告通道并注明这是法律通知。我们不会公开举报人身份。
+
+        This form is an intake channel, not legal advice. Acting on a notice is a mitigation step,
+        not an admission of liability or a determination of ownership.
+  - type: dropdown
+    id: claim_type
+    attributes:
+      label: "Type of claim / 权利类型"
+      options:
+        - "Copyright / 著作权"
+        - "Trademark or confusing use / 商标或混淆性使用"
+        - "Publicity rights or personal data / 肖像权、个人信息"
+        - "Other / 其他"
+    validations:
+      required: true
+  - type: input
+    id: material_url
+    attributes:
+      label: "Exact URL of the disputed material / 被指侵权材料的准确链接"
+      description: "A repository file path, a page URL, or a direct asset URL. / 仓库文件路径、页面 URL 或直接资源链接。"
+      placeholder: "https://opengamebase.com/... or https://github.com/opengamebase/public/blob/main/..."
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: "Identify the protected work / 被保护作品的说明"
+      description: "Title, author, registration number if any, or a representative list. / 作品名称、作者、登记号（如有）或代表性清单。"
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: "Basis of your claim / 权利依据"
+      description: "Explain why the use is unauthorised. Attach public links to evidence where possible; do not upload identity documents. / 说明为何未经授权；可提供公开证据链接，请勿上传身份证件。"
+    validations:
+      required: true
+  - type: input
+    id: claimant
+    attributes:
+      label: "Your name or organisation / 权利人或机构名称"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: "Contact email / 联系邮箱"
+      description: "Used only to follow up on this notice. / 仅用于就本通知与您联系。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: "Required declarations / 必要声明"
+      options:
+        - label: "I have a good-faith belief that the use is not authorised by the rights holder, its agent or the law. / 我善意相信该使用未获权利人、其代理人或法律授权。"
+          required: true
+        - label: "The information in this notice is accurate, and I am the rights holder or authorised to act on their behalf. / 本通知信息准确，我是权利人或获授权代表其行事。"
+          required: true
+        - label: "I understand that a knowingly false notice may carry legal consequences. / 我理解明知虚假的通知可能承担法律后果。"
+          required: true
+        - label: "I have minimised personal data in this public filing. / 我已在本公开表单中最小化个人信息。"
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        **What happens next / 后续流程**（当前为静态站阶段）：我们通常在 **5 个工作日**内确认收到，
+        核实期间可先行移除或隐藏相关材料，随后通知相关方并接受反通知（counter-notice）。
+        未来托管服务上线后，按规格书 §11.7 执行 **4 小时内先下架后核实**并保留审计留痕。
+        详见 `docs/COPYRIGHT.md`。

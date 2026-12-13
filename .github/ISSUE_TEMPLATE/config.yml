@@ -1,0 +1,17 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report infringement / request takedown — 侵权下架申请
+    url: https://github.com/opengamebase/public/issues/new?template=takedown.yml
+    about: Rights holders: request removal or delisting of published material. Public form - redact personal data.
+  - name: Legal, privacy, terms & risk register
+    url: https://github.com/opengamebase/public/blob/main/docs/LEGAL.md
+    about: Disclaimers, jurisdictional map and the pre-launch compliance blockers.
+  - name: Security vulnerability
+    url: https://github.com/opengamebase/public/security/policy
+    about: Read the private reporting instructions first. Never open a public issue for a security problem.
+  - name: Read the specification first
+    url: https://opengamebase.com/
+    about: The public site links the specification, engineering status and contract evidence.
+  - name: Question or idea
+    url: https://github.com/opengamebase/public/issues/new/choose
+    about: No Discussions area yet. Open an issue with the closest template and describe the question or idea.

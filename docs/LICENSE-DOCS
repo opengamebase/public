@@ -1,0 +1,16 @@
+# 文档层许可（CC-BY-SA-4.0）
+
+本仓库中的项目文案、规格书、设计文档（`*.md`、`docs/`）以及 Logo 采用
+**Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** 许可。
+
+- 全文：https://creativecommons.org/licenses/by-sa/4.0/legalcode
+- 摘要：https://creativecommons.org/licenses/by-sa/4.0/
+
+你可以自由地分享与改编这些文档，但必须：给出适当署名、提供许可链接、说明是否作了修改；
+若你基于本文档改作并再分发，须采用相同许可（SA）。
+
+**名称与 Logo** 不属于 CC 许可范围，属项目维护者标识。fork / 自托管实例须按技术规格书
+22.4 改名或标注 `instanceRole`，避免被误认为官方实例。
+
+代码层许可是 MIT（见仓库根 `LICENSE`）；用户投稿内容沿用其各自 LICENSE，
+本站不做二次限制，导出时必须带署名（见技术规格书 22.2、20.3）。

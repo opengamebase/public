@@ -1,0 +1,49 @@
+# OpenGameBase
+
+> Specification-first infrastructure for open game development. Pre-alpha: the v6.4
+> specification and the static contract layer exist; there is NO public API, catalogue,
+> account system, MCP server or hosted database. The public site is a static statement
+> site plus UI prototype; prototype records are sample data.
+>
+> English is the primary working language. The v6.4 specification is authoritative in
+> Chinese only; the English guide is a non-normative companion.
+>
+> The canonical source for machine consumers is `machine/contract-manifest.json` and the
+> files it lists (each has a sha256). Do not scrape rendered HTML for contract facts.
+>
+> Repository visibility note: the official repository is currently PRIVATE. The absolute
+> URLs below are the stable raw paths that become anonymously reachable at publication;
+> until then, use the same paths relative to the repository root. No claim is made that
+> these links work for anonymous visitors today.
+
+## Contract layer (machine-readable)
+
+- [contract-manifest.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contract-manifest.json): index of every machine resource with format, stability, completeness, licence, sha256 and raw URL
+- [error-codes.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/error-codes.json): complete 78 error codes with symbols, HTTP status and messages
+- [enums.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/enums.json): complete 25 enums, specification/Python/migration parity asserted
+- [mcp-tools.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/mcp-tools.json): the 7 MCP tool names and the protocol contract (statically aligned; no server running)
+- [contract-summary.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/contract-summary.json): verified counts only — 59 endpoints, 41 PG tables, 17 protocol checks, 9 boundary checks, 158 RV, 12/12 regression. NOT a full endpoint or table-name export
+- [capabilities.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/capabilities.json): explicit statement of what is and is not available today
+- [ecosystem-sources.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/ecosystem-sources.json): non-normative open-game ecosystem taxonomy and source register
+- [public-manifest.json](https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/public-manifest.json): Tier A public file whitelist for the contracts-first publication boundary
+
+## Authority and guides
+
+- [AGENTS.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/AGENTS.md): guidance for coding agents, verification commands and red lines
+- [Specification v6.4 (Chinese, authoritative)](https://raw.githubusercontent.com/opengamebase/opengamebase/main/OpenGameBase技术规格书_v6.4_公开版.md): the single source of truth
+- [SPECIFICATION-en.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/SPECIFICATION-en.md): non-normative English guide, chapter map and verified numbers
+- [docs/README.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/README.md): English index covering every document
+- [ECOSYSTEM_TAXONOMY.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/ECOSYSTEM_TAXONOMY.md): category model and upstream ecosystem sources (non-normative)
+- [SPEC_GAP_REGISTER.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/SPEC_GAP_REGISTER.md): v6.2 gap register (G-01/G-02/G-07 adopted in v6.2; G-23 and G-40 are DONE, and G-40's verification-read narrow exception was written into the v6.3 body on 2026-12-07; G-41 to G-44 were registered on 2026-12-08 as PROPOSED / NOT APPLIED; every remaining item carries its own status in the register table, so read that status column rather than assuming NOT APPLIED). The register is not a specification amendment
+- [RELEASE_SCOPE_ERRATUM.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/RELEASE_SCOPE_ERRATUM.md): publication-scope decision record, not yet in force
+
+## Legal and compliance (pre-alpha baseline, not legal advice)
+
+- [LEGAL.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/LEGAL.md): disclaimer, jurisdictional map, Go/No-Go blockers
+- [COPYRIGHT.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/COPYRIGHT.md): infringement notice, removal/delisting, counter-notice
+- [PRIVACY.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/PRIVACY.md), [TERMS.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/TERMS.md), [TRADEMARK.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/TRADEMARK.md), [CONTENT_POLICY.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/CONTENT_POLICY.md), [RISK_ASSESSMENT.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/docs/RISK_ASSESSMENT.md)
+
+## Optional
+
+- [Site](https://opengamebase.com/): static statement site and UI prototype. Contains marketing copy, not contract data.
+- [README.md](https://raw.githubusercontent.com/opengamebase/opengamebase/main/README.md): project overview

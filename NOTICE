@@ -1,0 +1,58 @@
+OpenGameBase
+Copyright (c) 2026 OpenGameBase contributors
+
+This distribution contains material under more than one licence:
+
+  * Code (apps/, packages/, scripts/, tools/, site/, brand/tools/ in the
+    engineering mother copy): MIT — see LICENSE. The Tier A public snapshot
+    contains only the code paths explicitly listed in machine/public-manifest.json.
+  * Documentation, the technical specification, project copy, logo and brand
+    material (docs/, brand/, *.md): CC BY-SA 4.0 — see docs/LICENSE-DOCS.
+  * User-submitted content (a planned, not yet existing capability): each
+    artifact keeps its own licence and attribution; see docs/CONTENT_POLICY.md.
+
+Third-party dependencies are pinned in apps/api/uv.lock and
+apps/web/package-lock.json in the private engineering mother copy. Those
+lockfiles are not part of the Tier A snapshot. Each package keeps its own
+licence; neither lockfile grants any additional rights. No third-party source
+code, game, art asset, Skill, private candidate corpus or evidence archive is
+bundled, mirrored or re-hosted in the Tier A snapshot.
+
+"OpenGameBase" and the open-frame logo are project identifiers. No trademark
+rights are granted by the MIT or CC BY-SA 4.0 licences. Forks and self-hosted
+instances must follow the renaming and labelling rules in specification §22.4
+and docs/TRADEMARK.md. References to GitHub, X, game engines, package registries
+and other third parties are nominative and do not imply endorsement or affiliation.
+
+The signed source declarations described in the specification are statements by
+submitters. They are not copyright registrations, not notarisation and not proof
+of ownership.
+
+Publication history
+-------------------
+
+The official repository was briefly public with three commits. During that
+window the then-published material was distributed under the licences in force
+at the time: MIT for code (LICENSE) and CC BY-SA 4.0 for documentation, the
+specification, project copy and logo (docs/LICENSE-DOCS).
+
+Those three commits were later replaced by a single clean initial commit with
+an official identity (d08ae18), and the official repository was made private.
+Rewriting a repository does not revoke rights already granted to anyone who
+obtained that material under those licences. We do not claim otherwise, and we
+do not describe the earlier publication as if it never happened.
+
+The contracts-first publication boundary in decision OGB-DR-2026-11-29-01 is
+adopted but not yet in force. Once effective, it applies to future versions and
+future publications only; it does not withdraw licences already granted.
+
+The specification was adopted at v6.2 (owner decision, 2026-12-05): the v6.2
+text is now the operative specification, and the Chinese v6.2 body is the single
+source of truth for the contract. Counsel review of the publication history and
+of the revised long-term wording remains a pre-publication blocker for making
+the repository public; adoption of v6.2 does not by itself close that blocker.
+
+This project is pre-alpha. The candidate public snapshot contains contract
+definitions and static verification evidence; no API, catalog, account system
+or hosted service is running. The public catalog size is 0. See README.md,
+docs/LEGAL.md and docs/RISK_ASSESSMENT.md.

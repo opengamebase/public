@@ -1,0 +1,169 @@
+# 环境与构建产物
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# 合成夹具公钥必须随公开树发布（2026-12-09）。上面两条规则本意是保护私钥，
+# 但同样匹配公钥，会让 `git add <目录>` 静默跳过公钥文件且不报错。
+# 该否定只针对这一条公钥路径，不取消对任何私钥的保护。
+!packages/shared_schemas/shared_schemas/fixtures/keys/public.pem
+secrets/
+.credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json.bak
+
+# Docker / 本地数据
+.docker/
+pgdata/
+minio-data/
+meili-data/
+redis-data/
+*.dump
+*.sql.gz
+backups/
+
+# 分析与归档产物
+*.duckdb
+*.duckdb.wal
+*.parquet
+ogb-archive/
+*.ogb-archive
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 本地工作区状态（不入库）
+.workbuddy/
+
+# VPS 运维脚本与 nginx 配置：含主机路径与部署拓扑，属运营层，永不进入公开仓库
+deploy/vps/
+
+# 视觉核查截图与落地页调试副本（本地保留，不入库）
+.shots/
+site/_debug.html
+
+# 校验器全量报告作为基线纳入版本管理；分段运行产物是临时快照，不入库
+tools/alignment_report_*.json
+
+# 用户交付的原始代码包（已展开入库，本地留存但不纳入版本控制）
+OpenGameBase完整代码.zip
+
+# Local discovery invite drafts and other machine-local output
+/var/
+
+# Local presentation / scratch workspace (keep on disk; do not git add)
+.ppt-work/
+
+# 自动采集发现池（启发式未质检，反复 append，不入库）；转为 candidates.import 时才 commit
+internal/qc-catalog/auto-collect/
+
+# pipeline 全自动生产的临时中间产物（每次运行重写）
+internal/qc-catalog/candidates.import.auto-*.json
+internal/trust-pipeline/lists/pipeline-run/
+
+# 无人值守采信闭环的持久证据（git bare clone / LICENSE / README，体积大、反复追加，不入库）
+internal/research-input/scale-wave1/pipeline-evidence/
+
+# 分片采集的持久证据（git bare clone / 提取的 LICENSE·README，体积大、第三方内容，不入库）
+# 只忽略分片下的**子目录**（克隆与提取内容，agent-a 约 1,833 个仓库目录 / 14.8 万文件）；
+# 分片自有的脚本、清单、日志仍位于分片根目录，可显式入库。
+# 依据：§11.1「不爬虫、不搬运、不镜像第三方站点」——第三方仓库内容不得进入本仓库。
+internal/research-input/agent-shards/*/*/
+
+# —— 同类防线扩展（2026-12-07）——
+# 依据同上（§11.1）。以下目录的**子目录**含第三方仓库克隆、提取的 LICENSE/README、
+# 抓取的第三方页面，一律不入库；各目录根部的自有脚本/清单/报告保留。
+#
+# scale-wave1：33 个自有文件 + 6,141 个克隆目录（含 _git bare clone）。
+# 注：上面的 scale-wave1/pipeline-evidence/ 规则已被本条覆盖，保留原文仅为可读性。
+internal/research-input/scale-wave1/*/
+# ai-category-pilot：14 个自有文件 + _git / evidence / scale-evidence
+internal/research-input/ai-category-pilot-2026-12-03/*/
+# skill-wave2 / batch40：各 2 个自有文件 + _git 与克隆目录
+internal/research-input/skill-wave2/*/
+internal/research-input/batch40/*/
+# parallel：每个工作单元的自有脚本/报告在单元根；单元内子目录为克隆、证据，
+# 以及 source-probe 下抓取的第三方页面（page.oga-*.html 等）
+internal/research-input/parallel/*/*/
+# autopilot-runs：只忽略 evidence（含 <slug>/LICENSE、README 与 _git bare clone）；
+# run 状态、trust-lists、自测夹具（fixture-work）属自有产物，保留
+internal/research-input/autopilot-runs/*/evidence/
+
+# —— 剩余项设防（2026-12-07）——
+# 1) 未发送的投稿邀请草稿：文件名即含第三方 owner/repo（如 invite-0ad-unsent.txt），
+#    属第三方作者标识 + 隐私敏感，一律不入库。2026-12-07 已对原先被跟踪的 684 份
+#    草稿执行 git rm --cached（仅退出索引，本机文件保留），本目录现只跟踪
+#    README.md / INDEX.md / INDEX-batch2.md 三份护栏文档。
+internal/invite-drafts/*.txt
+internal/invite-drafts/_quarantine-*/
+internal/invite-drafts/_quarantine-*.json
+internal/trust-pipeline/lists/unsent-invite-drafts/
+
+# 2) 哈希库入库的第三方许可正文与抓取页面（<slug>__LICENSE、*.license、*.copying、*.html）
+internal/hash-library/_ingest-batch*/ingest/
+internal/hash-library/evidence-texts/
+internal/hash-library/**/*.license
+internal/hash-library/**/*.copying
+internal/hash-library/**/*.mit
+internal/hash-library/**/*.html
+
+# 3) 协调目录快照里的第三方克隆（<slug>/LICENSE、README.md）
+internal/coordination/*/snapshot/evidence/
+
+# 4) 信任样本回测的冻结证据：第三方仓库的 LICENSE / README（github-mcp-server、
+#    mcp-filesystem-reference、miniaudio 等 71 个文件）
+internal/audit/TRUST-SAMPLE-BACKTEST-2026-12-05/head-snapshot/
+# 无人值守采信闭环纳管的内部可信样本库与逐轮报告（运行产物，不入库；需入库时再显式提取）
+internal/flywheel/
+
+# 根目录机器任务日志残留（collect/vgrowth 等运行记录，无扩展名，不入库）
+/0
+/1
+
+# 本地采集临时脚本与 launch 快照 zip（不入库）
+/collect_batch5_tmp.py
+/OpenGameBase-*.zip
+/OpenGameBase-*.zip.sha256
+
+# 本地 PPT 汇报工作区（不入库）
+/ppt_work/
+
+# —— 本地产物设防（2026-12-07）——
+# 这些是备份、演练、日志、锁与手工副本，不是待入库的工作。
+# 未跟踪的测试与其依赖模块**不在此列**：那是待入库工作，需单独决定。
+internal/audit/**/artifacts/backup-drill/
+internal/trust-pipeline/.lists-backup-*/
+internal/qc-catalog/.baseline-backup-*/
+internal/qc-catalog/.audit-disposition-backup-*/
+internal/research-input/**/*.log
+internal/research-input/**/*.lock
+**/*.bak-before-*

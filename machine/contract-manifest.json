@@ -1,0 +1,103 @@
+{
+  "authority": "Chinese v6.4 specification; this manifest is non-normative",
+  "canonicalSource": "these files, not rendered HTML",
+  "generatedOn": "2026-12-13",
+  "kind": "opengamebase.contract-manifest",
+  "rawUrlTemplate": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/{path}",
+  "resourceCount": 9,
+  "resources": [
+    {
+      "bytes": 1027,
+      "completeness": "declaration",
+      "format": "application/json",
+      "licence": "CC-BY-SA-4.0",
+      "path": "machine/contracts/capabilities.json",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/capabilities.json",
+      "sha256": "d12d8a3b47c80e37a127b622d50e06f9562d6c7bf3340b6b793bebbd67d4415c",
+      "stability": "stable"
+    },
+    {
+      "bytes": 929,
+      "completeness": "counts-only",
+      "format": "application/json",
+      "licence": "CC-BY-SA-4.0",
+      "path": "machine/contracts/contract-summary.json",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/contract-summary.json",
+      "sha256": "ca5478d97f12415d82a686fbeebb80217fe37c57e72dc952d2b15f98aeffa603",
+      "stability": "stable"
+    },
+    {
+      "bytes": 3465,
+      "completeness": "complete",
+      "format": "application/json",
+      "licence": "CC-BY-SA-4.0",
+      "path": "machine/contracts/enums.json",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/enums.json",
+      "sha256": "20cb9ff170bc6c9a4254ca13f866347a1ae7e4f1f20e4a943d2f1d8ca5482c5d",
+      "stability": "stable"
+    },
+    {
+      "bytes": 10895,
+      "completeness": "complete",
+      "format": "application/json",
+      "licence": "CC-BY-SA-4.0",
+      "path": "machine/contracts/error-codes.json",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/error-codes.json",
+      "sha256": "0d3f8b6b2a03ef830ad23258f28b6e639bf54387b2c0b1db948d58f0a4650d71",
+      "stability": "stable"
+    },
+    {
+      "bytes": 534,
+      "completeness": "complete",
+      "format": "application/json",
+      "licence": "CC-BY-SA-4.0",
+      "path": "machine/contracts/mcp-tools.json",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/contracts/mcp-tools.json",
+      "sha256": "df9d9ab9306a81ccfd2ff441a0e8241a44ff9ab44cd1f52066e957fd199eeeb7",
+      "stability": "stable"
+    },
+    {
+      "bytes": 27005,
+      "completeness": "declaration",
+      "format": "application/json",
+      "licence": "CC-BY-SA-4.0",
+      "path": "machine/ecosystem-sources.json",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/ecosystem-sources.json",
+      "sha256": "d88d3bd5663ed3c7e353313be0c963daadd0bdead713cb4153ff4c265152844c",
+      "stability": "stable"
+    },
+    {
+      "bytes": 9464,
+      "completeness": "declaration",
+      "format": "application/json",
+      "licence": "CC-BY-SA-4.0",
+      "path": "machine/public-manifest.json",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/machine/public-manifest.json",
+      "sha256": "98a15800cb748f6435912bfa80cf08716f2ba4829be56a629a9ba0cf87d2550b",
+      "stability": "stable"
+    },
+    {
+      "bytes": 11091,
+      "completeness": "navigation",
+      "format": "text/markdown",
+      "licence": "CC-BY-SA-4.0",
+      "path": "AGENTS.md",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/AGENTS.md",
+      "sha256": "af2ada6d268fb1085a49155dd892ca067f51b76a7c01911d7440e7c8ca953e55",
+      "stability": "advisory"
+    },
+    {
+      "bytes": 5365,
+      "completeness": "navigation",
+      "format": "text/plain",
+      "licence": "CC-BY-SA-4.0",
+      "path": "llms.txt",
+      "rawUrl": "https://raw.githubusercontent.com/opengamebase/opengamebase/main/llms.txt",
+      "sha256": "c8e4157009340cb83363e01fca4f74e7158ca7b893484f0119108140ac0e1579",
+      "stability": "advisory"
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "specVersion": "6.4",
+  "usage": "Fetch by path at a pinned ref. Verify sha256. Do not scrape site HTML for contract data."
+}
