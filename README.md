@@ -60,7 +60,7 @@ These are machine-verified contract counts, not marketing estimates. They come f
 | Protocol assertions (§7.0) | — | — | **17/17** · MCP `2026-07-28` |
 | Analytics boundary | — | — | **9/9** · zero L1 violations |
 | Database schema | v6.1: 40 PG tables + 1 partition; plus 1 registered L2 extension `source_probes` (pending v6.2) | 40 + 1 + 1 registered | **aligned** (spec 40, migrations 41, unregistered extra 0) |
-| Enum parity | 23 `CREATE TYPE` | 23 migrations / 23 Python | **23/23/23** · 8/8 ORM assertions |
+| Enum parity | 25 PG enum names | 25 Python `StrEnum` classes | **25/25** · 36 mapped columns · 10/10 ORM checks |
 | Third-party audit regressions | — | — | **12/12** locked |
 | Contract-layer checks | — | — | `python tools/verify_spec.py` and `python scripts/check_agent_layer.py --snapshot` report from the actual run |
 
