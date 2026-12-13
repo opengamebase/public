@@ -28,7 +28,7 @@ Copy the Agent instruction from the homepage integration section, or give your A
 Public open material remains reusable under its own licence. Limited basic verification is planned with a free quota, not deployed. It does not include unlimited computation, bulk export, private samples or every future capability. The proposed Agent grant binds controller confirmation, an access-version digest and an Ed25519 public key; optional service updates require a separate choice and can be disabled. A passport is not KYC, authorship proof or listing authorization.
 
 
-Contract counts on the HTML homepage are static validation values. The public catalog and confirmed adoption claims are both 0. Publication scope is already decided: OGB-DR-2026-11-29-01, adopted 2026-11-29 and not yet in force. The full specification, the machine-readable contracts, the legal and policy set and an installable offline verifier package are the public part; the reference implementation and this site's own source stay in a private engineering copy. That is an explicit, dated narrowing of what is published, not a technical anti-copy measure. The licences do not change; the reference implementation stays MIT and may be published separately later.
+Contract counts on the HTML homepage are static validation values. The public catalog and confirmed adoption claims are both 0. Publication scope is already decided: OGB-DR-2026-11-29-01, adopted 2026-11-29 and carried out on 2026-12-13 through the public repository github.com/opengamebase/public. The full specification, the machine-readable contracts, the legal and policy set and an installable offline verifier package are the public part; the reference implementation and this site's own source stay in a private engineering copy. That is an explicit, dated narrowing of what is published, not a technical anti-copy measure. The licences do not change; the reference implementation stays MIT and may be published separately later.
 
 ## 简体中文
 
@@ -49,4 +49,4 @@ Contract counts on the HTML homepage are static validation values. The public ca
 公开开源材料仍按各自许可证复用。有限免费基础验证处于计划状态，尚未部署；它不承诺无限算力、批量导出、私有样本或未来全部能力。拟议 Agent 授权绑定控制者确认、授权版本摘要与 Ed25519 公钥；可选服务更新需要独立选择并可关闭。Passport 不是实名认证、作者证明或上架授权。
 
 
-首页展示的契约数字是静态校验值；公开目录与已确认采用声明均为 0。公开范围已经决定：OGB-DR-2026-11-29-01，2026-11-29 采纳，尚未生效。完整规格书、机读契约、法务与政策文件集以及可安装的离线验证器包是对外公开的部分；参考实现与本站自身源码留在私有工程副本中。这是对「我们发布什么」的明确、带日期的收窄，不是技术性反复制措施。许可不变；参考实现仍以 MIT 保留，未来可另行发布。
+首页展示的契约数字是静态校验值；公开目录与已确认采用声明均为 0。公开范围已经决定：OGB-DR-2026-11-29-01，2026-11-29 采纳，已于 2026-12-13 通过公开仓库 github.com/opengamebase/public 落地执行。完整规格书、机读契约、法务与政策文件集以及可安装的离线验证器包是对外公开的部分；参考实现与本站自身源码留在私有工程副本中。这是对「我们发布什么」的明确、带日期的收窄，不是技术性反复制措施。许可不变；参考实现仍以 MIT 保留，未来可另行发布。

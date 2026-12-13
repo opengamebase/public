@@ -1,6 +1,6 @@
 # About the specification · OpenGameBase
 
-This page is a short public note. It is not the technical specification and not a certification. The full technical contract and engineering status are not published on this website; the full specification belongs to the adopted public scope and ships with the public repository, which is still private.
+This page is a short public note. It is not the technical specification and not a certification. The full technical contract and engineering status are not published on this website; the full specification ships with the public repository.
 
 Pre-alpha: there is no hosted catalog, public API, account system or public MCP server. The public catalog contains 0 entries.
 

@@ -114,7 +114,7 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 
 > **Scope note.** The constraints above describe **specification v6.2**. They are engineering scope, not a declaration of the project's long-term direction, and equally not a "never commercial" promise. Any change belongs in a formal, public specification revision. What v6.2 does commit to is the open core: the published specification and open content stay permanently open source.
 
-> **Publication scope (adopted, not yet in force).** On 2026-11-29 the owner recorded decision `OGB-DR-2026-11-29-01`: a contracts-first publication boundary for the official repository. That decision is **adopted but not yet in force**. It would narrow what the official public repository contains. The conflict between that decision and the prior v6.1 reading notes was resolved by adopting v6.2 on 2026-12-05 (see reading notes 10–11 of the v6.2 body); the specification is now v6.3 (adopted 2026-12-07). Until the publication boundary itself takes effect, the repository stays private and we do not describe the decision as already in force. See [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md) and [`docs/SPEC_V6.2_DRAFT.md`](docs/SPEC_V6.2_DRAFT.md) (now the adoption record).
+> **Publication scope (adopted; carried out 2026-12-13).** On 2026-11-29 the owner recorded decision `OGB-DR-2026-11-29-01`: a contracts-first publication boundary for the official repository. That decision was carried out on 2026-12-13 by publishing the generated Tier A snapshot as `opengamebase/public`; the reserve repository `opengamebase/opengamebase` stays private. It would narrow what the official public repository contains. The conflict between that decision and the prior v6.1 reading notes was resolved by adopting v6.2 on 2026-12-05 (see reading notes 10–11 of the v6.2 body); the specification is now v6.3 (adopted 2026-12-07). The reserve repository stays private, and we do not describe the decision as having been in force before 2026-12-13. See [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md) and [`docs/SPEC_V6.2_DRAFT.md`](docs/SPEC_V6.2_DRAFT.md) (now the adoption record).
 
 ## Status & roadmap
 
@@ -126,7 +126,7 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 | Hosted catalog & public beta | **Planned** | Open submissions, review queue, public MCP endpoint, operator docs |
 | Remaining acceptance | **Planned** | Item-by-item acceptance of the 214 historical audit checks, and the remaining 18 L2 analytics routes. Contract CI workflows (R2) and dependency lockfiles (R3) are already in the repository. |
 
-The repository is currently pre-alpha while contracts stabilise. The public site is a **static introduction only** — the public catalog size is 0 and no runtime is hosted. Decision `OGB-DR-2026-11-29-01` (contracts-only publication) is adopted but **not yet in force**; see [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the specification-first change process and [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
+The repository is currently pre-alpha while contracts stabilise. The public site is a **static introduction only** — the public catalog size is 0 and no runtime is hosted. Decision `OGB-DR-2026-11-29-01` (contracts-only publication) was carried out on 2026-12-13 through `opengamebase/public`; see [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the specification-first change process and [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
 
 ## What you can do today
 
@@ -232,7 +232,7 @@ content policies, and a scored risk register. These are engineering and operatio
 >
 > **Open-source commitment (current v6.3):** the published specification
 > and open content stay permanently open source. Decision
-> `OGB-DR-2026-11-29-01` (contracts-first publication) is adopted but not yet in force;
+> `OGB-DR-2026-11-29-01` (contracts-first publication) was carried out on 2026-12-13 through `opengamebase/public`;
 > see `docs/RELEASE_SCOPE_ERRATUM.md` and the v6.2 adoption record
 > `docs/SPEC_V6.2_DRAFT.md`. Statements about v6.2 scope
 > are not a long-term direction pledge either way.

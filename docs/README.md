@@ -102,7 +102,7 @@ byte count, `sha256` and stable raw URL. Verify the digest before use.
 | `../machine/contracts/contract-summary.json` | Verified **counts only**, with an explicit completeness limitation |
 | `../machine/contracts/capabilities.json` | What is and is not available today (no live service) |
 | `../machine/ecosystem-sources.json` | Non-normative ecosystem source register |
-| `../machine/public-manifest.json` | Tier A publication whitelist, not yet in force |
+| `../machine/public-manifest.json` | Tier A publication whitelist; carried out on 2026-12-13 through `opengamebase/public` |
 
 Regenerate with `python scripts/build_agent_layer.py`; verify with
 `python scripts/check_agent_layer.py`. `python scripts/build_public_snapshot.py <dir>`

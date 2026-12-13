@@ -43,7 +43,7 @@ This file is for coding agents and automated assistants reading this repository.
 | `docs/LEGAL.md`, `COPYRIGHT.md`, `PRIVACY.md`, `TERMS.md`, `TRADEMARK.md`, `CONTENT_POLICY.md`, `RISK_ASSESSMENT.md` | Pre-alpha legal and compliance baseline |
 | `docs/ECOSYSTEM_TAXONOMY.md` + `machine/ecosystem-sources.json` | Non-normative domain knowledge: category model and verified upstream sources |
 | `docs/SPEC_GAP_REGISTER.md` | Proposed v6.2 gaps — **G-23 and G-40 now APPLIED**; the rest NOT APPLIED |
-| `docs/RELEASE_SCOPE_ERRATUM.md` | Publication-scope decision record, **not yet in force** |
+| `docs/RELEASE_SCOPE_ERRATUM.md` | Publication-scope decision record; carried out on 2026-12-13 through `opengamebase/public` |
 | `machine/contract-manifest.json` | **Start here for machine data**: paths, formats, stability, sha256, raw URLs |
 | `machine/contracts/*.json` | Complete error-code / enum / MCP-tool exports, a counts-only summary, and a capability declaration |
 | `machine/public-manifest.json` | Tier A public file manifest (whitelist) |
@@ -181,7 +181,7 @@ Rules that are not optional:
 
 本项目处于 **Pre-alpha**：没有线上 API、目录、账号、对公网提供的 MCP 服务或托管数据库。
 公开目录规模为 **0**；冻结的 MCP 工具仅限本地参考实现。决策 `OGB-DR-2026-11-29-01`
-（只公开契约）已采纳但尚未生效，见 `docs/RELEASE_SCOPE_ERRATUM.md`，不要写成已生效。
+（只公开契约）已于 2026-12-13 通过公开仓库 `opengamebase/public` 落地执行，见 `docs/RELEASE_SCOPE_ERRATUM.md`；预备仓库 `opengamebase/opengamebase` 仍为私有。
 规格书已于 2026-12-05 采纳 v6.2、2026-12-07 升版至 v6.3、2026-12-13 升版至 **v6.4**：`OpenGameBase技术规格书_v6.4_公开版.md`（中文）是唯一
 事实来源；英文是主要对外与协作语言，英文规格书导览是**非规范性**配套，全量审校英译尚未开始。
 机器可读契约以 `machine/contract-manifest.json` 为入口，读取后须校验 `sha256`，不要抓 HTML 推断合同事实。

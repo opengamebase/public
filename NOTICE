@@ -42,8 +42,10 @@ Rewriting a repository does not revoke rights already granted to anyone who
 obtained that material under those licences. We do not claim otherwise, and we
 do not describe the earlier publication as if it never happened.
 
-The contracts-first publication boundary in decision OGB-DR-2026-11-29-01 is
-adopted but not yet in force. Once effective, it applies to future versions and
+The contracts-first publication boundary in decision OGB-DR-2026-11-29-01 was
+carried out on 2026-12-13 by publishing the Tier A snapshot as
+opengamebase/public; the reserve repository opengamebase/opengamebase stays
+private. It applies to future versions and
 future publications only; it does not withdraw licences already granted.
 
 The specification was adopted at v6.2 (owner decision, 2026-12-05): the v6.2

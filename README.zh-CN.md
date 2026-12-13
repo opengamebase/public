@@ -115,7 +115,7 @@ flowchart LR
 
 > **范围说明。** 以上约束描述的是**规格书 v6.2** 的工程范围，不是对项目长期方向的宣示，同样也不是「永不商业化」的承诺。任何变更都应通过公开、正式的规格书修订进行。v6.2 确实作出的长期承诺是：已公开的规格书、参考实现与开放内容永久保持开源。
 
-> **发布范围（已采纳、尚未生效）。** 2026-11-29，拥有者记录了决策 `OGB-DR-2026-11-29-01`：官方仓库采用「只公开契约」的边界。该决策**已采纳但尚未生效**。一旦生效，它会收窄官方公开仓库所含内容，曾与 v6.1 阅读须知 10–11 及 §20/§22 冲突。拟解决该冲突的修订草案见 [`docs/SPEC_V6.2_DRAFT.md`](docs/SPEC_V6.2_DRAFT.md)，现在 v6.2 已是现行规格书。在该修订已于 2026-12-05 随 v6.2 被采纳，我们不会把该决策说成已经生效，也不会把 v6.1 的承诺写成「从未作出」。详见 [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md)。
+> **发布范围（已采纳，2026-12-13 落地执行）。** 2026-11-29，拥有者记录了决策 `OGB-DR-2026-11-29-01`：官方仓库采用「只公开契约」的边界。该决策已于 2026-12-13 通过发布生成的 Tier A 快照（公开仓库 `opengamebase/public`）落地执行；预备仓库 `opengamebase/opengamebase` 仍为私有。一旦生效，它会收窄官方公开仓库所含内容，曾与 v6.1 阅读须知 10–11 及 §20/§22 冲突。拟解决该冲突的修订草案见 [`docs/SPEC_V6.2_DRAFT.md`](docs/SPEC_V6.2_DRAFT.md)，现在 v6.2 已是现行规格书。在该修订已于 2026-12-05 随 v6.2 被采纳，我们不会把该决策说成已经生效，也不会把 v6.1 的承诺写成「从未作出」。详见 [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md)。
 
 ## 项目状态与路线
 
@@ -127,7 +127,7 @@ flowchart LR
 | 托管目录与公开 Beta | **计划中** | 开放投稿、审核队列、公开 MCP 端点、运维文档 |
 | 剩余验收 | **计划中** | 历史审计 214 条的逐项验收，以及剩余 18 条 L2 分析路由。契约 CI 工作流（R2）与依赖锁文件（R3）已在仓库中。 |
 
-仓库目前处于 pre-alpha，契约仍在稳定期。公开站点仅为**静态介绍**；公开目录规模为 0，运行时尚未托管。决策 `OGB-DR-2026-11-29-01`（只公开契约）已采纳但**尚未生效**；见 [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md)。修改流程与本地检查见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，安全问题请按 [`SECURITY.md`](SECURITY.md) 报告。
+仓库目前处于 pre-alpha，契约仍在稳定期。公开站点仅为**静态介绍**；公开目录规模为 0，运行时尚未托管。决策 `OGB-DR-2026-11-29-01`（只公开契约）已于 2026-12-13 通过 `opengamebase/public` 落地执行；见 [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md)。修改流程与本地检查见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，安全问题请按 [`SECURITY.md`](SECURITY.md) 报告。
 
 ## 现在能做什么
 
@@ -226,7 +226,7 @@ Issue、PR 与设计讨论使用英文。技术规格书目前**仅中文版为�
 > 仍是未完成的上线前阻断项。
 >
 > **开源承诺（现行 v6.2）**：已公开的核心规格书、参考实现与开放内容永久保持开源。决策
-> `OGB-DR-2026-11-29-01`（只公开契约）已采纳但尚未生效；见 `docs/RELEASE_SCOPE_ERRATUM.md`
+> `OGB-DR-2026-11-29-01`（只公开契约）已于 2026-12-13 通过 `opengamebase/public` 落地执行；见 `docs/RELEASE_SCOPE_ERRATUM.md`
 > 与 v6.2 采纳记录。关于 v6.2 范围的表述既不是对项目长期方向的宣示，也不是「永不商业化」的承诺。
 
 ## 参与贡献

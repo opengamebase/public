@@ -29,7 +29,7 @@ MANIFEST = ROOT / "machine" / "contract-manifest.json"
 PUBLIC_MANIFEST = ROOT / "machine" / "public-manifest.json"
 ECOSYSTEM = ROOT / "machine" / "ecosystem-sources.json"
 GENERATOR = ROOT / "scripts" / "build_agent_layer.py"
-RAW_PREFIX = "https://raw." + "githubusercontent.com/" + "opengamebase/opengamebase/main/"
+RAW_PREFIX = "https://raw." + "githubusercontent.com/" + "opengamebase/public/main/"
 
 # Constructed at runtime so this file never contains a complete sensitive literal.
 FRAGMENTS = (

@@ -106,7 +106,7 @@ the project's long-term direction, and equally not a "never commercialise" pledg
 requires a formal, public specification revision. The one long-term commitment we make is that
 the published specification, reference implementation and open content stay **permanently open
 source** (reading note 11). Decision `OGB-DR-2026-11-29-01` (contracts-first publication) is
-adopted but **not yet in force**; the conflict with notes 10–11 and §20/§22 was resolved by adopting
+adopted on 2026-11-29 and carried out on 2026-12-13 by publishing the Tier A snapshot as `opengamebase/public`; the conflict with notes 10–11 and §20/§22 was resolved by adopting
 v6.2 (2026-12-05), carried forward by v6.3 (2026-12-07) and v6.4 (2026-12-13), so `docs/SPEC_V6.2_DRAFT.md` is now the
 adoption record rather than a pending draft. See
 `docs/RELEASE_SCOPE_ERRATUM.md`, `docs/LEGAL.md` and `docs/RISK_ASSESSMENT.md`.

@@ -5,9 +5,9 @@
 | Decision ID | `OGB-DR-2026-11-29-01` |
 | Date | 2026-11-29 (Asia/Shanghai) |
 | Decided by | Repository owner |
-| Status | **ADOPTED — NOT YET IN FORCE** |
-| Effective when | At the moment the owner makes the official repository public. Until then the official repository stays **private** and holds the complete engineering mother copy |
-| Applies to | Publication scope of `opengamebase/opengamebase` |
+| Status | **ADOPTED — CARRIED OUT 2026-12-13** (see the publication note in §5) |
+| Effective when | At the moment the owner makes the official repository public. Until then the official repository stays **private** and holds the complete engineering mother copy. **Carried out on 2026-12-13** by publishing the generated Tier A snapshot as `opengamebase/public`; the reserve repository `opengamebase/opengamebase` stays private |
+| Applies to | Publication scope of the public repository — written on 2026-11-29 as `opengamebase/opengamebase`, carried out on 2026-12-13 as `opengamebase/public` |
 | Does **not** apply to | The v6.1 contract itself, already-distributed material, or the live site at `https://opengamebase.com` |
 
 > **Read this first.** This is a **publication-scope decision record**, not a silent
@@ -147,8 +147,8 @@ private. During that window the content was distributed under the then-published
 | 7 | `NOTICE` history note + updated licence wording for future brand assets | **CLOSED by v6.2 → v6.3 as to the text.** The candidate wording is in `NOTICE` and was carried through the v6.2 → v6.3 adoption. Counsel review and effective publication remain required and are tracked as #8, which is no longer a publication gate as of 2026-12-13. |
 | 8 | Counsel review of the retroactivity question in §3 and of the revised long-term wording | **NOT DONE — no longer a publication gate (owner-accepted risk, 2026-12-13).** No counsel review has been performed; see `RELEASE_SCOPE_ERRATUM_AMENDMENT_2026-12-13.md` |
 | 9 | A real, deliverable infringement / legal contact and a registered copyright agent | **NOT DONE — no longer a publication gate (owner-accepted risk, 2026-12-13).** No monitored legal mailbox and no registered copyright agent are configured; no address will be invented; see `RELEASE_SCOPE_ERRATUM_AMENDMENT_2026-12-13.md` |
-| 10 | Replace the official repository tree with the generated **Tier A snapshot** and run `check_agent_layer.py --snapshot` inside it, so that the tree that becomes public contains no Tier B/C/D file | **IN PREPARATION — operational gate.** A local candidate snapshot and its validation evidence are being assembled; replacing the official tree remains an owner-authorized release operation |
-| 11 | Owner executes "Make public" (a deploy key has no admin rights) | **NOT DONE — owner action** |
+| 10 | Replace the official repository tree with the generated **Tier A snapshot** and run `check_agent_layer.py --snapshot` inside it, so that the tree that becomes public contains no Tier B/C/D file | **Done in a different form (2026-12-13).** The generated Tier A snapshot was published as the new public repository `opengamebase/public`, and `check_agent_layer.py --snapshot` passes inside it. The reserve repository tree was not replaced and stays private |
+| 11 | Owner executes "Make public" (a deploy key has no admin rights) | **Done in a different form (2026-12-13).** The owner created `opengamebase/public` as a public repository instead of flipping the reserve repository's visibility |
 
 > **Status sync (2026-12-07, v6.3).** Items 6 and 7 are closed by the v6.2 → v6.3
 > adoption. Items 8 and 9 remain open P0 blockers, so the conclusion above is
@@ -160,6 +160,12 @@ private. During that window the content was distributed under the then-published
 > Tier A snapshot) and item 11 (the owner's own "Make public" action). See
 > `RELEASE_SCOPE_ERRATUM_AMENDMENT_2026-12-13.md`. The 2026-12-07 note above and the paragraph
 > below are the earlier wording and are kept verbatim.
+> **Status sync (2026-12-13, publication).** The generated Tier A snapshot was published as the public
+> repository `opengamebase/public`; `check_agent_layer.py --snapshot` passes inside it (29 checks,
+> 0 failures). The reserve repository `opengamebase/opengamebase` was not replaced and stays private,
+> so the trigger wording in the header table is kept and this note records how publication was
+> actually carried out. Items 8 and 9 remain NOT DONE.
+>
 > The paragraph below is the original 2026-11-29 wording and is kept verbatim.
 
 Items 6–9 are recorded as open P0 blockers in

@@ -33,9 +33,16 @@
 ## 3. 公开面表述
 
 `site/legal.html` 与 `site/index.html` 原写「两项上线前阻断项关闭前不得公开」，已同步改为实际状态：
-仓库仍私有；公开前剩余的条件是第 10 项与第 11 项；律师复核与版权代理人登记未进行，由所有者接受该风险。
+仓库已于 2026-12-13 以公开仓库 `opengamebase/public` 落地（见第 5 节）；律师复核与版权代理人登记仍未进行，由所有者接受该风险。
 
 ## 4. 发布范围说明
 
-本修订**未**加入 `machine/public-manifest.json` 的 `include`，不在 Tier A 公开快照内；
-是否随公开快照发布属发布范围决定，另行裁决。
+本修订已于 2026-12-13 加入 `machine/public-manifest.json` 的 `include` 并随 Tier A 公开快照发布；
+加入原因是 `docs/README.md` 与 `docs/RELEASE_SCOPE_ERRATUM.md` 引用本文件四次，不加入会在公开快照中产生悬空链接。
+
+## 5. 发布执行记录（2026-12-13）
+
+- 生成的 Tier A 快照以公开仓库 `opengamebase/public` 发布；快照内 `check_agent_layer.py --snapshot` 通过（29 项检查，0 失败）。
+- 预备仓库 `opengamebase/opengamebase` 未被替换，仍为私有，持有完整工程母版。
+- 第 8、9 项仍为 **NOT DONE**：未做律师复核，未配置受监控法律邮箱，未登记版权代理人。
+- 公开仓库的下架受理路径为仓库内的 takedown issue 表单。
