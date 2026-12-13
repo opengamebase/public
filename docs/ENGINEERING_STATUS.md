@@ -1,18 +1,19 @@
 **OpenGameBase · Engineering Status & Verification** (archived document)
 
 > **Status note (2026-12-13).** The repository was published as `opengamebase/public` on
-> 2026-12-13, which supersedes the 2026-11-30 note below that says the official repository must
-> stay private. The enum counts in the body (23/23/23) are the state recorded at that time; the
-> current contract layer reports 25 enums (`machine/contracts/contract-summary.json`). The body
-> is kept verbatim as an archived document.
+> 2026-12-13. The body below was corrected on that date: the repository-visibility statements now
+> describe the published repository, and the enum, ORM-enum and database-schema figures were
+> updated to what `tools/alignment_report.json` records (25 enums, 36 mapped columns, 10 ORM enum
+> checks, 7 schema checks, 41 spec tables, 43 migration tables, 0 unregistered extra tables).
+> Every other figure and narrative line is the archived 2026-11/12 record.
 
-> **Note (2026-11-29):** This is the former repository `README.md`, preserved verbatim except for the two relative link paths adjusted to its new location. It is maintained in Chinese and documents the engineering/contract-alignment status, validation commands and known limitations. The repository introduction is now a bilingual marketing page: [README.md](../README.md) (English, canonical) and [README.zh-CN.md](../README.zh-CN.md) (简体中文). All status claims here remain the authoritative technical detail behind the "Status" section of that page.
+> **Note (2026-11-29):** This is the former repository `README.md`, preserved as the archived engineering record except for the two relative link paths adjusted to its new location and the 2026-12-13 corrections listed in the status note above. It is maintained in Chinese and documents the engineering/contract-alignment status, validation commands and known limitations. The repository introduction is now a bilingual marketing page: [README.md](../README.md) (English, canonical) and [README.zh-CN.md](../README.zh-CN.md) (简体中文). All status claims here remain the authoritative technical detail behind the "Status" section of that page.
 >
 > **Caveat:** `ALL ALIGNED` below is a **static contract result**. Backend dependencies were not installed, no Docker / PostgreSQL / Redis / Meilisearch instance was started, and no end-to-end run was performed. It does not mean the service starts or that a hosted catalog exists.
 
 > **Update (2026-11-29, R12):** The statements below that still list CI and lockfiles as hard gaps describe the state as of batches 3-B through 5. Those two gaps were closed later: **R2** added the contract CI workflows (`ci.yml`, `scheduled.yml`, `codegen-guard.yml`, `brand-guard.yml`; `site-check.yml` followed), and **R3** added `apps/api/uv.lock`, `apps/web/package-lock.json` and `scripts/check_lockfiles.py`. Runtime / end-to-end start-up, the 18 L2 analytics routes, and item-by-item acceptance of the 214 historical audit checks remain open. `ALL ALIGNED` is still a **static contract result**, not a runtime result. This note does not rewrite the historical batch narrative.
 
-> **Update (2026-11-30):** A launch-readiness audit concluded that static contract gates are highly aligned, but the official repository must stay private and no hosted service may be announced. Unit tests and some local integration have been run in this worktree's project `.venv` on the engineering machine. An audit machine without those packages (for example without FastAPI / SQLAlchemy / Pydantic / pytest) could not run the same tests — that is an environment gap, not a newly discovered runtime defect. Product end-to-end verification remains incomplete (the full Docker / PostgreSQL / Redis / Meilisearch / API / MCP / ETL path). In the last local integration pass, MinIO was not started. Implementation lockfiles and images currently differ from the pins in v6.1 §1.2 (Next.js 15.1 / React 19 / Pydantic 2.14 / Meilisearch 1.12 versus the specification's Next.js 14.2.x / Pydantic 2.9.x / Meilisearch 1.10); that drift is registered as G-21 and in the v6.2 draft, and is **not** a silent edit of v6.1 and not a reason to downgrade the implementation. This file still does not claim that a service is launchable.
+> **Update (2026-11-30):** A launch-readiness audit concluded that static contract gates are highly aligned, and that the official repository must stay private and no hosted service may be announced; the repository-visibility half was superseded on 2026-12-13 when the Tier A snapshot was published as `opengamebase/public`, while the "no hosted service may be announced" half still holds. Unit tests and some local integration have been run in this worktree's project `.venv` on the engineering machine. An audit machine without those packages (for example without FastAPI / SQLAlchemy / Pydantic / pytest) could not run the same tests — that is an environment gap, not a newly discovered runtime defect. Product end-to-end verification remains incomplete (the full Docker / PostgreSQL / Redis / Meilisearch / API / MCP / ETL path). In the last local integration pass, MinIO was not started. Implementation lockfiles and images currently differ from the pins in v6.1 §1.2 (Next.js 15.1 / React 19 / Pydantic 2.14 / Meilisearch 1.12 versus the specification's Next.js 14.2.x / Pydantic 2.9.x / Meilisearch 1.10); that drift is registered as G-21 and in the v6.2 draft, and is **not** a silent edit of v6.1 and not a reason to downgrade the implementation. This file still does not claim that a service is launchable.
 
 > **Update (2026-11-30, launch-prep):** Parallel stage-4 work on the loopback stack is recorded in `internal/runtime/运行时验证记录_2026-11-30.md`. PostgreSQL / Redis / Meilisearch were reachable on 127.0.0.1; `tests/integration` passed 21 tests; public_stats stayed (0, 0, 0). MinIO could not be pulled (`minio/minio:latest` access denied). MCP SDK 2.x was probed in-process after a temporary venv install (not a lockfile change); there was no live API or live MCP HTTP transport. Sandbox images were not present locally. ETL empty-source batch returned 0 after a DSN normalization fix. This is not a launch announcement.
 
@@ -24,9 +25,9 @@
 
 > The Infrastructure for Open Game Development. 开放游戏基座：面向游戏开发素材、Skill 与工具链的开放收录与分发基础设施。
 
-私有仓库。**当前基线：B —— 以规格书 v6.1 为准，把代码整体对齐**（2026-11-28 确认）。用户交付的完整代码包已原样入库（`0f8e848`，109 文件 / 7583 行），此后每批改动都可 diff 追溯。
+公开仓库（自 2026-12-13 发布为 `opengamebase/public`）。**当前基线：以权威规格书 v6.4 为准**；此前的 B 基线（以 v6.1 为准把代码整体对齐，2026-11-28 确认）保留为历史记录。用户交付的完整代码包已原样入库（`0f8e848`，109 文件 / 7583 行），此后每批改动都可 diff 追溯。
 
-**状态（批次 3-B → 5 后）**：8 段契约严格断言全部通过，整体 **`ALL ALIGNED`** —— 错误码 78/78、MCP 工具 7/7、端点 59/59、协议 17/17、边界 9/9、schema 6/6、ORM 枚举 8/8、第三方 12 项 P0 回归 12/12；17 项单测真实通过。**但不伪称服务已可启动或已交付**：本机未装后端依赖与 MCP SDK 2.x、未起 Docker/PG/Redis/Meili，未做端到端联调；L2 路由与运行时联调仍是硬缺口（CI 与锁文件已在后续 R2 / R3 补上，见文首 2026-11-29 注记）。详见 `docs/批次3-B至5完成报告.md`。
+**状态（批次 3-B → 5 后）**：8 段契约严格断言全部通过，整体 **`ALL ALIGNED`** —— 错误码 78/78、MCP 工具 7/7、端点 59/59、协议 17/17、边界 9/9、schema 7/7、ORM 枚举 10/10、第三方 12 项 P0 回归 12/12；17 项单测真实通过。**但不伪称服务已可启动或已交付**：本机未装后端依赖与 MCP SDK 2.x、未起 Docker/PG/Redis/Meili，未做端到端联调；L2 路由与运行时联调仍是硬缺口（CI 与锁文件已在后续 R2 / R3 补上，见文首 2026-11-29 注记）。详见 `docs/批次3-B至5完成报告.md`。
 
 ## 仓库内容
 
@@ -62,7 +63,7 @@
 python tools/verify_spec.py                              # P0=0 / P1=0 / P2=37
 python tools/verify_imports.py                          # PASS, 64 模块
 python scripts/check_error_codes.py                     # 78/78 ALL ALIGNED
-python scripts/check_enums.py                          # PARITY OK 23/23/23
+python scripts/check_enums.py                          # PARITY OK 25/25/25
 python scripts/check_upstream_repos.py
 python -m unittest discover -s tests/unit              # 17 项全通过
 python tools/check_alignment.py                         # ALL ALIGNED
@@ -80,8 +81,8 @@ for s in errors mcp endpoints protocol boundary schema orm_enum regression; do \
 | 27.x 分析边界 | 只读分析库 + admin 独占 | AnalyticsReader 分层 | ✅ 9/9、L1 违规 0；**18** 个 L2 路由待批次 7 |
 | 第三方 12 项 P0 | — | 已处置 | ✅ 回归断言 **12/12** |
 | 3.2 端点 | 59 | 59 | ✅ **命中 59 / 缺 0 / 多 0** |
-| DB schema | PG 40 表 + 1 分区 | 迁移 40 表 + 1 分区 | ✅ **缺 0 / 多 0**；DuckDB 3 表 + ETL 已解锁 |
-| 2.1 枚举 | 23 个 `CREATE TYPE` | 23 StrEnum / 28 ORM 列 | ✅ **23/23/23 parity + 8/8** |
+| DB schema | PG 41 表（40 + 一等公民 `addons`）+ 1 分区 | 迁移 43 表（含 2 张已登记 L2 扩展）+ 1 分区 | ✅ **缺 0 / 未登记多表 0**；DuckDB 3 表 + ETL 已解锁 |
+| 2.1 枚举 | 25 个 `CREATE TYPE` | 25 StrEnum / 36 ORM 列 | ✅ **25/25/25 parity + 10/10** |
 
 整体为 **`ALL ALIGNED`**（8 段 strict 全绿）。**这是静态契约结论，不是运行时结论**：服务可启动性、MCP SDK 端到端、ETL 联调、18 个 L2 路由仍未完成，见 `docs/批次3-B至5完成报告.md` 第六节。CI 与锁文件已在后续 R2 / R3 补上，见文首 2026-11-29 注记。
 
