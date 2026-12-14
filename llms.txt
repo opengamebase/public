@@ -47,5 +47,5 @@
 
 ## Optional
 
-- [Site](https://opengamebase.com/): static statement site and UI prototype. Contains marketing copy, not contract data.
+- [Site](https://opengamebase.com/): static introduction publishing a static public catalog projection of 4 approved, project-owned entries (game 1 / asset 2 / skill 1), metadata only. Contains marketing copy, not contract data.
 - [README.md](https://raw.githubusercontent.com/opengamebase/public/main/README.md): project overview
