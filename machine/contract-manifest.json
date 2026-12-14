@@ -87,13 +87,13 @@
       "stability": "advisory"
     },
     {
-      "bytes": 5210,
+      "bytes": 5442,
       "completeness": "navigation",
       "format": "text/plain",
       "licence": "CC-BY-SA-4.0",
       "path": "llms.txt",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/llms.txt",
-      "sha256": "a55deb64270d61cb7cbf482d38bcf554138157f9e85127165063436c08e61835",
+      "sha256": "bca322f59b4d43e259f90467489feb168e1a91c1447a30aac5a0b9b8cf1cb772",
       "stability": "advisory"
     }
   ],

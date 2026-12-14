@@ -1,9 +1,12 @@
 # OpenGameBase
 
 > Specification-first infrastructure for open game development. Pre-alpha: the v6.4
-> specification and the static contract layer exist; there is NO public API, catalogue,
-> account system, MCP server or hosted database. The public site is a static statement
-> site plus UI prototype; prototype records are sample data.
+> specification and the static contract layer exist; there is NO hosted public API,
+> hosted catalogue, account system, MCP server or hosted database. The public site
+> is a static introduction, not a UI prototype on the public URL: it publishes a
+> static public catalog projection of 4 approved, project-owned entries
+> (game 1 / asset 2 / skill 1), metadata only. Interface prototypes live under
+> `internal/web/` and are local-only; their records are sample data.
 >
 > English is the primary working language. The v6.4 specification is authoritative in
 > Chinese only; the English guide is a non-normative companion.
