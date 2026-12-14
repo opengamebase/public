@@ -7,7 +7,7 @@
     "read the ecosystem taxonomy and source register"
   ],
   "claimPolicy": "Do not describe any notAvailable item as working. Numbers on the static site are sample data unless explicitly marked as verified contract counts.",
-  "generatedOn": "2026-12-13",
+  "generatedOn": "2026-12-14",
   "kind": "opengamebase.capabilities",
   "liveService": false,
   "notAvailable": [

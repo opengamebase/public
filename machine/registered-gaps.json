@@ -180,6 +180,48 @@
       "status": "PROPOSED_NOT_APPLIED",
       "summary": "No facet separates use inside a product from redistribution of the assets themselves, and nothing requires the licence page to be read rather than the label. Verified 2026-12-08: Quaternius site metadata reads CC0 License while quaternius.com/license.html is the Quaternius Asset License v1.0 (last updated 2026-08-28), which allows personal, educational and commercial use with no credit but prohibits reselling or redistributing the assets themselves (including modified) as assets and prohibits misrepresenting authorship; Kenney (kenney.nl/support) and ambientCG (homepage) state CC0 with commercial use and no attribution. UNVERIFIED: the KayKit licence; the Poly Pizza per-model licence mix (site returned HTTP 403); the exact Sketchfab Creative Commons variant list; Poly Haven's CC0 statement page (only its live counts were read: 1001 HDRIs, 875 textures, 522 models); Kenney's logo restriction.",
       "doesNotAmend": "v6.1 licence whitelist, which G-07 still decides; not a claim that any of these sites is unsafe or non-compliant, not a crawl or import permission (section 11.1 is author-submission only), and not a statement that a label check can replace reading the licence page"
+    },
+    {
+      "id": "G-45",
+      "topic": "undeclared-machine-files-and-tier-a-layering",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "machine/contract-manifest.json declares 9 resources (7 machine files plus AGENTS.md and llms.txt) while machine/ tracks 14 files, and the Tier A layering is not recorded in the contract layer. A local, reversible layering was applied on 2026-12-12: machine/registered-gaps.json and machine/mirror-blocklist.json stay in Tier A because AGENTS.md and the register reference them; machine/contracts/catalog-entry.json and machine/contracts/verification-record.json (both PROPOSED / NOT APPLIED), machine/guard-waivers.json and machine/historical-re-review-urls.json (no Tier A reference) are excluded.",
+      "doesNotAmend": "not a decision to declare the six files in contract-manifest.json; not a publication-scope decision; not a change to the manifest include / exclude sets; not a claim that the two retained files are declared contract resources"
+    },
+    {
+      "id": "G-46",
+      "topic": "section-28.0-showcase-opt-in-column-names",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "§28.0 writes usage_claims.showcase_opt_in and items.showcase_opt_in; the §28.2.1 DDL uses downstream_showcase_opt_in and author_showcase_opt_in, and the §16.1 items table has no showcase_opt_in column. The string showcase occurs six times in the whole specification, all inside §28. The owner chose direction A on 2026-12-13 (correct the references); the specification text was applied in v6.4, but the validator and regression batch has not landed, so the item stays PROPOSED / NOT APPLIED.",
+      "doesNotAmend": "no table is created or altered; not a decision between adding the columns and correcting the references; §28.0 wording must not be read as an executable contract until that decision is made"
+    },
+    {
+      "id": "G-05-e1",
+      "topic": "addon-template-vs-game-template-classification-rule",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "The §2.2 v6.2 boundary note states that addon_kind=template and game_kind=template are semantically adjacent, that the adoption batch must fix the decision rule (playable gameplay decides), and that the body does not fix it and only registers the ambiguity. G-05 covers browse-view indistinguishability only, not the classification rule. The owner chose direction A + B on 2026-12-13: write the rule into the body, fail closed, and make the two kinds distinguishable in the §16.1 projection and the search filters.",
+      "doesNotAmend": "not a reclassification of any record; no new item type (item_type stays game / asset / addon / skill); does not replace G-05"
+    },
+    {
+      "id": "G-47",
+      "topic": "usage-claims-implementation-vs-section-28.2.1",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "Measured on 2026-12-12 by running the migration chain to head in a temporary database (exit 0, 46 tables in public) and comparing column by column: the implementation lacks 15 §28.2.1 columns (entity_id, project_url, project_name, project_repo_host, project_ref, declarant_subject, origin, state, downstream_showcase_opt_in, author_showcase_opt_in, showcase_note, evidence, author_decided_at, author_decision_reason, notified_at) and carries 10 implementation-only columns; item_type is TEXT, not the native item_type ENUM; claim_status (3 values) and claim_state (5 values) coexist in one database and usage_claims.status uses the former; the unique constraint is uq_usage_claim UNIQUE (downstream_url, item_type, item_id) with no origin dimension, no deleted_at IS NULL predicate and no state filter, so it is stricter than uq_claim_once and blocks re-registration after withdrawal or rejection; the check_showcase_claims trigger does not exist, so 3012 has no database backstop; author_confirm(consent=True, public_case=True) sets public_case without asking the declarant, and one boolean carries both specification switches; MODELS maps only game / asset / skill, so addon cannot be declared. The owner chose direction A on 2026-12-13 (align the implementation to §28.2.1); it is not applied.",
+      "doesNotAmend": "no table, column or migration is created or changed; not a decision between adding columns to the specification and adding them to the implementation; not a claim that 3012 is bypassed in the application layer — that path was not executed"
+    },
+    {
+      "id": "G-48",
+      "topic": "attribution-template-single-spdx-slot-under-multi-facet",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "v6.4 §19.6 fixes one deterministic attribution template with a single {SPDX} slot, and two acceptance checklists require attribution.txt to be verbatim identical to suggestedCitation, while §2.4 has split the licence into five mandatory facets since v6.2 (license_code / license_media / license_font / data_freedom / name_risk_note; license_media may hold unlicensed / non-free / mixed and license_font may hold not-applicable). G-02 impact column names attribution export §19, but §19.6 was not updated with it, so a record with MIT code and CC-BY-SA-4.0 media has no rule for the slot. Proposed direction: one line per facet in the fixed order code, media, font; no line for not-applicable; data_freedom and name_risk_note stay out of the text; the primary facet decides suggestedCitation through the single existing implementation function rather than a second copy; the verbatim-identical items would become first-line-identical. A composite SPDX expression and a strictest-facet rule were rejected in the draft.",
+      "doesNotAmend": "v6.4 §19.6, §19.7, §19.10 or the acceptance checklists; no decision between the alternatives, no checker change, and no claim that any attribution text is generated or served today"
+    },
+    {
+      "id": "G-49",
+      "topic": "attribution-artifact-carrier-in-static-read-only-catalogue",
+      "status": "PROPOSED_NOT_APPLIED",
+      "summary": "v6.4 §19.6 defines attribution.txt as the public endpoint GET /items/{type}/{id}/attribution.txt (text/plain, distributable with the package) and §19.7 requires it to return 410 after a DMCA takedown. A static read-only catalogue with no accounts, no submissions and no API has no endpoint, so the artifact has no carrier; the catalogue publishes metadata only and carries 0 items. Proposed direction: carry attribution in the entry itself (suggestedCitation plus the full attribution.txt body as an entry field), leave the standalone per-slug attribution.txt file to the package-publication stage, and treat the 410 semantics as equivalent to removing the entry from the projection.",
+      "doesNotAmend": "v6.4 §19.6 or §19.7; not a decision to publish per-item attribution.txt files on the site, not a claim that any endpoint exists, and not a change to the public catalogue, which stays at 0 items"
     }
   ]
 }

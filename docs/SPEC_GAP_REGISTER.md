@@ -207,6 +207,12 @@ not executed. No publication, no push, no deployment and no contact with any thi
 G-05-e1 or G-47: that ledger is now a published Tier A file, so adding entries to it is a
 publication-visible change and awaits an owner decision.
 
+**Ledger sync recorded on 2026-12-14.** The owner decided to add `specTextGaps` entries for
+G-45, G-46, G-05-e1 and G-47; they were added on 2026-12-14 with status `PROPOSED_NOT_APPLIED`.
+The 2026-12-12 sentence above records the state on that date and is deliberately not rewritten.
+All four items stay `PROPOSED / NOT APPLIED`: G-46's specification text was applied in v6.4, but
+its validator and regression batch has not landed.
+
 ### Chosen direction recorded on 2026-12-13 (not applied)
 
 The owner accepted the recommended directions on 2026-12-13. G-46's specification text is now applied in v6.4; the validator and regression batch is still pending, so its status stays `PROPOSED / NOT APPLIED` until that batch lands. G-05-e1 and G-47 are not applied. The v6.3 body, the
@@ -218,6 +224,50 @@ issued.
 | G-46 | **A — correct the references.** §28.0 names `usage_claims.downstream_showcase_opt_in` and `usage_claims.author_showcase_opt_in`; the `items.showcase_opt_in` reference is dropped and replaced by an explicit sentence that author consent is recorded per claim, not per item | §28.2.1 DDL, the `idx_claims_showcase` index, the `check_showcase_claims` trigger and both endpoint bodies already agree on the claim-level two-switch model; §28.0 is the only outlier. Adding an item-level column would create two overlapping author switches | Whether the correction ships as a version bump or as a dated erratum |
 | G-05-e1 | **A + B — write the rule into the body, fail closed, and make the two kinds distinguishable.** `game_kind='template'` requires playable-gameplay evidence (README gameplay description or a playable entry); without it the record goes to `addon_kind='template'`. The §16.1 projection and the search filters must distinguish the two | §2.2 already states the rule and says the adoption batch must make it explicit; the criterion is subjective, so it needs an evidence requirement in the fail-closed direction; §2.2 also requires distinguishability, which closes the existing G-05 | Same versioning question; the exact evidence artefacts |
 | G-47 | **A — align the implementation to §28.2.1.** The migration adds the 15 missing columns, `item_type` becomes the native ENUM, `status` moves to `state`, the unique constraint becomes `uq_claim_once`, and the `check_showcase_claims` trigger is added; the service splits `public_case` into two switches and `MODELS` gains `addon` | The 15 specification columns carry semantics the implementation's 10 columns lose or duplicate (`origin` for the P1/P2/P3 paths, `evidence` for internal-only fingerprint results, `notified_at` for author-notification dedup, `project_ref`, `declarant_subject`, the decision audit columns). Option B would relax the specification to fit the implementation | `claim_status` vs `claim_state` (N-2); the backfill strategy for the five NOT NULL columns; whether `author_id` is kept as an explicit denormalisation |
+
+---
+
+## 4.4 Attribution-text gaps registered on 2026-12-14 (not applied)
+
+These two items come from a read-only reading of the tracked v6.4 body on 2026-12-14. No
+specification text, no implementation, no validator and no regression test was changed.
+
+| ID | Status | Gap | v6.4 today | What this registration is not |
+|---|---|---|---|---|
+| G-48 | `PROPOSED / NOT APPLIED` | §19.6's attribution template carries a single `{SPDX}` slot, which is undecidable once a record holds several licence facets | §19.6 fixes the deterministic template `"{title}" ({year}) by {copyrightHolder}, licensed {SPDX}, {canonicalUrl}` and two acceptance checklists require `attribution.txt` to be verbatim identical to `suggestedCitation`. Since v6.2 the contract splits the licence into five mandatory facets (`license_code` / `license_media` / `license_font` / `data_freedom` / `name_risk_note`); `license_media` may hold `unlicensed` / `non-free` / `mixed` and `license_font` may hold `not-applicable`. G-02's impact column already names `attribution export §19`, but §19.6 was not updated with it, so a record whose code is MIT and whose media is CC-BY-SA-4.0 has no rule that says which value fills the slot | Not an edit to the v6.4 body; not a decision between a composite SPDX expression, a strictest-facet rule and per-facet lines; not a change to any checker; not a claim that any attribution text is generated or served today |
+| G-49 | `PROPOSED / NOT APPLIED` | A static read-only catalogue has no carrier for the `attribution.txt` artifact | §19.6 defines `attribution.txt` as the public endpoint `GET /items/{type}/{id}/attribution.txt` (`text/plain`, distributable with the package) and §19.7 requires it to return 410 after a DMCA takedown. A static read-only catalogue with no accounts, no submissions and no API has no endpoint, so the artifact has no carrier; the catalogue publishes metadata only and carries 0 items | Not an edit to the v6.4 body; not a decision to publish per-item `attribution.txt` files on the site; not a claim that any endpoint exists; not a change to the public catalogue, which stays at 0 items |
+
+### Proposed direction for G-48…G-49 (PROPOSED, not adopted)
+
+For G-48, generate one line per licence facet in the fixed order `code` → `media` → `font`, omit a
+line whose facet value is `not-applicable`, write `unlicensed` / `non-free` / `mixed` verbatim, keep
+`data_freedom` and `name_risk_note` out of the attribution text, and let the primary facet decide
+`suggestedCitation` through the single existing implementation function rather than a second copy.
+The "verbatim identical" acceptance items would then become "first line identical". A composite
+SPDX expression and a strictest-facet rule were considered and rejected in the draft: `AND` means
+one work under two licences, while these facets cover different scopes.
+
+For G-49, carry attribution in the catalogue entry itself (`suggestedCitation` plus the full
+`attribution.txt` body as an entry field) and leave the standalone per-slug `attribution.txt` file
+to the package-publication stage, because the specification defines that artifact as distributable
+with the package. The §19.7 410 semantics would be equivalent to removing the entry from the
+projection.
+
+### Evidence boundary for this registration
+
+Both items were read from the tracked v6.4 body (§19.6, §19.7, the two acceptance checklists and the
+§2.4 facet definitions) and from the tracked implementation file
+`apps/api/app/core/licensing/policy_v61.py`. That file's `_side(kind)` returns `assets` only for
+`asset` / `assets` and `code` for everything else, so `addon` reaches the code side through the
+fallback and is not listed in that file's `CODE_KINDS`; the function was read, not executed. The
+detailed wording draft exists as an internal, unpublished and untracked file that is not part of
+the public surface and is therefore not named here. No specification edit, no implementation
+change, no validator change, no regression test, no publication, no push and no deployment.
+
+`machine/registered-gaps.json` now carries `specTextGaps` entries for G-48 and G-49, added on
+2026-12-14 with status `PROPOSED_NOT_APPLIED`; they document gaps only and are not contract fields.
+On the same date the owner also decided to add the four entries that §4.3 recorded as unsynced, so
+the ledger now carries G-45, G-46, G-05-e1 and G-47 as well.
 
 ---
 
@@ -276,3 +326,7 @@ applied item stays `PROPOSED`; nothing here is described as shipped.
 同日登记 **G-41**（权重许可与生成物权利无法用单一许可字段表达）、**G-42**（地域限制无字段）、**G-43**（月活等规模阈值无字段）、**G-44**（「可用于作品但资产本身不得再分发」无法表达，且站点标签可能与许可页不一致）。四条均为 `PROPOSED / NOT APPLIED`，本轮只登记，不改规格书正文、不改校验器、不改许可白名单（G-07 仍决定收录）。证据来自 2026-12-08 的只读核验：未 clone、未安装、未执行任何仓库代码，未运行任何模型，本机无 GPU。已核实项与 **UNVERIFIED** 项在 4.2 节逐条标注；TRELLIS 权重许可、KayKit 许可、Poly Pizza 许可、Sketchfab CC 变体清单、Poly Haven 的 CC0 声明页、Kenney logo 条款均标注为未核实，不得当作已核实使用。`machine/registered-gaps.json` 的 `specTextGaps` 已于 2026-12-08 追加 G-41…G-44 四条记录，status 均为 `PROPOSED_NOT_APPLIED`；它们只是缺口记录，不是合同字段、不构成法律意见，也不主张任何模型、权重或生成物可商用。
 
 2026-12-12 登记 **G-45**（`machine/` 下 6 个文件未被 `contract-manifest.json` 声明，Tier A 分层未在契约层记录；本地可逆分层已于同日完成）、**G-46**（§28.0 红线表引用 `usage_claims.showcase_opt_in` 与 `items.showcase_opt_in`，两者在规格自身 DDL 中都不存在）、**G-05-e1**（`addon_kind='template'` 与 `game_kind='template'` 的判定规则规格明写不在正文定死）与 **G-47**（`usage_claims` 实现缺 15 列多 10 列、`item_type` 非原生枚举、双枚举同库、唯一约束严于 `uq_claim_once`、`check_showcase_claims` 触发器缺失、双 opt-in 实际单边、`addon` 无法声明）。四条均为 `PROPOSED / NOT APPLIED`：不改 v6.3 正文、不建表、不改表结构、不写迁移。G-47 的列比对来自 2026-12-12 在临时库跑迁移链到 head 后的逐列查询，临时库已删除；应用层语句为读码所得，服务路径未执行。`machine/registered-gaps.json` 尚未同步这四条——该账本现已是 Tier A 公开文件，是否追加属发布范围决定。
+
+2026-12-14 登记 **G-48**（§19.6 署名模板只有一个 `{SPDX}` 槽，v6.2 五分面拆分后无法判定该填哪个分面；G-02 影响列已点名 `attribution export §19` 但 §19.6 未随之更新）与 **G-49**（`attribution.txt` 在 §19.6 被定义为公开端点产物、§19.7 要求 DMCA 下架后返回 410，而静态只读目录没有端点，该产物无载体）。两条均为 `PROPOSED / NOT APPLIED`：不改 v6.4 正文、不改实现、不改校验器、不改回归测试，公开目录仍为 0 条。证据来自对 v6.4 正文（§19.6、§19.7、两处验收清单、§2.4 分面定义）与 `apps/api/app/core/licensing/policy_v61.py` 的只读阅读；`_side(kind)` 只对 `asset` / `assets` 返回 `assets`、其余一律 `code`，`addon` 是靠兜底落到代码侧，该函数只读未执行。`machine/registered-gaps.json` 的 `specTextGaps` 已于 2026-12-14 追加 G-48、G-49 两条，status 均为 `PROPOSED_NOT_APPLIED`；同日按所有者决定，账本一并追加 G-45、G-46、G-05-e1、G-47 四条（status 均为 `PROPOSED_NOT_APPLIED`）；登记册 §4.3 中 2026-12-12 的「尚未同步」为当日状态，未被改写。
+
+2026-12-14 状态注记（不改写登记原文）：本文件各条登记记录（含 §4.4 的 G-48/G-49 表格行、G-34「The public catalogue stays empty」与 G-35「the public catalogue stays 0」等行、以及 §7 各段）与 `machine/registered-gaps.json` 的 `specTextGaps` 条目里，凡写「公开目录为空 / 0 条 / stays empty / stays 0 / carries 0 items」之处，均为登记当时的当日状态，原文一律保留未改。2026-12-14 稍后的上架批次已把公开目录变为 **4 条**（game 1 / asset 2 / skill 1），四条均为项目自有、已获授权、已审核的条目，只发布元数据，不含包 URL、下载端点或包哈希；被发现的候选不列入公开目录，也不计入公开规模。G-48 与 G-49 的状态仍为 `PROPOSED / NOT APPLIED`：本次上架没有改 v6.4 正文、没有改校验器、没有改回归测试；G-49 描述的「静态只读目录没有端点、`attribution.txt` 无载体」依然成立，因为上架只发布了元数据投影，没有为该产物提供任何载体。

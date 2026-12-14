@@ -21,6 +21,8 @@
 
 > **Update (2026-12-01, local agent toolchain):** The frozen seven MCP tools now have a real local stdio implementation backed by a selected `ogb-public-catalog-v1` JSON file; the official MCP SDK 2.3 client completed discovery, tool listing and tool calls in a local stdio smoke script that is not part of this repository. The default public-format catalog remains empty. A bundled Agent Skill, local `ogbctl` 6.1.0 package and signed `ogb-archive v1` implementation now provide static Skill validation, explicit offline-Docker-only execution, installation receipts, local Ed25519 keys, signed export, offline verification and trust-preserving import. Targeted adversarial tests cover malformed local catalogs, archive tampering, traversal, sensitive fields and unsigned trust demotion. `selfhost init` is implemented, but the complete Docker / API / live-ETL path has not been started and accepted in this batch; no hosted MCP, public submission service, PyPI release or public catalog is claimed. Private catalogs, evidence, credentials and keys remain local.
 
+> **Update (2026-12-14, listing batch):** The public catalog is no longer empty. The approved-entry source `internal/approved-catalog/entries.json` carries 4 project-owned, author-authorized entries and the public projection states the public catalog size is 4. The 2026-12-01 note above keeps its original wording and is not rewritten. The four entries carry metadata only: no package URLs, no download endpoints, no hosted catalog, no public API, no account system and no public MCP service.
+
 ---
 
 # OpenGameBase

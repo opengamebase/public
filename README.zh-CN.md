@@ -5,7 +5,7 @@
 **The Infrastructure for Open Game Development.**
 **开放游戏开发的公共基础设施。**
 
-旨在成为以规格书为先的目录，面向游戏、美术素材与可供 Agent 使用的 Skill——条目应由作者投稿、经过许可证校验、内容寻址并签名。今天尚无已核验的公开条目。
+旨在成为以规格书为先的目录，面向游戏、美术素材与可供 Agent 使用的 Skill——条目应由作者投稿、经过许可证校验、内容寻址并签名。公开目录为 4 条已核验、已授权的项目自有条目。
 
 [![Spec v6.4](https://img.shields.io/badge/spec-v6.4-0B6E4F?style=flat-square)](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.4_%E5%85%AC%E5%BC%80%E7%89%88.md)
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-9A6512?style=flat-square)](#项目状态与路线)
@@ -19,7 +19,7 @@
 
 ---
 
-> **状态，如实说明：** OpenGameBase 处于 **pre-alpha**。规格书已完成，代码已与它完成静态对齐，但完整服务**尚未**在真实基础设施上做端到端启动。目前没有托管目录、没有公开 API、没有 Beta，也没有运行中的目录服务。公开目录规模为 **0**：尚无已授权且已审核的公开条目，被发现的候选不列入公开目录。没有对公网提供的 MCP 服务；冻结的七个工具已有真实、已在本地联调的 stdio 实现，但不是托管端点。公开站点 **[opengamebase.com](https://opengamebase.com/)** 是带有诚实空态证据区的静态介绍，不是运行中的目录。本地工具可用性与测试证据均标明范围，**不等于公网服务可用性声明**。详见[项目状态与路线](#项目状态与路线)。
+> **状态，如实说明：** OpenGameBase 处于 **pre-alpha**。规格书已完成，代码已与它完成静态对齐，但完整服务**尚未**在真实基础设施上做端到端启动。目前没有托管目录、没有公开 API、没有 Beta，也没有运行中的目录服务。公开目录规模为 **4**：四条均为项目自有、已授权且已审核的条目，被发现的候选不列入公开目录。没有对公网提供的 MCP 服务；冻结的七个工具已有真实、已在本地联调的 stdio 实现，但不是托管端点。公开站点 **[opengamebase.com](https://opengamebase.com/)** 是带有诚实证据区的静态介绍，不是运行中的目录。本地工具可用性与测试证据均标明范围，**不等于公网服务可用性声明**。详见[项目状态与路线](#项目状态与路线)。
 
 OpenGameBase **以开放为核心，并按商业级标准打造**：一份公开规格书、机器可核对的契约、可移植的数据与开放许可。它的设计目标是让工作室、工具作者、研究者与未来的运营方都能自由采用、fork 或自托管 —— 无需申请许可，也不被锁定。
 
@@ -125,7 +125,7 @@ flowchart LR
 | 托管目录与公开 Beta | **计划中** | 开放投稿、审核队列、公开 MCP 端点、运维文档 |
 | 剩余验收 | **计划中** | 已登记审计项的逐项验收与剩余分析路由。本仓库的契约层 CI 工作流运行 `tools/verify_spec.py` 与 `scripts/check_agent_layer.py --snapshot`。 |
 
-仓库目前处于 pre-alpha，契约仍在稳定期。公开站点仅为**静态介绍**；公开目录规模为 0，运行时尚未托管。决策 `OGB-DR-2026-11-29-01`（只公开契约）已于 2026-12-13 通过 `opengamebase/public` 落地执行；见 [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md)。修改流程与本地检查见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，安全问题请按 [`SECURITY.md`](SECURITY.md) 报告。
+仓库目前处于 pre-alpha，契约仍在稳定期。公开站点仅为**静态介绍**；公开目录规模为 4，运行时尚未托管。决策 `OGB-DR-2026-11-29-01`（只公开契约）已于 2026-12-13 通过 `opengamebase/public` 落地执行；见 [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md)。修改流程与本地检查见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，安全问题请按 [`SECURITY.md`](SECURITY.md) 报告。
 
 ## 现在能做什么
 

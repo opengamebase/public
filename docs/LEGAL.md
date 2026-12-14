@@ -9,11 +9,11 @@
 
 OpenGameBase is **pre-alpha**. As of the date on this file:
 
-- The public site at `https://opengamebase.com` is a **static introduction with an honest empty
+- The public site at `https://opengamebase.com` is a **static introduction with an honest
   evidence surface**. It does not host a catalog, does not accept uploads or submissions, has no
   user accounts, no API, no MCP server and no database exposed to the public.
 - It does not present candidate records, adoption claims, receipts or sample KPI values as public
-  facts. The public catalog size is 0.
+  facts. The public catalog size is 4.
 - The private engineering mother copy contains a specification, contract definitions, verification
   scripts, reference (not deployed) code, documentation and brand assets. The Tier A public snapshot
   contains only the allowlisted contract and knowledge layer.

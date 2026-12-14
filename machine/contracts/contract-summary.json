@@ -19,7 +19,7 @@
     "regressionChecks": 12,
     "rvUnique": 158
   },
-  "generatedOn": "2026-12-13",
+  "generatedOn": "2026-12-14",
   "kind": "opengamebase.contract-summary",
   "limitation": "This file exports verified COUNTS, not full endpoint or table-name lists. Complete lists for error codes, enums and MCP tools are separate exports. Parse the specification for the full endpoint and table inventories.",
   "note": "Static contract alignment only; it is not evidence of a running service.",

@@ -56,5 +56,5 @@ publishing this repository and accepts the residual risk.
 
 This project is pre-alpha. The candidate public snapshot contains contract
 definitions and static verification evidence; no API, catalog, account system
-or hosted service is running. The public catalog size is 0. See README.md,
+or hosted service is running. The public catalog size is 4. See README.md,
 docs/LEGAL.md and docs/RISK_ASSESSMENT.md.

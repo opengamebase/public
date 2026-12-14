@@ -1,7 +1,7 @@
 {
   "authority": "Chinese v6.4 specification; this manifest is non-normative",
   "canonicalSource": "these files, not rendered HTML",
-  "generatedOn": "2026-12-13",
+  "generatedOn": "2026-12-14",
   "kind": "opengamebase.contract-manifest",
   "rawUrlTemplate": "https://raw.githubusercontent.com/opengamebase/public/main/{path}",
   "resourceCount": 9,
@@ -13,7 +13,7 @@
       "licence": "CC-BY-SA-4.0",
       "path": "machine/contracts/capabilities.json",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/capabilities.json",
-      "sha256": "d12d8a3b47c80e37a127b622d50e06f9562d6c7bf3340b6b793bebbd67d4415c",
+      "sha256": "9c1af964988c8322f19ee8e35847288fed91a3c10a5ee15acc0b64ab01335753",
       "stability": "stable"
     },
     {
@@ -23,7 +23,7 @@
       "licence": "CC-BY-SA-4.0",
       "path": "machine/contracts/contract-summary.json",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/contract-summary.json",
-      "sha256": "ca5478d97f12415d82a686fbeebb80217fe37c57e72dc952d2b15f98aeffa603",
+      "sha256": "8bcc07169029a36555e04bdab3144760b6bd07188372d668e7ca70e2e274ce1c",
       "stability": "stable"
     },
     {
@@ -33,7 +33,7 @@
       "licence": "CC-BY-SA-4.0",
       "path": "machine/contracts/enums.json",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/enums.json",
-      "sha256": "20cb9ff170bc6c9a4254ca13f866347a1ae7e4f1f20e4a943d2f1d8ca5482c5d",
+      "sha256": "6b98a3ccf6141f1f75113d165370aa0117a4d7953142f50b5a230be10d52e58b",
       "stability": "stable"
     },
     {
@@ -43,7 +43,7 @@
       "licence": "CC-BY-SA-4.0",
       "path": "machine/contracts/error-codes.json",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/error-codes.json",
-      "sha256": "0d3f8b6b2a03ef830ad23258f28b6e639bf54387b2c0b1db948d58f0a4650d71",
+      "sha256": "e5250b9aabbfd594a9f698d49e3036fd8fd6cea38a8ae6bce93587f3dffa40c7",
       "stability": "stable"
     },
     {
@@ -53,7 +53,7 @@
       "licence": "CC-BY-SA-4.0",
       "path": "machine/contracts/mcp-tools.json",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/mcp-tools.json",
-      "sha256": "df9d9ab9306a81ccfd2ff441a0e8241a44ff9ab44cd1f52066e957fd199eeeb7",
+      "sha256": "54c1fe07548e2bc412fb1e9fd951ce2f0ccd9d641c068604028eeeafea559017",
       "stability": "stable"
     },
     {
@@ -77,13 +77,13 @@
       "stability": "stable"
     },
     {
-      "bytes": 11387,
+      "bytes": 11381,
       "completeness": "navigation",
       "format": "text/markdown",
       "licence": "CC-BY-SA-4.0",
       "path": "AGENTS.md",
       "rawUrl": "https://raw.githubusercontent.com/opengamebase/public/main/AGENTS.md",
-      "sha256": "911e77a3763868efd541180b9fd55ae9b81bf9a80da09ea073017e5b3af31c17",
+      "sha256": "394516f52cd14059863c34a405047da8ea241a3ffb416d56e4cc715c81cb936e",
       "stability": "advisory"
     },
     {
