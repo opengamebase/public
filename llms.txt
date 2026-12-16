@@ -1,6 +1,6 @@
 # OpenGameBase
 
-> Specification-first infrastructure for open game development. Pre-alpha: the v6.4
+> Specification-first infrastructure for open game development. Pre-alpha: the v6.45
 > specification and the static contract layer exist; there is NO hosted public API,
 > hosted catalogue, account system, MCP server or hosted database. The public site
 > is a static introduction, not a UI prototype on the public URL: it publishes a
@@ -8,7 +8,7 @@
 > (game 1 / asset 2 / skill 1), metadata only. Interface prototypes live under
 > `internal/web/` and are local-only; their records are sample data.
 >
-> English is the primary working language. The v6.4 specification is authoritative in
+> English is the primary working language. The v6.45 specification is authoritative in
 > Chinese only; the English guide is a non-normative companion.
 >
 > The canonical source for machine consumers is `machine/contract-manifest.json` and the
@@ -22,9 +22,9 @@
 
 - [contract-manifest.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contract-manifest.json): index of every machine resource with format, stability, completeness, licence, sha256 and raw URL
 - [error-codes.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/error-codes.json): complete 78 error codes with symbols, HTTP status and messages
-- [enums.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/enums.json): complete 25 enums, specification/Python/migration parity asserted
+- [enums.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/enums.json): complete 26 enums, specification/Python/migration parity asserted
 - [mcp-tools.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/mcp-tools.json): the 7 MCP tool names and the protocol contract (statically aligned; no server running)
-- [contract-summary.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/contract-summary.json): verified counts only — 59 endpoints, 41 PG tables, 17 protocol checks, 9 boundary checks, 158 RV, 12/12 regression. NOT a full endpoint or table-name export
+- [contract-summary.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/contract-summary.json): verified counts only — 67 endpoints, 41 PG tables, 17 protocol checks, 9 boundary checks, 166 RV, 12/12 regression. NOT a full endpoint or table-name export
 - [capabilities.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/contracts/capabilities.json): explicit statement of what is and is not available today
 - [ecosystem-sources.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/ecosystem-sources.json): non-normative open-game ecosystem taxonomy and source register
 - [public-manifest.json](https://raw.githubusercontent.com/opengamebase/public/main/machine/public-manifest.json): Tier A public file whitelist for the contracts-first publication boundary
@@ -32,7 +32,7 @@
 ## Authority and guides
 
 - [AGENTS.md](https://raw.githubusercontent.com/opengamebase/public/main/AGENTS.md): guidance for coding agents, verification commands and red lines
-- [Specification v6.4 (Chinese, authoritative)](https://raw.githubusercontent.com/opengamebase/public/main/OpenGameBase技术规格书_v6.4_公开版.md): the single source of truth
+- [Specification v6.45 (Chinese, authoritative)](https://raw.githubusercontent.com/opengamebase/public/main/OpenGameBase技术规格书_v6.45_公开版.md): the single source of truth
 - [SPECIFICATION-en.md](https://raw.githubusercontent.com/opengamebase/public/main/docs/SPECIFICATION-en.md): non-normative English guide, chapter map and verified numbers
 - [docs/README.md](https://raw.githubusercontent.com/opengamebase/public/main/docs/README.md): English index covering every document
 - [ECOSYSTEM_TAXONOMY.md](https://raw.githubusercontent.com/opengamebase/public/main/docs/ECOSYSTEM_TAXONOMY.md): category model and upstream ecosystem sources (non-normative)

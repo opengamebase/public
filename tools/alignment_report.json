@@ -112,11 +112,11 @@
     "aligned": true
   },
   "endpoints": {
-    "spec_count": 59,
-    "code_count": 59,
+    "spec_count": 67,
+    "code_count": 67,
     "missing": [],
     "extra": [],
-    "matched": 59,
+    "matched": 67,
     "aligned": true
   },
   "protocol": {
@@ -238,7 +238,7 @@
       "etl_run_batch_unlocked": true
     },
     "aligned": true,
-    "note": "v6.1 正文仍是 40 张 PG 表；已登记且已实现的 L2 扩展（如 source_probes）不视为未登记多表，也不把规格书改写成 41 张。分区子表单独归类，ETL 源表已就绪。v6.2 尚未采纳。"
+    "note": "已登记且已实现的 L2 扩展（如 source_probes）不视为未登记多表，也不得计入规格书正文的 PG 表数；正文表数以本对象的 spec_pg_count 为准。分区子表单独归类，ETL 源表已就绪。带日期注记（2026-12-16）：本句此前写「v6.1 正文仍是 40 张 PG 表……v6.2 尚未采纳」，两个前提均已过期（v6.2 已于 2026-12-05 采纳；本对象实测 spec_pg_count 为 41，与原句自相矛盾），现改为不写版本号与表数的表述；判定逻辑、checks 与对齐结论一律未改。"
   },
   "orm_enum": {
     "checks": {
@@ -253,13 +253,13 @@
       "native_enum_columns_found": true,
       "every_native_enum_column_pg_enum": true
     },
-    "mapped_columns": 36,
-    "pg_enum_calls": 36,
+    "mapped_columns": 42,
+    "pg_enum_calls": 42,
     "still_text": [],
-    "str_enum_classes": 25,
-    "pg_enum_names": 25,
-    "native_enum_columns": 36,
-    "native_enum_columns_checked": 36,
+    "str_enum_classes": 26,
+    "pg_enum_names": 26,
+    "native_enum_columns": 34,
+    "native_enum_columns_checked": 34,
     "native_enum_not_pg_enum": [],
     "native_enum_missing_in_orm": [],
     "aligned": true

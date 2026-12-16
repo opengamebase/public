@@ -9,6 +9,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from .skill_frontmatter import parse_frontmatter, validate_frontmatter
+
 SPEC_VERSION = "1.0"
 REQUIRED_SECTIONS: tuple[str, ...] = ("What", "When", "Keywords", "Engine", "Inputs", "Outputs", "Dependencies", "Test", "Security")
 ALLOWED_CATEGORIES: frozenset[str] = frozenset({
@@ -109,7 +111,12 @@ def _parse_bullets(block: str) -> list[tuple[str, str]]:
     return out
 
 
-def validate_skill_md(md: str, *, meta: dict[str, Any] | None = None) -> SkillMdReport:
+def validate_skill_md(
+    md: str,
+    *,
+    meta: dict[str, Any] | None = None,
+    package_dir_name: str | None = None,
+) -> SkillMdReport:
     r = SkillMdReport()
     meta = meta or {}
 
@@ -219,6 +226,16 @@ def validate_skill_md(md: str, *, meta: dict[str, Any] | None = None) -> SkillMd
             r.add("SECURITY_NETWORK_UNDECLARED", "Security 段必须声明是否需要网络（沙箱永远禁用网络）", "Security")
         if "file" not in low and "文件" not in sec_block and "path" not in low:
             r.add("SECURITY_FS_UNDECLARED", "Security 段必须声明文件/路径访问范围", "Security")
+
+    # ---- §8.7 frontmatter 可选附加层（v6.14 · G-30）----
+    # 无 frontmatter 时 parse_frontmatter 返回 (None, [])，不产生任何 issue——
+    # 这是「可选附加层」的关键：不得把既有记录变成事实强制迁移。
+    fm_data, fm_issues = parse_frontmatter(md)
+    for fi in fm_issues:
+        r.add(fi.code, fi.message, fi.key or "frontmatter")
+    if fm_data is not None:
+        for fi in validate_frontmatter(fm_data, package_dir_name=package_dir_name, sections=sections):
+            r.add(fi.code, fi.message, fi.key or "frontmatter")
 
     # ---- 前言元信息 ----
     head = md.split("##", 1)[0]

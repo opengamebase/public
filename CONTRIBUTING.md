@@ -8,7 +8,7 @@ review of the alignment evidence.
 ## The one rule
 
 **The specification is the source of truth.** Code that disagrees with
-[`OpenGameBase技术规格书_v6.4_公开版.md`](OpenGameBase技术规格书_v6.4_公开版.md) is changed — or the
+[`OpenGameBase技术规格书_v6.45_公开版.md`](OpenGameBase技术规格书_v6.45_公开版.md) is changed — or the
 specification is revised publicly first. "It works internally" is not a reason to keep a divergence.
 
 Corollaries:

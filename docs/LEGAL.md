@@ -43,7 +43,7 @@ real submission. Appendix F of the specification makes these pages a Go / No-Go 
   submitter, **not** a copyright registration, not notarisation and not proof of ownership.
 - **No professional advice.** Nothing in this repository is legal, financial, investment,
   security-certification or export-control advice. Obtain your own advice before relying on it.
-- **No direction pledge.** Statements describing the *scope of specification v6.1* are version
+- **No direction pledge.** Statements describing the *scope of specification v6.45* are version
   scope, not a declaration of the project's long-term direction, and equally not a "never
   commercial" promise. The one long-term commitment we do make is that the published
   specification, reference implementation and open content stay permanently open source.

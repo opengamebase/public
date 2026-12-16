@@ -7,6 +7,7 @@
     "action_type": [
       "approved",
       "build_checked",
+      "claim_confirmed",
       "delisted",
       "flagged",
       "rejected",
@@ -21,6 +22,13 @@
       "middleware",
       "plugin",
       "template"
+    ],
+    "ai_provenance_type": [
+      "ai_assisted_human_refined",
+      "ai_generated",
+      "human_authored",
+      "partially_ai_generated",
+      "undetermined"
     ],
     "asset_type": [
       "animation",
@@ -72,16 +80,22 @@
       "swappable"
     ],
     "engine_type": [
+      "armory3d",
       "bevy",
       "defold",
+      "fyrox",
       "gdevelop",
       "godot",
+      "libgdx",
       "love2d",
+      "monogame",
       "other",
       "phaser",
       "pixi",
       "pygame",
+      "raylib",
       "rpgmaker",
+      "stride",
       "threejs",
       "unity",
       "unreal"
@@ -188,9 +202,9 @@
       "user"
     ]
   },
-  "generatedOn": "2026-12-14",
+  "generatedOn": "2026-12-16",
   "kind": "opengamebase.enums",
-  "recordCount": 25,
+  "recordCount": 26,
   "schemaVersion": "1.0.0",
   "source": "scripts/check_enums.spec_enums() with Python and migration parity asserted"
 }

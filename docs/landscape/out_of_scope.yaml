@@ -6,7 +6,7 @@
 # This is a scope record, NOT a declaration of the project's long-term direction.
 
 schema_version: 1
-spec_version: v6.1
+spec_version: v6.39
 generated: "2026-11-29"
 review_cadence: quarterly
 next_review: "2027-02-28"

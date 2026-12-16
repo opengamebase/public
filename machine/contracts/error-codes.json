@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-12-14",
+  "generatedOn": "2026-12-16",
   "kind": "opengamebase.error-codes",
   "recordCount": 78,
   "records": [
@@ -473,5 +473,5 @@
     }
   ],
   "schemaVersion": "1.0.0",
-  "source": "scripts/check_error_codes.parse_spec() from the v6.4 specification"
+  "source": "scripts/check_error_codes.parse_spec() from the v6.45 specification"
 }

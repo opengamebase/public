@@ -1,0 +1,278 @@
+# Capabilities — specification §29.2 matrix.
+#
+# MUST: every row of the §29.2 table has one record here. A row whose us.status is `done`
+# MUST carry at least one ref, and every ref MUST resolve: a chapter heading must exist in
+# the specification, an endpoint must exist in the OpenAPI snapshot, and a test must exist
+# under tests/. A ref that cannot be resolved fails scripts/landscape_check.py.
+#
+# status values: done / partial / none / n_a. A `partial` row needs no ref.
+# This records what the matrix claims; it is not an audit of the peers' own claims.
+
+schema_version: 1
+spec_version: v6.45
+generated: "2026-12-16"
+
+capabilities:
+  - capability: "素材检索与协议筛选"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "16.3"
+        - kind: test
+          value: "tests/unit/test_license_filter.py"
+    peers:
+      asset_library: done
+      mcp_directory: none
+      registry: partial
+
+  - capability: "完整可运行游戏工程收录"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "2.4"
+        - kind: endpoint
+          value: "/api/v1/search/games"
+    peers:
+      asset_library: none
+      mcp_directory: none
+      registry: partial
+
+  - capability: "Agent Skill（MCP）收录"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "8.1"
+        - kind: endpoint
+          value: "/api/v1/search/skills"
+    peers:
+      asset_library: none
+      mcp_directory: done
+      registry: none
+
+  - capability: "沙箱实跑验证 Skill"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "8.4"
+    peers:
+      asset_library: none
+      mcp_directory: partial
+      registry: partial
+
+  - capability: "投稿人签名 + 时间戳溯源"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "19.3"
+        - kind: chapter
+          value: "19.5"
+        - kind: chapter
+          value: "21.2"
+        - kind: endpoint
+          value: "/api/v1/submit/attest"
+        - kind: test
+          value: "tests/unit/test_attribution.py"
+    peers:
+      asset_library: none
+      mcp_directory: partial
+      registry: partial
+
+  - capability: "协议冲突自动拒绝"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "16.3"
+        - kind: test
+          value: "tests/unit/test_policy_v61.py"
+    peers:
+      asset_library: partial
+      mcp_directory: none
+      registry: none
+
+  - capability: "引擎导入预设（零预处理）"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "附录 K"
+    peers:
+      asset_library: done
+      mcp_directory: n_a
+      registry: partial
+
+  - capability: "风格契约包策展"
+    us:
+      status: partial
+      refs: []
+    peers:
+      asset_library: done
+      mcp_directory: none
+      registry: none
+    notes: "schema 定、内容后补。"
+
+  - capability: "一键组合成项目（No-Code）"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "26.2"
+        - kind: endpoint
+          value: "/api/v1/compose/manifest"
+    peers:
+      asset_library: none
+      mcp_directory: none
+      registry: none
+
+  - capability: "客户端配置片段一键复制"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "附录 L"
+    peers:
+      asset_library: n_a
+      mcp_directory: done
+      registry: n_a
+
+  - capability: "内容寻址（不可变对象）"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "19.2"
+        - kind: chapter
+          value: "20.3"
+        - kind: chapter
+          value: "24.5"
+        - kind: test
+          value: "tests/unit/test_local_receipts.py"
+    peers:
+      asset_library: none
+      mcp_directory: partial
+      registry: done
+    notes: "v6.41 拆分自原「不可变版本 + 版本撤销」行。对标方三列沿用原合并值，本批未分别核对。"
+
+  - capability: "版本撤销 `yanked`"
+    us:
+      status: partial
+      refs: []
+    peers:
+      asset_library: none
+      mcp_directory: partial
+      registry: done
+    notes: "§29.3 列为 P2 落后项，§29.5 列为延后 v1.1；规格正文零实现。对标方三列沿用原合并值，本批未分别核对。"
+
+  - capability: "依赖图与传递协议检查"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "16.5"
+    peers:
+      asset_library: none
+      mcp_directory: none
+      registry: done
+
+  - capability: "下载量/趋势公开"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "27.4"
+        - kind: chapter
+          value: "27.5"
+        - kind: endpoint
+          value: "/api/v1/admin/analytics/overview"
+    peers:
+      asset_library: partial
+      mcp_directory: done
+      registry: done
+
+  - capability: "下游采用追踪（opt-in）"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "28.4"
+        - kind: chapter
+          value: "28.5"
+        - kind: endpoint
+          value: "/api/v1/claims"
+    peers:
+      asset_library: none
+      mcp_directory: none
+      registry: partial
+
+  - capability: "归档/自托管/可迁移"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "20.3"
+        - kind: chapter
+          value: "20.8"
+    peers:
+      asset_library: none
+      mcp_directory: none
+      registry: partial
+
+  - capability: "无人值守自愈"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "23.4"
+    peers:
+      asset_library: n_a
+      mcp_directory: n_a
+      registry: partial
+
+  - capability: "存储分层降本"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "24.1"
+        - kind: chapter
+          value: "24.6"
+    peers:
+      asset_library: partial
+      mcp_directory: partial
+      registry: done
+
+  - capability: "社区治理与申诉"
+    us:
+      status: done
+      refs:
+        - kind: chapter
+          value: "11.7"
+    peers:
+      asset_library: partial
+      mcp_directory: partial
+      registry: done
+
+  - capability: "多语言/i18n"
+    us:
+      status: partial
+      refs: []
+    peers:
+      asset_library: done
+      mcp_directory: done
+      registry: done
+    notes: "未做（29.5 缺口）。"
+
+  - capability: "商业化（托管/企业）"
+    us:
+      status: partial
+      refs: []
+    peers:
+      asset_library: done
+      mcp_directory: done
+      registry: done
+    notes: "v6.1 未纳入范围（18.7 只留接口；非长期方向宣示，见阅读须知 8）。"

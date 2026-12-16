@@ -1,7 +1,7 @@
-# OpenGameBase Specification v6.4 — English Guide
+# OpenGameBase Specification v6.45 — English Guide
 
 > **Non-normative companion — not a translation.** The authoritative specification is
-> [`OpenGameBase技术规格书_v6.4_公开版.md`](../OpenGameBase技术规格书_v6.4_公开版.md)
+> [`OpenGameBase技术规格书_v6.45_公开版.md`](../OpenGameBase技术规格书_v6.45_公开版.md)
 > and is currently **written in Chinese**. This guide is an English map and summary: chapter
 > navigation, verified contract numbers, terminology and status. It does **not** replace the
 > Chinese text, and no clause here should be quoted as a normative requirement. A reviewed,
@@ -21,7 +21,7 @@ document. The service has **not** been started end-to-end on real infrastructure
 hosted catalog, no public API, no accounts, no beta and no live service. The site at
 `https://opengamebase.com` is a product site whose inner pages are **interface prototypes**;
 all figures shown are format examples.
-The public `spec.html` is a short visitor note only; the Chinese v6.4 full text is not published on the public website. This file is the in-repository English guide, not the
+The public `spec.html` is a short visitor note only; the Chinese v6.45 full text is not published on the public website. This file is the in-repository English guide, not the
 specification itself. Verification evidence in this repository is static —
 it is not an availability claim. See `README.md` and `docs/ENGINEERING_STATUS.md`.
 
@@ -32,14 +32,14 @@ in this repository; the rest run in the engineering mother copy.
 
 | Contract | Value | Checker in this repository |
 |---|---|---|
-| Chapters / appendices / regression verification points (RV) | 29 / 13 / 158 | `tools/verify_spec.py` |
+| Chapters / appendices / regression verification points (RV) | 29 / 13 / 166 | `tools/verify_spec.py` |
 | Error codes (spec ↔ code) | 78 / 78 | `scripts/check_agent_layer.py --snapshot` |
-| API endpoints (spec ↔ code) | 59 / 59 | `scripts/check_agent_layer.py --snapshot` |
+| API endpoints (spec ↔ code) | 67 / 67 | `scripts/check_agent_layer.py --snapshot` |
 | PostgreSQL tables (spec ↔ migration) | 41 / 41 | `scripts/check_agent_layer.py --snapshot` |
 | MCP tools / protocol version / SDK | 7 / `2026-07-28` / 2.x (`>=2.0,<3`) | `scripts/check_agent_layer.py --snapshot` |
-| Python `StrEnum` classes ↔ PG enum names | 25 / 25 (36 mapped columns) | `scripts/check_agent_layer.py --snapshot` |
+| Python `StrEnum` classes ↔ PG enum names | 26 / 26 (42 mapped columns) | `scripts/check_agent_layer.py --snapshot` |
 | Third-party P0 regression items | 12 / 12 | `scripts/check_agent_layer.py --snapshot` |
-| Static site pages / managed Pages files | 5 / 26 | not re-runnable in this repository |
+| Static site pages / managed Pages files | 6 / 31 | not re-runnable in this repository |
 
 `scripts/check_agent_layer.py --snapshot` asserts that the counts published in the contract layer agree
 with the committed `tools/alignment_report.json` and `tools/verify_report.json`, and that every
@@ -108,7 +108,7 @@ report. Full wording is normative only in the Chinese original.
 
 ## 6. Scope and direction
 
-Statements about what v6.4 does **not** implement (no checkout, billing or recurring-charge
+Statements about what v6.45 does **not** implement (no checkout, billing or recurring-charge
 code; no paid placement; no paywall on core access) are **version scope**, not a declaration of
 the project's long-term direction, and equally not a "never commercialise" pledge. Any change
 requires a formal, public specification revision. The one long-term commitment we make is that
@@ -118,6 +118,14 @@ adopted on 2026-11-29 and carried out on 2026-12-13 by publishing the Tier A sna
 v6.2 (2026-12-05), carried forward by v6.3 (2026-12-07) and v6.4 (2026-12-13), so `docs/SPEC_V6.2_DRAFT.md` is now the
 adoption record rather than a pending draft. See
 `docs/RELEASE_SCOPE_ERRATUM.md`, `docs/LEGAL.md` and `docs/RISK_ASSESSMENT.md`.
+
+> **Status note (2026-12-15).** The specification advanced to v6.5 on 2026-12-15 (see
+> [`docs/SPEC_ERRATUM_2026-12-15.md`](SPEC_ERRATUM_2026-12-15.md)); the adoption chronology above
+> records the state as of 2026-12-13 and is not rewritten.
+
+> **Status note (2026-12-15, later the same day).** The specification advanced again to v6.6 (see
+> [`docs/SPEC_ERRATUM_2026-12-15-02.md`](SPEC_ERRATUM_2026-12-15-02.md)); the v6.5 note above
+> records the earlier state of the same date and is not rewritten.
 
 ## 7. Terminology (Chinese → canonical English)
 

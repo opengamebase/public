@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "kind": "opengamebase.verification-record",
+  "schemaVersion": "1.0.0",
+  "authority": "The Chinese v6.44 specification is the single source of truth. This file is a non-normative machine-readable shape for a verification record; it does not create a public verification claim.",
+  "status": "SPECIFICATION-NORMATIVE / NOT MACHINE-ENFORCED",
+  "statusNote": "The specification's MUST (§2.6-bis 的 v6.17 G-31 规则块, 「每层一条记录，元素形状即 machine/contracts/verification-record.json」) makes this shape normative for verification_records elements. Status note (2026-12-16): this sentence previously cited 「§16.x」, which was a wrong cross-reference — the MUST that names this file sits in §2.6-bis, and §16 contains no reference to it. No validator enforces it and no implementation reads this file: the column is an untyped JSONB list. This value deliberately separates those two layers; it is neither ADOPTED (which would overstate enforcement) nor PROPOSED (which would contradict the MUST).",
+  "derivedFrom": [
+    "utkarshdalal/GameNative keyvalues (steam_deck_compatibility: test_timestamp + tested_build_id)",
+    "majidmanzarpour/threejs-game-skills references/evidence-manifest.md (runId, captures, artifacts, explicit capability boundary)"
+  ],
+  "title": "Verification record",
+  "description": "One machine-readable statement of what was checked, when, against which version, and what the check does NOT prove. A record with no verification is not verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "verifiedOn",
+    "testedVersion",
+    "testedDigest",
+    "runId",
+    "method",
+    "checks",
+    "coverage",
+    "limitations",
+    "evidenceFiles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["not_run", "passed", "failed", "blocked", "stale"],
+      "description": "'blocked' means the environment or authorisation was missing. 'stale' means the artifact changed after the check."
+    },
+    "verifiedOn": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "When the check ran. GameNative's steam_deck_compatibility carries the same field as test_timestamp."
+    },
+    "testedVersion": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "The exact upstream version or commit that was checked. GameNative pairs this with the timestamp."
+    },
+    "testedDigest": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Content digest of the artifact that was checked."
+    },
+    "runId": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Identifier for this verification run. A fresh id is required whenever the artifact changes; an old report must never be relabelled as new evidence."
+    },
+    "method": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "How it was checked: static_check, deterministic_simulation, sandbox_execution, build_matrix, manual_review."
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "outcome"],
+        "properties": {
+          "name": {"type": "string", "maxLength": 200},
+          "outcome": {"type": "string", "enum": ["passed", "failed", "skipped", "blocked"]},
+          "detail": {"type": "string", "maxLength": 800}
+        }
+      }
+    },
+    "coverage": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "What the run covered. GameNative's compatibility site publishes the same idea per title."
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 400},
+      "description": "What this verification does NOT prove. Absence of a failure is not proof of correctness."
+    },
+    "evidenceFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string", "maxLength": 400},
+          "sha256": {"type": "string", "maxLength": 64},
+          "bytes": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

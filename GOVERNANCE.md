@@ -5,7 +5,7 @@
 
 ## 1. Source of truth
 
-`OpenGameBase技术规格书_v6.4_公开版.md` is the **single source of truth**. If code, UI copy, a
+`OpenGameBase技术规格书_v6.45_公开版.md` is the **single source of truth**. If code, UI copy, a
 document or a report disagrees with it, the discrepancy is a defect to be fixed — not a reason to
 quietly relax a validator. A behaviour change is a **specification change first**, followed by code,
 tests, alignment evidence and documentation.

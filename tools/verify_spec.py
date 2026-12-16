@@ -7,7 +7,8 @@
 
 只做机器可判定的检查，输出问题清单供人工复核；不修改被检文档。
 检查项: 围栏配平 / Python·JSON 语法 / 章节与附录编号 / RV 编号 /
-        错误码撞号 / 交叉引用 / 环境变量 / 端点 / 元信息。
+        错误码撞号 / 交叉引用 / 环境变量 / 端点 /
+        §28.0 展示授权列与 §28.2.1 DDL 一致性（G-46） / 元信息。
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DOC = ROOT / "OpenGameBase技术规格书_v6.4_公开版.md"
+DEFAULT_DOC = ROOT / "OpenGameBase技术规格书_v6.45_公开版.md"
 CN = dict(zip("零一二三四五六七八九", range(10)))
 
 
@@ -216,7 +217,79 @@ def main() -> int:
             eps[m.group(0).rstrip(".,;:）)`")] += 1
     add("ENDPOINT", "INFO", 0, f"出现 {len(eps)} 个不同 /api/v1 路径, 共 {sum(eps.values())} 次")
 
-    # 8. 元信息
+    # 8. G-46：§28.0 红线表点名的展示授权列必须真实存在于 §28.2.1 DDL（2026-12-15 锁定）
+    def _span(prefix: str, level: int):
+        """标题区间 [start, end)（1-based 行号，含标题行）；找不到返回 None。"""
+        idx = next((i for i, h in enumerate(heads)
+                    if h["level"] == level and h["text"].startswith(prefix)), None)
+        if idx is None:
+            return None
+        start = heads[idx]["line"]
+        end = len(lines) + 1
+        for h in heads[idx + 1:]:
+            if h["level"] <= level:
+                end = h["line"]
+                break
+        return start, end
+
+    s280, s2821 = _span("28.0 ", 3), _span("28.2.1 ", 4)
+    g46_ok = False
+    if s280 is None or s2821 is None:
+        add("SHOWCASE_OPT_IN", "P1", 0,
+            "未找到 §28.0 或 §28.2.1 标题，G-46 锁定无法解析（解析为空即失败）")
+    else:
+        body280 = "\n".join(lines[s280[0] - 1:s280[1] - 1])
+        body2821 = "\n".join(lines[s2821[0] - 1:s2821[1] - 1])
+        ddl = re.search(r"CREATE TABLE usage_claims \((.*?)\n\);", body2821, re.S)
+        ddl_cols: set[str] = set()
+        if ddl:
+            for ln in ddl.group(1).splitlines():
+                s = ln.strip()
+                if not s or s.startswith("--") or s.startswith("{"):
+                    continue
+                mm = re.match(r"^([a-z_][a-z0-9_]*)\s", s)
+                if mm:
+                    ddl_cols.add(mm.group(1))
+        # §28.0 里所有反引号限定的 table.column 引用：红线表只讲 usage_claims，
+        # 任何列名都必须真的存在于 §28.2.1 DDL（不限 showcase_opt_in 后缀）。
+        refs = re.findall(r"`([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)`", body280)
+        named = set(re.findall(r"(?<![\w.])([a-z_][a-z0-9_]*showcase_opt_in)\b", body280))
+        named |= {c for _, c in refs if c.endswith("showcase_opt_in")}
+        if not ddl_cols:
+            add("SHOWCASE_OPT_IN", "P1", s2821[0],
+                "§28.2.1 usage_claims DDL 解析为空，G-46 锁定无法判定")
+        if not refs and not named:
+            add("SHOWCASE_OPT_IN", "P1", s280[0],
+                "§28.0 未点名任何 table.column 或 showcase_opt_in 列，G-46 锁定无法判定")
+        for table, col in refs:
+            if table != "usage_claims":
+                add("SHOWCASE_OPT_IN", "P0", s280[0],
+                    f"§28.0 引用了非 usage_claims 的列 {table}.{col}"
+                    "（G-46：作者同意按声明逐条记录，不是条目级授权）")
+            elif ddl_cols and col not in ddl_cols:
+                add("SHOWCASE_OPT_IN", "P0", s280[0],
+                    f"§28.0 引用的 {table}.{col} 不在 §28.2.1 DDL 列集合中")
+        for col in sorted(named):
+            if ddl_cols and col not in ddl_cols:
+                add("SHOWCASE_OPT_IN", "P0", s280[0],
+                    f"§28.0 点名的 {col} 不在 §28.2.1 DDL 列集合中")
+        want = {"downstream_showcase_opt_in", "author_showcase_opt_in"}
+        if named and named != want:
+            add("SHOWCASE_OPT_IN", "P0", s280[0],
+                f"§28.0 点名的展示授权列集合为 {sorted(named)}，应为两个声明级开关 {sorted(want)}")
+        g46_ok = bool(ddl_cols) and bool(refs or named)
+    # 全文（含代码块与表格）：不得出现未限定为 downstream_ / author_ 的裸 showcase_opt_in；
+    # 这同时锁住 items.showcase_opt_in 这类条目级引用。
+    for i, l in enumerate(lines, 1):
+        for _ in re.finditer(r"(?<!downstream_)(?<!author_)\bshowcase_opt_in\b", l):
+            add("SHOWCASE_OPT_IN", "P0", i,
+                f"出现未限定为 downstream_/author_ 的 showcase_opt_in: {l.strip()[:120]}")
+    if g46_ok and not any(f["cat"] == "SHOWCASE_OPT_IN" for f in findings):
+        add("SHOWCASE_OPT_IN", "INFO", s280[0],
+            "G-46 锁定通过: §28.0 点名 " + ", ".join(f"{t}.{c}" for t, c in refs)
+            + f"; §28.2.1 DDL 解析出 {len(ddl_cols)} 列; 全文无裸 showcase_opt_in")
+
+    # 9. 元信息
     meta = dict(title=lines[0], first_version=re.findall(r"v\d+\.\d+", " ".join(lines[:10])),
                 last_line=lines[-1], chapters=len(chapters), max_chapter=max(cnums or [0]),
                 appendices=[h["num"] for h in apps],

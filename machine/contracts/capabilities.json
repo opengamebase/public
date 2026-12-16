@@ -1,5 +1,5 @@
 {
-  "authority": "The Chinese v6.4 specification is the single source of truth. This file is a non-normative capability declaration.",
+  "authority": "The Chinese v6.45 specification is the single source of truth. This file is a non-normative capability declaration.",
   "availableNow": [
     "read and parse the static contract files listed in machine/contract-manifest.json",
     "verify counts and sha256 digests against the manifest",
@@ -7,7 +7,7 @@
     "read the ecosystem taxonomy and source register"
   ],
   "claimPolicy": "Do not describe any notAvailable item as working. Numbers on the static site are sample data unless explicitly marked as verified contract counts.",
-  "generatedOn": "2026-12-14",
+  "generatedOn": "2026-12-16",
   "kind": "opengamebase.capabilities",
   "liveService": false,
   "notAvailable": [

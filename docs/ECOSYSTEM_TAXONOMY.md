@@ -7,7 +7,7 @@
 > ecosystems each category can be checked against. It is **domain knowledge for humans
 > and agents**, not a contract, not an admission policy, not catalogue data, and not a
 > specification amendment. The single source of truth remains
-> [`../OpenGameBase技术规格书_v6.4_公开版.md`](../OpenGameBase技术规格书_v6.4_公开版.md).
+> [`../OpenGameBase技术规格书_v6.45_公开版.md`](../OpenGameBase技术规格书_v6.45_公开版.md).
 > Every proposed contract change is registered separately in
 > [`SPEC_GAP_REGISTER.md`](SPEC_GAP_REGISTER.md) and must go through a public, dated,
 > versioned specification revision before it affects validators or runtime code.

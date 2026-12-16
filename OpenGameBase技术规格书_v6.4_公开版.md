@@ -1,5 +1,7 @@
 # OpenGameBase 技术规格书 v6.4（公开版）
 
+> **历史版本注记（2026-12-15）**：本版已被 `OpenGameBase技术规格书_v6.5_公开版.md` 取代，现行唯一事实来源是 v6.5（见 `docs/SPEC_ERRATUM_2026-12-15.md`）。本文保留为历史记录，**正文未改写**。（2026-12-15 稍后：现行版本已升至 v6.6，见 `docs/SPEC_ERRATUM_2026-12-15-02.md`；本注记其余文字为当日状态，未改写。）
+
 > **项目名称**：OpenGameBase（开放游戏基座）
 > **Slogan**：The Infrastructure for Open Game Development.
 > **文档状态**：终稿（v6.4 在 v6.3 之上只做一处修订：更正 §28.0 红线表引用的列名；v6.3 的全部契约内容原样承接）

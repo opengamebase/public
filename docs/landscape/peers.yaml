@@ -1,0 +1,140 @@
+# Peers — specification §29.1 comparison set.
+#
+# MUST: every row of the §29.1 table has one record here, with name, category, sourceUrl,
+# asOf and notes. asOf is the date the row was last re-verified; null means it has never
+# been re-verified and is NOT back-filled with a date for a review that did not happen.
+# sourceUrl is null when the source register carries no URL for that peer.
+# This is a comparison record, NOT a claim that any peer's numbers are project audit results.
+
+schema_version: 1
+spec_version: v6.45
+generated: "2026-12-16"
+review_cadence: quarterly
+next_review: "2027-03-16"
+
+peers:
+  - name: "Kenney.nl"
+    category: "素材库"
+    sourceUrl: "https://kenney.nl/assets"
+    asOf: "2026-12-16"
+    notes: "质量标准标杆（统一风格、零预处理）；观察渠道：官网发布页。2026-12-16 只读复核：站点可达，首页公告 Kenney Game Assets All-in-1 已在 Steam 上线。"
+
+  - name: "OpenGameArt"
+    category: "素材库"
+    sourceUrl: "https://opengameart.org/"
+    asOf: "2026-12-16"
+    notes: "协议治理标杆（协议标签体系最完整）；观察渠道：站点协议说明。2026-12-16 只读复核：站点可达，首页显示与 itch.io 等姊妹市场的交叉推广实验。"
+
+  - name: "itch.io（免费/开源区）"
+    category: "分发"
+    sourceUrl: "https://itch.io/"
+    asOf: null
+    notes: "下游生态，案例来源；观察渠道：公开页面。2026-12-16 尝试复核：抓取返回的 HTML 自述 GENERATOR 为 IBM HomePage Builder 2001，与 itch.io 的实际页面不符，**内容不可信**，因此不填 asOf，保持 null。"
+
+  - name: "Godot Asset Store"
+    category: "引擎内市场"
+    sourceUrl: "https://store.godotengine.org/"
+    asOf: "2026-11-29"
+    notes: "引擎入口标杆，需对接；旧 Godot Asset Library 已弃用并转为只读（只索引、不托管二进制）。新店路线图含未来交易与捐赠功能，且并非每个条目都开源。观察渠道：官方公告（2026-05-22）。"
+
+  - name: "Unity Asset Store / Package Manager"
+    category: "引擎内市场"
+    sourceUrl: "https://assetstore.unity.com/"
+    asOf: "2026-12-16"
+    notes: "商业对照，不竞争；观察渠道：公开文档。2026-12-16 只读复核：assetstore.unity.com 可达且在售（Fresh Asset Sale、Publisher of the week 等）。本行含 Unity Asset Store 与 Package Manager 两个入口，sourceUrl 只记前者。"
+
+  - name: "MCP Official Registry"
+    category: "Skill 注册"
+    sourceUrl: "https://registry.modelcontextprotocol.io/"
+    asOf: "2026-12-16"
+    notes: "命名空间与签名标杆；观察渠道：官方仓库。2026-12-16 只读复核：站点可达，自述为 Discover Model Context Protocol servers。"
+
+  - name: "Smithery"
+    category: "MCP 托管"
+    sourceUrl: "https://smithery.ai/"
+    asOf: "2026-12-16"
+    notes: "原记为一键接入体验标杆 + 托管网关对照。**2026-12-16 只读复核发现实质变化**：Smithery 公告其 MCP 代理与托管身份服务于 2026-10-31 关闭，站点改为由 Arcade.dev 驱动的公开（非代理）MCP 目录；run.tools 与 server.smithery.ai 的 URL、Smithery API / Connect / Toolbox、账号与 API key、CLI 与 SDK 均停止工作，付费计划退款并取消。**本行 category 仍写「MCP 托管」，该定位已过时，是否改写属规格决定，本批不改。**"
+
+  - name: "Glama / Unyly / PulseMCP / mcp.so"
+    category: "MCP 目录"
+    sourceUrl: "https://glama.ai/"
+    asOf: "2026-12-16"
+    notes: "自动发现与质量分级标杆；观察渠道：公开列表。2026-12-16 只读复核，四个入口均可达：glama.ai（The MCP Server Registry, Inspector & Gateway）、unyly.org（自述 130,000+ MCP servers）、pulsemcp.com、mcp.so。sourceUrl 只记第一个入口。Unyly 页面自述其目录规模为 130,767+，并把 Glama 记为 67,600+、mcp.so 20,000+、PulseMCP 11,800+——**这些是 Unyly 的第三方自述，标注为 Updated 2026-08-03，不是各目录自己的声明，也不是项目审计结果。**"
+
+  - name: "Plausible / Umami / Satsu / Prisme / Liwan / Offen"
+    category: "分析"
+    sourceUrl: "https://plausible.io/"
+    asOf: "2026-12-16"
+    notes: "第二十七章的技术来源；观察渠道：各自仓库与文档。2026-12-16 只读复核，六个入口均确认存在：plausible.io、umami.is、satsu.pro、prismeanalytics.com（prismelabs/analytics，AGPL-3.0）、liwan.dev、offen.dev。sourceUrl 只记第一个入口。"
+
+  - name: "npm / PyPI / crates.io / Modrinth"
+    category: "注册中心通用"
+    sourceUrl: "https://www.npmjs.com/"
+    asOf: "2026-12-16"
+    notes: "注册中心工程范式（不可变版本、撤销、镜像）；观察渠道：各自规范文档。2026-12-16 只读复核，四个入口均可达：npmjs.com、pypi.org、crates.io（Rust Package Registry）、modrinth.com。sourceUrl 只记第一个入口。"
+
+  - name: "Reuse / SPDX / ClearlyDefined"
+    category: "合规工具"
+    sourceUrl: "https://reuse.software/"
+    asOf: "2026-12-16"
+    notes: "许可证自动化标杆，我们直接复用；观察渠道：官方工具。2026-12-16 只读复核：reuse.software 可达（Hugo 生成的站点）。本行含 Reuse / SPDX / ClearlyDefined 三个入口，sourceUrl 只记第一个。"
+
+  - name: "Game Off / Ludum Dare / js13kGames"
+    category: "Game Jam"
+    sourceUrl: "https://itch.io/jam/game-off-2026"
+    asOf: null
+    notes: "冷启动与案例来源；观察渠道：活动规则页。2026-12-16 尝试复核：itch.io 域名的抓取返回内容不可信（同第 3 行），因此不填 asOf，保持 null。"
+
+  - name: "Open Source Games List（OSGL）"
+    category: "游戏目录"
+    sourceUrl: "https://trilarion.github.io/opensourcegames/"
+    asOf: "2026-11-29"
+    notes: "规模与分类参照。页面自述 1708 games / 325 engines-tools，维护者自称可能过期，不是许可权威——数字是来源自述，不是项目审计结果。"
+
+  - name: "Open Source Game Clones"
+    category: "游戏目录"
+    sourceUrl: "https://osgameclones.com/"
+    asOf: "2026-11-29"
+    notes: "content 字段（commercial / free / open / swappable）是 data_freedom 分面的模型来源；多为非 SPDX as-is 许可。"
+
+  - name: "Libregamewiki"
+    category: "游戏目录"
+    sourceUrl: "https://libregamewiki.org/"
+    asOf: "2026-11-29"
+    notes: "更严格的自由软件政策；条目数未独立核实。"
+
+  - name: "itch.io Open Source 标签"
+    category: "游戏目录"
+    sourceUrl: "https://itch.io/games/newest/tag-open-source"
+    asOf: "2026-11-29"
+    notes: "复核时 3229 条结果——自声明标签，不是许可审计，禁止批量导入。数字是来源自述，不是项目审计结果。"
+
+  - name: "Flathub Games"
+    category: "分发"
+    sourceUrl: "https://flathub.org/apps/category/game"
+    asOf: "2026-11-29"
+    notes: "被收录不等于开源；该分类混合自由与专有作品。"
+
+  - name: "F-Droid"
+    category: "分发"
+    sourceUrl: "https://f-droid.org/"
+    asOf: "2026-11-29"
+    notes: "自由与开源 Android 应用。"
+
+  - name: "Godot Wild Jam"
+    category: "Game Jam"
+    sourceUrl: "https://godotwildjam.com/"
+    asOf: "2026-11-29"
+    notes: "最贴近 Godot 作者的常设主题 Jam。"
+
+  - name: "LibreGaming"
+    category: "社区"
+    sourceUrl: "https://libregaming.org/"
+    asOf: "2026-11-29"
+    notes: "社区枢纽，不托管资源。"
+
+  - name: "FreeGameDev"
+    category: "社区"
+    sourceUrl: "https://freegamedev.net/"
+    asOf: "2026-11-29"
+    notes: "自由游戏开发门户；主站可达，独立论坛域名不可达。"

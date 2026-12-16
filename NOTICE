@@ -50,6 +50,66 @@ future publications only; it does not withdraw licences already granted.
 
 The specification was adopted at v6.2 (owner decision, 2026-12-05) and advanced to v6.4
 on 2026-12-13: the Chinese v6.4 body is the single source of truth for the contract.
+
+> **Status note (2026-12-16).** The sentence above records the state as of 2026-12-13 and is
+> **not rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.31_公开版.md` (Chinese); the validators, the contract layer and the
+> published pointers all read v6.31.
+
+> **Status note (2026-12-16, later).** The note above records the state when v6.31 was
+> adopted and is **not rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.32_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.33).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.33_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.34).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.34_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.35).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.35_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.36).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.36_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.37).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.37_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.38).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.38_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.39).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.39_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.40).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.40_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.41).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.41_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.42).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.42_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.43).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.43_公开版.md` (Chinese).
+
+> **Status note (2026-12-16, v6.44).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.44_公开版.md` (Chinese).
+> **Status note (2026-12-16, v6.45).** The notes above record earlier states and are **not
+> rewritten**. The current single source of truth is
+> `OpenGameBase技术规格书_v6.45_公开版.md` (Chinese).
 Counsel review of the publication history and of the revised long-term wording has
 not been performed; on 2026-12-13 the owner recorded that it is no longer a gate for
 publishing this repository and accepts the residual risk.

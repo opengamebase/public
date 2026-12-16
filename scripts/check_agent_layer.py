@@ -33,6 +33,29 @@ ECOSYSTEM = ROOT / "machine" / "ecosystem-sources.json"
 GENERATOR = ROOT / "scripts" / "build_agent_layer.py"
 RAW_PREFIX = "https://raw." + "githubusercontent.com/" + "opengamebase/public/main/"
 
+# The only JSON Schema among the declared resources. Kept explicit so a second
+# schema resource cannot slip in past this guard unnoticed.
+JSON_SCHEMA_RESOURCES = (
+    "machine/contracts/verification-record.json",
+    "machine/contracts/record-facets.json",
+)
+
+# The ten fields §16.x's MUST names for every verification record. The schema must
+# require all of them: it once required only schemaVersion and status, so the
+# published file contradicted the MUST that names it. This list is deliberately
+# explicit rather than parsed out of the specification prose — a parse would break
+# silently if the sentence were reworded, and an empty parse must never pass.
+SCHEMA_MUST_FIELDS = {
+    "machine/contracts/verification-record.json": (
+        "status", "verifiedOn", "testedVersion", "testedDigest", "runId",
+        "method", "checks", "coverage", "limitations", "evidenceFiles",
+    ),
+    "machine/contracts/record-facets.json": (
+        "weights_license", "output_rights", "territory_restriction",
+        "usage_threshold", "model_improvement_ban", "redistribution_as_asset",
+    ),
+}
+
 # Constructed at runtime so this file never contains a complete sensitive literal.
 FRAGMENTS = (
     ("66.85.", "92.72"), ("2602:", "f38e"), ("d4", "networks"),
@@ -129,6 +152,21 @@ def match_files(pattern: str, *, root: Path | None = None, prefixes: tuple[str, 
     return out
 
 
+def operative_spec_rel(operative: str) -> str:
+    """Relative path of the operative specification file for a version stamp."""
+    return f"OpenGameBase技术规格书_{operative}_公开版.md" if operative else ""
+
+
+def operative_is_included(operative: str, inc_files: set[str]) -> bool:
+    """True when the operative specification file is inside the Tier A include set.
+
+    An unresolved version stamp is a failure, not a pass: a check that parses
+    nothing must never be green.
+    """
+    rel = operative_spec_rel(operative)
+    return bool(rel) and rel in inc_files
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--snapshot", action="store_true",
@@ -177,6 +215,75 @@ def main() -> int:
           "every resource has a stable raw URL from the declared template")
     check(man.get("canonicalSource") == "these files, not rendered HTML",
           "manifest declares contract files as canonical, not HTML")
+
+    # 2b. The manifest's version stamp must be the operative specification.
+    report = jload("tools/verify_report.json")
+    doc = report.get("doc", "") if isinstance(report, dict) else ""
+    mv = re.search(r"v6\.\d+", str(doc))
+    operative = mv.group(0) if mv else ""
+    spec_version = str(man.get("specVersion", ""))
+    check(bool(operative) and spec_version == operative[1:],
+          "manifest specVersion is the operative specification version",
+          f"specVersion={spec_version} operative={operative}")
+    check(f"v{spec_version}" in str(man.get("authority", "")),
+          "manifest authority names the same version",
+          f"authority={man.get('authority')}")
+
+    # 2c. The Tier A layering is recorded in the contract layer (G-45).
+    nd = man.get("notDeclared", [])
+    nd_ok = isinstance(nd, list) and bool(nd) and all(
+        isinstance(e, dict) and e.get("path") and e.get("reason") for e in nd)
+    check(nd_ok, "every notDeclared entry carries a path and a reason",
+          f"entries={len(nd) if isinstance(nd, list) else 'n/a'}")
+    nd_paths = sorted(e.get("path") for e in nd if isinstance(e, dict)) \
+        if isinstance(nd, list) else []
+    pub = jload("machine/public-manifest.json")
+    excluded = sorted(p for p in (pub or {}).get("exclude", [])
+                      if isinstance(p, str) and p.startswith("machine/"))
+    check(nd_paths == excluded,
+          "notDeclared matches the machine files the public manifest excludes",
+          f"notDeclared={nd_paths} exclude={excluded}")
+    declared = {r.get("path") for r in resources}
+    present = sorted(p.relative_to(ROOT).as_posix()
+                     for p in (ROOT / "machine").rglob("*") if p.is_file())
+    unaccounted = [p for p in present
+                   if p not in declared and p not in set(nd_paths)
+                   and p != "machine/contract-manifest.json"]
+    check(not unaccounted,
+          "every file under machine/ is declared, listed as notDeclared, or is the manifest itself",
+          f"unaccounted={unaccounted}")
+
+    # 2d. A declared JSON Schema must require every field the specification names.
+    schema_found = []
+    for rel in sorted(declared):
+        if not rel or not rel.endswith(".json"):
+            continue
+        p = ROOT / rel
+        if not p.is_file():
+            continue
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(doc, dict) and doc.get("$schema"):
+            schema_found.append(rel)
+    check(sorted(schema_found) == sorted(JSON_SCHEMA_RESOURCES),
+          "every declared JSON Schema resource is covered by this guard",
+          f"found={sorted(schema_found)} expected={sorted(JSON_SCHEMA_RESOURCES)}")
+    for rel in JSON_SCHEMA_RESOURCES:
+        must_fields = set(SCHEMA_MUST_FIELDS[rel])
+        p = ROOT / rel
+        doc = None
+        if p.is_file():
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except ValueError:
+                doc = None
+        required = set(doc.get("required") or []) if isinstance(doc, dict) else set()
+        props = set((doc.get("properties") or {}).keys()) if isinstance(doc, dict) else set()
+        check(bool(required) and must_fields <= required and required <= props,
+              "verification-record schema requires every field the MUST names",
+              f"missing={sorted(must_fields - required)} unknown={sorted(required - props)}")
 
     # 3. llms.txt must not point at files that do not exist.
     linked = set(re.findall(re.escape(RAW_PREFIX) + r"([^)\s]+)", llms))
@@ -228,11 +335,11 @@ def main() -> int:
     check(ok_codes, "error-codes export is a complete real 78-record list",
           f"count={(codes or {}).get('recordCount')}")
 
-    # v6.2：23 + addon_kind(G-01) + data_freedom_type(G-02) = 25。
-    ok_enums = (isinstance(enums, dict) and enums.get("recordCount") == 25
-                and len(enums.get("enums", {})) == 25
+    # v6.2：23 + addon_kind(G-01) + data_freedom_type(G-02) = 25；v6.13（G-33）+ ai_provenance_type = 26。
+    ok_enums = (isinstance(enums, dict) and enums.get("recordCount") == 26
+                and len(enums.get("enums", {})) == 26
                 and all(v for v in enums.get("enums", {}).values()))
-    check(ok_enums, "enum export is a complete real 25-enum map",
+    check(ok_enums, "enum export is a complete real 26-enum map",
           f"count={(enums or {}).get('recordCount')}")
 
     ok_tools = (isinstance(tools, dict) and tools.get("recordCount") == 7
@@ -260,7 +367,7 @@ def main() -> int:
     }
     got = (summary or {}).get("counts", {})
     mismatched = {k: (v, got.get(k)) for k, v in expected.items() if v != got.get(k)}
-    check(isinstance(summary, dict) and not mismatched and expected.get("rvUnique") == 158,
+    check(isinstance(summary, dict) and not mismatched and expected.get("rvUnique") == 166,
           "contract-summary counts match the authoritative reports",
           f"mismatched={mismatched}")
     check(isinstance(summary, dict) and summary.get("completeness") == "counts-only"
@@ -301,6 +408,12 @@ def main() -> int:
     check(isinstance(pm, dict) and len(inc) >= 15 and len(exc) >= 15 and not zero,
           "every public include pattern matches real files",
           f"include={len(inc)} exclude={len(exc)} files={len(inc_files)} zero={zero}")
+    # 7b. The operative specification must itself be inside the Tier A include set.
+    # Without this, a pointer batch can leave the published snapshot carrying the
+    # previous specification while every other gate stays green.
+    check(operative_is_included(operative, inc_files),
+          "operative specification is inside the Tier A include set",
+          f"operative={operative or 'UNRESOLVED'} file={operative_spec_rel(operative) or 'n/a'}")
     exc_files: set[str] = set()
     for pattern in exc:
         exc_files |= match_files(pattern, prefixes=scan_prefixes)

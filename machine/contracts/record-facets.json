@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenGameBase record-level facets",
+  "status": "SPECIFICATION-NORMATIVE / NOT MACHINE-ENFORCED",
+  "authority": "The Chinese v6.44 specification is the single source of truth. This file is a non-normative machine-readable shape for the record_facets JSONB column; it does not create a public claim and no validator enforces it at runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "weights_license",
+    "output_rights",
+    "territory_restriction",
+    "usage_threshold",
+    "model_improvement_ban",
+    "redistribution_as_asset"
+  ],
+  "properties": {
+    "weights_license": { "$ref": "#/$defs/facet" },
+    "output_rights": { "$ref": "#/$defs/facet" },
+    "territory_restriction": { "$ref": "#/$defs/facet" },
+    "usage_threshold": { "$ref": "#/$defs/facet" },
+    "model_improvement_ban": { "$ref": "#/$defs/facet" },
+    "redistribution_as_asset": { "$ref": "#/$defs/facet" }
+  },
+  "$defs": {
+    "facet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "state", "evidenceType", "evidence"],
+      "properties": {
+        "value": {
+          "type": ["string", "null"],
+          "description": "Free text or null. MUST NOT be enumerated: observed values range from a licence id to a territory list to a monthly-active-user threshold."
+        },
+        "state": {
+          "enum": ["not_applicable", "unverified", "verified"],
+          "description": "JSON-internal restricted value set, not a PostgreSQL native ENUM. not_applicable requires evidence that the clause does not exist."
+        },
+        "evidenceType": {
+          "enum": ["label", "licence_page", "api", "readme", "none"],
+          "description": "label MUST NOT be the basis of any licence conclusion; conclusions must come from licence_page, api or readme."
+        },
+        "evidence": {
+          "type": ["string", "null"],
+          "description": "Evidence pointer or null. MUST be non-null when state is verified."
+        }
+      }
+    }
+  }
+}
