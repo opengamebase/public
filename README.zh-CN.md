@@ -13,7 +13,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-blue?style=flat-square)](docs/LICENSE-DOCS)
 
-[English（规范版本）](README.md) · **[简体中文](README.zh-CN.md)** · [官网](https://opengamebase.com/)
+[English（规范版本）](README.md) · **[简体中文](README.zh-CN.md)** · [官网](https://opengamebase.com/) · [上手指南](https://opengamebase.com/start.html)
 
 </div>
 
@@ -24,6 +24,8 @@
 OpenGameBase **以开放为核心，并按商业级标准打造**：一份公开规格书、机器可核对的契约、可移植的数据与开放许可。它的设计目标是让工作室、工具作者、研究者与未来的运营方都能自由采用、fork 或自托管 —— 无需申请许可，也不被锁定。
 
 **从这里开始：**先阅读[机器可读契约入口](machine/contract-manifest.json)并校验哈希，再运行[离线检查](#现在能做什么)，随后按[规格书优先的贡献流程](CONTRIBUTING.md)参与。静态证据与运行时就绪之间的准确边界见[工程状态](docs/ENGINEERING_STATUS.md)。
+
+**投稿或推荐资源：**公开目录只发布元数据，目前没有托管投稿服务。请提交[投稿申请](https://github.com/opengamebase/public/issues/new?template=submission_request.yml)；不保证上架，也不承诺审核时限。
 
 ## 为什么需要它
 

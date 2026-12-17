@@ -12,7 +12,7 @@ A planned, specification-first catalog for games, art assets, and agent-ready Sk
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-blue?style=flat-square)](docs/LICENSE-DOCS)
 
-**[English](README.md)** · [简体中文](README.zh-CN.md) · [Website](https://opengamebase.com/)
+**[English](README.md)** · [简体中文](README.zh-CN.md) · [Website](https://opengamebase.com/) · [Start here](https://opengamebase.com/start.html)
 
 </div>
 
@@ -23,6 +23,8 @@ A planned, specification-first catalog for games, art assets, and agent-ready Sk
 OpenGameBase is **open at the core and engineered to a commercial standard**: one public specification, machine-checked contracts, portable data and open licenses. It is built so studios, tool authors, researchers and future operators can adopt, fork or self-host it without asking permission — and without lock-in.
 
 **Start here:** review the [machine-readable contract entry point](machine/contract-manifest.json) and verify its hashes, run the [offline checks](#what-you-can-do-today), then follow the [specification-first contribution path](CONTRIBUTING.md). For the exact boundary between static evidence and runtime readiness, read [Engineering status](docs/ENGINEERING_STATUS.md).
+
+**Submit a resource:** the public catalog is metadata only and there is no hosted submission service. Open a [submission request](https://github.com/opengamebase/public/issues/new?template=submission_request.yml); listing is not guaranteed and no review time is promised.
 
 ## Why this exists
 
