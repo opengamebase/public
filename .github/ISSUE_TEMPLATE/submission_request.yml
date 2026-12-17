@@ -1,0 +1,74 @@
+name: Submit or suggest a resource
+description: Suggest a game, art asset, Skill or add-on for the public catalog. Opening this form does not list anything.
+title: "[submission]: "
+labels: ["submission", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is a public issue.** Do not include a private key, API token, password, secret or
+        unpublished personal data.
+
+        OpenGameBase is pre-alpha. There is no hosted submission API, no hosted catalog and no
+        account system; this form only opens a public issue. Opening an issue does not list
+        anything, and no review time is promised.
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+      description: The name as it should appear in the public catalog.
+    validations:
+      required: true
+  - type: dropdown
+    id: item_type
+    attributes:
+      label: Resource type
+      options:
+        - game
+        - asset
+        - skill
+        - addon
+    validations:
+      required: true
+  - type: input
+    id: public_url
+    attributes:
+      label: Public link
+      description: A publicly reachable URL for the resource itself. Do not post a private, internal or unlisted link.
+    validations:
+      required: true
+  - type: textarea
+    id: licence
+    attributes:
+      label: Licence
+      description: >-
+        The licence facets you declare: license_code, license_media and license_font, or a single
+        SPDX identifier if that is all you have. Write "not-applicable" for a facet that does not
+        apply. Do not declare a licence you cannot grant.
+    validations:
+      required: true
+  - type: input
+    id: data_freedom
+    attributes:
+      label: Data freedom
+      description: How the data shipped with the resource may be used, as you declare it.
+    validations:
+      required: true
+  - type: input
+    id: attribution
+    attributes:
+      label: Attribution / author
+      description: The exact credit the catalog should carry, and who holds the rights.
+    validations:
+      required: true
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Authorization declaration
+      options:
+        - label: I am the author of this resource, or an authorized representative of the author.
+          required: true
+        - label: I agree that the metadata I filled in above may be published under the licences I declared.
+          required: true
+        - label: I understand that this issue creates no listing, no hosted service and no review deadline.
+          required: true

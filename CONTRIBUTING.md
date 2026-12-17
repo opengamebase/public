@@ -25,6 +25,17 @@ Corollaries:
    so the contract question is settled before the code.
 3. Security issues go through [`SECURITY.md`](SECURITY.md), never a public issue.
 
+## Submit or suggest a resource
+
+There is no hosted submission API, no hosted catalog and no account system. If you want a game, art
+asset, Skill or add-on considered for the public catalog, open a
+[submission request](https://github.com/opengamebase/public/issues/new?template=submission_request.yml).
+
+The form asks for the resource name, its type, a public link, the licence facets (or a single SPDX
+identifier), data freedom, the attribution to carry, and an authorization declaration. It opens a
+public issue and nothing else: submission is not listing, no review time is promised, and an entry
+may be declined without being published.
+
 ## Local checks
 
 Run what the change touches. The full list and known limitations live in
