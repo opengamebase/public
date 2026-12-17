@@ -3,7 +3,9 @@
 Version: `OGB-AGENT-ACCESS-2026-12-05`  
 Status: proposed L2 access baseline, implemented in the private reference code; **not a hosted service offer**.
 
-OpenGameBase is pre-alpha. There is no public API, hosted MCP endpoint, account system or verified public catalogue entry. The public catalogue size is 0. This document tells an Agent what to check and when to stop; it does not create an account, credential, grant or verification receipt.
+OpenGameBase is pre-alpha. There is no public API, hosted MCP endpoint or account system, and this document is not a hosted service offer. The public catalogue holds 4 approved entries published as metadata only: no package URL, no download endpoint and no hosted catalog. A listed entry is not a verified resource and carries no verification receipt. This document tells an Agent what to check and when to stop; it does not create an account, credential, grant or verification receipt.
+
+> **Update (2026-12-17):** The public catalogue size is 4. This paragraph previously stated a size of 0 and no verified public catalogue entry; that wording described the state before the listing batch and has been corrected here.
 
 ## 1. Start here
 
