@@ -4,7 +4,7 @@ This file is for coding agents and automated assistants reading this repository.
 **advisory project guidance**, not a contract. The technical specification
 `OpenGameBase技术规格书_v6.45_公开版.md` is the single source of truth.
 
-> Last reviewed: 2026-12-16 · Specification v6.45 · Status: **pre-alpha** · Public catalog size: **4**
+> Last reviewed: 2026-12-16 · Specification v6.45 · Status: **pre-alpha** · Public catalog size: **8**
 
 ---
 
@@ -16,7 +16,7 @@ This file is for coding agents and automated assistants reading this repository.
    translation. A reviewed full translation has **not started**.
 2. **No hosted service exists.** There is no public API, catalogue, account system, public
    MCP server, sandbox runner, ETL pipeline or hosted database. The public catalog size
-   is **4**. The seven frozen MCP tools exist as a **local** reference implementation
+   is **8**. The seven frozen MCP tools exist as a **local** reference implementation
    only; do not publish `/.well-known/mcp.json`. The public site at
    `https://opengamebase.com` is a static introduction with an honest evidence
    surface, not a UI prototype on the public URL. Interface prototypes live under
@@ -70,7 +70,7 @@ A local loopback stack is **not** part of ``make check``. After
 Meilisearch and MinIO on loopback only), run ``make test-integration`` or
 ``make check-local``. Set ``DATABASE_URL_SYNC`` in the gitignored root ``.env``.
 Missing environment must fail clearly, not skip. This still does not mean a
-public service is running; the public catalog size is 4.
+public service is running; the public catalog size is 8.
 
 
 ```bash
@@ -183,7 +183,7 @@ Rules that are not optional:
 ## 7. 中文摘要（给中文协作Agent）
 
 本项目处于 **Pre-alpha**：没有线上 API、目录、账号、对公网提供的 MCP 服务或托管数据库。
-公开目录规模为 **4**；冻结的 MCP 工具仅限本地参考实现。决策 `OGB-DR-2026-11-29-01`
+公开目录规模为 **8**；冻结的 MCP 工具仅限本地参考实现。决策 `OGB-DR-2026-11-29-01`
 （只公开契约）已于 2026-12-13 通过公开仓库 `opengamebase/public` 落地执行，见 `docs/RELEASE_SCOPE_ERRATUM.md`；预备仓库 `opengamebase/opengamebase` 仍为私有。
 规格书已于 2026-12-05 采纳 v6.2、2026-12-07 升版至 v6.3、2026-12-13 升版至 **v6.4**：`OpenGameBase技术规格书_v6.4_公开版.md`（中文）是唯一
 事实来源；英文是主要对外与协作语言，英文规格书导览是**非规范性**配套，全量审校英译尚未开始。

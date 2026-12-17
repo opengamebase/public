@@ -282,9 +282,9 @@
     {
       "id": "G-86",
       "topic": "migrations-0010-to-0019-downgrade-unexercised",
-      "status": "PROPOSED_NOT_APPLIED",
-      "summary": "Only 0009's downgrade was exercised on 2026-12-16 — upgrade 0009 then downgrade 0008 on a throwaway database, after its rename direction was fixed. The downgrades of 0010 through 0019 have never been run, and neither has a full downgrade from head to base. Read statically: 0017's compatible SET NOT NULL and 0018's is_fsf_free SET NOT NULL fail closed on any NULL row; 0010's engine_type ADD VALUE is not rolled back at all, and 0007's docstring already declares the item_type 'addon' value a known irreversible point. ogb is at 0019_record_facets_columns with 45 tables and was never downgraded.",
-      "doesNotAmend": "not a claim that those downgrades work; not a claim that they fail; not a decision to make downgrade runnable; no migration was executed against ogb"
+      "status": "DONE",
+      "summary": "Status note (2026-12-16): the earlier wording (only 0009's downgrade was exercised; the 0010 to 0019 downgrades and a full head-to-base downgrade have never been run) is superseded. On a throwaway database and role, alembic upgrade head then alembic downgrade base both exited 0. At head: 0019_record_facets_columns, 45 tables, 26 enum types, 28 licenses rows, 0 license_compatibility rows. After downgrade base: alembic_version empty, one public table (alembic_version), 0 enum types, 0 triggers. The 67 remaining public functions are not residue: 0001 creates the pgcrypto and pg_trgm extensions and no downgrade drops them, only six functions are migration-created (0001 x4, 0004 x1, 0009 x1) and each has a matching DROP FUNCTION, and ogb has 73 public functions at head so 73 minus 6 equals the measured 67. The two known irreversible points did not block anything: 0010's engine_type values and 0007's item_type 'addon' value are not rolled back individually, but downgrade base drops the types with CASCADE, so the measurement shows 0 enum types. This was a pure verification batch: no migration, validator or test was changed because nothing needed changing. The entry is therefore DONE under the register status legend.",
+      "doesNotAmend": "not a claim that a downgrade on a database holding withdrawn or disputed claims would succeed — 0009's downgrade refuses; not a claim that the pgcrypto and pg_trgm extensions are removed by a downgrade; no migration or downgrade was executed against ogb"
     }
   ]
 }

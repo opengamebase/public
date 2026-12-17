@@ -4829,6 +4829,34 @@ unchanged.
 is unavailable until those rows are resolved. `ogb`'s `usage_claims` has 0 rows, so nothing is
 affected today.
 
+### G-86 closed on 2026-12-16 (row not rewritten)
+
+The row above keeps its historical text. This was a **pure verification batch**: no migration, no
+validator and no test was changed, because nothing needed changing. Under the §0 legend `DONE`
+means a dated batch plus updated validators and tests; the dated batch is the verification itself,
+and the second clause is vacuous here — there was no defect to lock.
+
+**What was run.** On a throwaway database and role, `alembic upgrade head` then
+`alembic downgrade base`, both exiting 0. At head: `0019_record_facets_columns`, 45 tables, 26 enum
+types, 28 `licenses` rows, 0 `license_compatibility` rows. After `downgrade base`: `alembic_version`
+empty, one public table (`alembic_version`), 0 enum types, 0 triggers.
+
+**The 67 remaining functions are not residue.** `0001` creates the `pgcrypto` and `pg_trgm`
+extensions and no downgrade drops them. Only six functions are migration-created — `0001` ×4,
+`0004` ×1, `0009` ×1 — and each has a matching `DROP FUNCTION`; `ogb` has 73 public functions at
+head, and 73 − 6 = 67 matches the measurement exactly.
+
+**The two known irreversible points did not block anything.** `0010`'s `engine_type` values and
+`0007`'s `item_type` `'addon'` value are not rolled back individually, but `downgrade base` drops the
+types with `CASCADE`, so the measurement shows 0 enum types.
+
+**An observation outside this gap.** A fresh `0001`-seeded database has 28 `licenses` rows while
+`ogb` has 18 — a pre-existing data difference that predates the `ogb` migration and does not affect
+this verification.
+
+**Not done here.** `ogb` was never downgraded and is still at `0019_record_facets_columns`; the
+throwaway database and role were dropped.
+
 ---
 
 ## 5. Release-scope items (separate erratum)

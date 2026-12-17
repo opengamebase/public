@@ -4,7 +4,7 @@
 
 **The Infrastructure for Open Game Development.**
 
-A planned, specification-first catalog for games, art assets, and agent-ready Skills — intended to be author-submitted, license-checked, content-addressed, and signed. The public catalog contains 4 entries; all four are project-owned, author-authorized and verified.
+A planned, specification-first catalog for games, art assets, and agent-ready Skills — intended to be author-submitted, license-checked, content-addressed, and signed. The public catalog contains 8 entries; all eight are project-owned, author-authorized and verified.
 
 [![Spec v6.45](https://img.shields.io/badge/spec-v6.45-0B6E4F?style=flat-square)](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.45_%E5%85%AC%E5%BC%80%E7%89%88.md)
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-9A6512?style=flat-square)](#status--roadmap)
@@ -18,7 +18,7 @@ A planned, specification-first catalog for games, art assets, and agent-ready Sk
 
 ---
 
-> **Status, plainly:** OpenGameBase is **pre-alpha**. The specification is complete and the codebase is statically aligned to it, but the full service has **not** been started end-to-end on real infrastructure. There is no hosted catalog, no public API, no beta and no live catalog service. The public catalog size is **4**: the four entries are project-owned, author-authorized and verified, and discovery candidates are not listed. There is no public MCP service; the seven frozen tools have a real, locally tested stdio implementation, not a hosted endpoint. The public site at **[opengamebase.com](https://opengamebase.com/)** is a static introduction with an honest evidence surface, not a running catalog. Local tool availability and test evidence are scoped explicitly; neither is a public-service availability claim. See [Status & roadmap](#status--roadmap).
+> **Status, plainly:** OpenGameBase is **pre-alpha**. The specification is complete and the codebase is statically aligned to it, but the full service has **not** been started end-to-end on real infrastructure. There is no hosted catalog, no public API, no beta and no live catalog service. The public catalog size is **8**: the four entries are project-owned, author-authorized and verified, and discovery candidates are not listed. There is no public MCP service; the seven frozen tools have a real, locally tested stdio implementation, not a hosted endpoint. The public site at **[opengamebase.com](https://opengamebase.com/)** is a static introduction with an honest evidence surface, not a running catalog. Local tool availability and test evidence are scoped explicitly; neither is a public-service availability claim. See [Status & roadmap](#status--roadmap).
 
 OpenGameBase is **open at the core and engineered to a commercial standard**: one public specification, machine-checked contracts, portable data and open licenses. It is built so studios, tool authors, researchers and future operators can adopt, fork or self-host it without asking permission — and without lock-in.
 
@@ -171,7 +171,7 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 | Hosted catalog & public beta | **Planned** | Open submissions, review queue, public MCP endpoint, operator docs |
 | Remaining acceptance | **Planned** | Item-by-item acceptance of the recorded audit checks and the remaining analytics routes. The contract-layer CI workflow in this repository runs `tools/verify_spec.py` and `scripts/check_agent_layer.py --snapshot`. |
 
-The repository is currently pre-alpha while contracts stabilise. The public site is a **static introduction only** — the public catalog size is 4 and no runtime is hosted. Decision `OGB-DR-2026-11-29-01` (contracts-only publication) was carried out on 2026-12-13 through `opengamebase/public`; see [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the specification-first change process and [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
+The repository is currently pre-alpha while contracts stabilise. The public site is a **static introduction only** — the public catalog size is 8 and no runtime is hosted. Decision `OGB-DR-2026-11-29-01` (contracts-only publication) was carried out on 2026-12-13 through `opengamebase/public`; see [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the specification-first change process and [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
 
 ## What you can do today
 

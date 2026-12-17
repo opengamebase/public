@@ -39,7 +39,7 @@ in this repository; the rest run in the engineering mother copy.
 | MCP tools / protocol version / SDK | 7 / `2026-07-28` / 2.x (`>=2.0,<3`) | `scripts/check_agent_layer.py --snapshot` |
 | Python `StrEnum` classes ↔ PG enum names | 26 / 26 (42 mapped columns) | `scripts/check_agent_layer.py --snapshot` |
 | Third-party P0 regression items | 12 / 12 | `scripts/check_agent_layer.py --snapshot` |
-| Static site pages / managed Pages files | 6 / 32 | not re-runnable in this repository |
+| Static site pages / managed Pages files | 6 / 36 | not re-runnable in this repository |
 
 `scripts/check_agent_layer.py --snapshot` asserts that the counts published in the contract layer agree
 with the committed `tools/alignment_report.json` and `tools/verify_report.json`, and that every
