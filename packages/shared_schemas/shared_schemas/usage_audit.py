@@ -14,9 +14,10 @@ import json
 import os
 import re
 import tempfile
+import time
 import uuid
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any, BinaryIO, Iterable, Iterator
 
 FORMAT = "ogb-local-usage-audit-v1"
 DASHBOARD_FORMAT = "ogb-local-usage-audit-dashboard-v1"
@@ -26,6 +27,10 @@ DEFAULT_LEDGER = ROOT / "var" / "usage-audit" / "events.jsonl"
 DEFAULT_DASHBOARD = ROOT / "internal" / "web" / "assets" / "usage-audit.json"
 MAX_EVENT_BYTES = 64 * 1024
 MAX_LEDGER_BYTES = 128 * 1024 * 1024
+# Windows refuses a handle while another writer holds the lock byte. The
+# acquisition is retried a bounded number of times and then fails closed.
+LOCK_ATTEMPTS = 60
+LOCK_RETRY_SECONDS = 0.05
 HASH_KINDS = frozenset({
     "metadata_record_sha256",
     "content_sha256",
@@ -287,32 +292,57 @@ def _read_verified(path: Path) -> list[dict[str, Any]]:
     return events
 
 
+def _acquire(lock_path: Path) -> BinaryIO:
+    """Open and lock the lock file, retrying a bounded number of times.
+
+    Windows refuses a handle while another writer holds the lock byte, which
+    surfaced as a PermissionError inside a concurrent-append test. The retry is
+    bounded and then fails closed with the last error, so a real permission
+    problem is still reported rather than hidden.
+    """
+    last: OSError | None = None
+    for _attempt in range(LOCK_ATTEMPTS):
+        handle: BinaryIO | None = None
+        try:
+            handle = lock_path.open("a+b")
+            handle.seek(0, os.SEEK_END)
+            if handle.tell() == 0:
+                handle.write(b"\0")
+                handle.flush()
+            handle.seek(0)
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            return handle
+        except PermissionError as exc:
+            last = exc
+            if handle is not None:
+                handle.close()
+            time.sleep(LOCK_RETRY_SECONDS)
+    raise last if last is not None else OSError("could not acquire the audit lock")
+
+
 @contextlib.contextmanager
 def _locked(path: Path) -> Iterator[None]:
     """Serialize writers on Windows and POSIX without third-party packages."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    lock_path = path.with_name(path.name + ".lock")
-    with lock_path.open("a+b") as handle:
-        handle.seek(0, os.SEEK_END)
-        if handle.tell() == 0:
-            handle.write(b"\0")
-            handle.flush()
-        handle.seek(0)
-        if os.name == "nt":
-            import msvcrt
-            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
-            try:
-                yield
-            finally:
-                handle.seek(0)
+    handle = _acquire(path.with_name(path.name + ".lock"))
+    try:
+        yield
+    finally:
+        try:
+            handle.seek(0)
+            if os.name == "nt":
+                import msvcrt
                 msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-            try:
-                yield
-            finally:
+            else:
+                import fcntl
                 fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        finally:
+            handle.close()
 
 
 def append_events(

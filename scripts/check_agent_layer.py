@@ -342,11 +342,13 @@ def main() -> int:
     check(ok_enums, "enum export is a complete real 26-enum map",
           f"count={(enums or {}).get('recordCount')}")
 
-    ok_tools = (isinstance(tools, dict) and tools.get("recordCount") == 7
-                and len(tools.get("tools", [])) == 7
+    spec_tools = ((jload("tools/alignment_report.json") or {}).get("mcp") or {}).get("spec") or []
+    ok_tools = (isinstance(tools, dict) and bool(spec_tools)
+                and tools.get("recordCount") == len(spec_tools)
+                and sorted(tools.get("tools", [])) == sorted(spec_tools)
                 and all(t.startswith("ogb_") for t in tools.get("tools", [])))
-    check(ok_tools, "MCP tool export is a complete real 7-tool list",
-          f"count={(tools or {}).get('recordCount')}")
+    check(ok_tools, "MCP tool export matches the specification tool list",
+          f"spec={len(spec_tools)} export={(tools or {}).get('recordCount')}")
 
     # 5. Counts-only summary must agree with the authoritative reports, and must
     #    never be mistaken for a full endpoint/table export.

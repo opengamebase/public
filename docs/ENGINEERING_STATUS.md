@@ -29,9 +29,11 @@
 
 > The Infrastructure for Open Game Development. 开放游戏基座：面向游戏开发素材、Skill 与工具链的开放收录与分发基础设施。
 
-公开仓库（自 2026-12-13 发布为 `opengamebase/public`）。**当前基线：以权威规格书 v6.45 为准**；此前的 B 基线（以 v6.1 为准把代码整体对齐，2026-11-28 确认）保留为历史记录。用户交付的完整代码包已原样入库（`0f8e848`，109 文件 / 7583 行），此后每批改动都可 diff 追溯。
+公开仓库（自 2026-12-13 发布为 `opengamebase/public`）。**当前基线：以权威规格书 v6.46 为准**；此前的 B 基线（以 v6.1 为准把代码整体对齐，2026-11-28 确认）保留为历史记录。用户交付的完整代码包已原样入库（`0f8e848`，109 文件 / 7583 行），此后每批改动都可 diff 追溯。
 
 **状态（批次 3-B → 5 后）**：8 段契约严格断言全部通过，整体 **`ALL ALIGNED`** —— 错误码 78/78、MCP 工具 7/7、端点 59/59、协议 17/17、边界 9/9、schema 7/7、ORM 枚举 10/10、第三方 12 项 P0 回归 12/12。**但不伪称服务已可启动或已交付**：本机未装后端依赖与 MCP SDK 2.x、未起 Docker/PG/Redis/Meili，未做端到端联调；L2 路由与运行时联调仍是硬缺口（CI 与锁文件已在后续 R2 / R3 补上，见文首 2026-11-29 注记）。详见 `docs/批次3-B至5完成报告.md`。
+
+> **状态注记（2026-12-22，v6.47）**：现行唯一事实来源是 `OpenGameBase技术规格书_v6.47_公开版.md`；按 `tools/alignment_report.json` 与 `tools/verify_report.json` 的当前实跑，契约计数为 41 PG 表 / 67 端点 / 78 错误码 / 26 枚举类型 / 8 MCP 工具 / 166 RV，`check_alignment --strict` 为 `ALL ALIGNED`。上一条注记记录的是较早状态，未改写。
 
 > **状态注记（2026-12-16，v6.31）**：上一段记录的是批次 3-B → 5 之后的状态，**未改写**；第 94 行的 v6.4 沿革行同理，59 端点 / 25 枚举 / 158 RV 是 v6.4 当时的计数，不是现行计数。现行唯一事实来源是 `OpenGameBase技术规格书_v6.31_公开版.md`；按 `tools/alignment_report.json` 与 `tools/verify_report.json` 的当前实跑，契约计数为 41 PG 表 / 67 端点 / 78 错误码 / 26 枚举类型 / 7 MCP 工具 / 166 RV，`check_alignment --strict` 为 `ALL ALIGNED`。
 
@@ -39,7 +41,7 @@
 
 | 路径 | 说明 |
 |---|---|
-| `OpenGameBase技术规格书_v6.45_公开版.md` | **唯一事实来源**。29 章 + 13 个附录标识；含 6.2 错误码权威表（78 码）、7.1 MCP 工具、3.2 端点、27.x 分析架构 |
+| `OpenGameBase技术规格书_v6.47_公开版.md` | **唯一事实来源**。29 章 + 13 个附录标识；含 6.2 错误码权威表（78 码）、7.1 MCP 工具、3.2 端点、27.x 分析架构 |
 | `docs/批次3-B至5完成报告.md` | **最新**：3-B / 3-C / 批次 4 / 批次 5 四批的改动、验收与局限 |
 | `docs/第三方审计对照研究.md` | 第三方 12 项 P0 的逐项对照、6 处纠正、规格书自身勘误 |
 | `docs/深度验证报告.md` | 技术规格书全文校验的发现清单、修订记录与遗留事项 |
@@ -112,3 +114,16 @@ Python 3.12 · FastAPI 0.115 · Pydantic 2.12（MCP SDK 2.x floor） · SQLAlche
 - **代码**（`packages/`、`scripts/`、`tools/`）：MIT，见 [LICENSE](../LICENSE)。
 - **项目文案 / 文档 / Logo**：CC-BY-SA-4.0，见 [docs/LICENSE-DOCS](LICENSE-DOCS)；名称与 Logo 另受商标规则约束，fork / 自托管须按规格书 22.4 改名或标注。
 - **用户投稿内容**：各自 LICENSE，本站不做二次限制，导出必须带署名。
+
+---
+
+## 2026-12-22 运维注记：自托管的对象存储镜像与自动迁移（追加，不改写上文）
+
+- **对象存储镜像**：`minio/minio:latest` 已从 Docker Hub 下架、上游归档（项目 2026-12-17 自托管实跑记录：
+  pull access denied）。`deploy/docker-compose.yml` 现用 `pgsty/silo:latest` 替代，它提供同一套 S3 API 与
+  同一个 `/minio/health/live` 探针，因此服务名、端口、环境变量与 healthcheck 均不变；规格 v6.47 的两处
+  compose 片段保留历史文本，并各加一条带日期注记说明替代关系。
+- **自动迁移**：`ogbctl selfhost up` 在 compose 成功后自动执行 `alembic upgrade head`（幂等，重复执行安全）；
+  compose 失败时**不**迁移。
+- **doctor 编码**：`_doctor` 以 UTF-8 解码 docker 输出（Windows 控制台默认 gbk 会解码失败并把 stdout 变成 None）。
+- 回归测试：`tests/unit/test_selfhost_cli.py`（5 项，含两条失败路径）。

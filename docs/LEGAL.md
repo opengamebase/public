@@ -13,7 +13,7 @@ OpenGameBase is **pre-alpha**. As of the date on this file:
   evidence surface**. It does not host a catalog, does not accept uploads or submissions, has no
   user accounts, no API, no MCP server and no database exposed to the public.
 - It does not present candidate records, adoption claims, receipts or sample KPI values as public
-  facts. The public catalog size is 8.
+  facts. The public catalog size is 867.
 - The private engineering mother copy contains a specification, contract definitions, verification
   scripts, reference (not deployed) code, documentation and brand assets. The Tier A public snapshot
   contains only the allowlisted contract and knowledge layer.
@@ -43,7 +43,7 @@ real submission. Appendix F of the specification makes these pages a Go / No-Go 
   submitter, **not** a copyright registration, not notarisation and not proof of ownership.
 - **No professional advice.** Nothing in this repository is legal, financial, investment,
   security-certification or export-control advice. Obtain your own advice before relying on it.
-- **No direction pledge.** Statements describing the *scope of specification v6.45* are version
+- **No direction pledge.** Statements describing the *scope of specification v6.47* are version
   scope, not a declaration of the project's long-term direction, and equally not a "never
   commercial" promise. The one long-term commitment we do make is that the published
   specification, reference implementation and open content stay permanently open source.

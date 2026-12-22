@@ -3,9 +3,35 @@
 Version: `OGB-AGENT-ACCESS-2026-12-05`  
 Status: proposed L2 access baseline, implemented in the private reference code; **not a hosted service offer**.
 
-OpenGameBase is pre-alpha. There is no public API, hosted MCP endpoint or account system, and this document is not a hosted service offer. The public catalogue holds 4 approved entries published as metadata only: no package URL, no download endpoint and no hosted catalog. A listed entry is not a verified resource and carries no verification receipt. This document tells an Agent what to check and when to stop; it does not create an account, credential, grant or verification receipt.
+OpenGameBase is pre-alpha. There is no public API, hosted MCP endpoint or account system, and this document is not a hosted service offer. The public catalogue holds 867 approved entries published as metadata only: no package URL, no download endpoint and no hosted catalog. A listed entry is not a verified resource and carries no verification receipt. This document tells an Agent what to check and when to stop; it does not create an account, credential, grant or verification receipt.
 
 > **Update (2026-12-17):** The public catalogue size is 4. This paragraph previously stated a size of 0 and no verified public catalogue entry; that wording described the state before the listing batch and has been corrected here.
+
+> **Update (2026-12-18):** The public catalogue size is 9. The 2026-12-17 note above keeps its original wording. Eight entries are project-owned and authorised by the project owner; one is a third-party entry listed under the public-licence basis of specification §11.1. All nine are published as metadata only.
+
+> **Update (2026-12-18, second listing batch):** The public catalogue size is 11. The notes above keep their original wording. Eight entries are project-owned and authorised by the project owner; three are third-party entries listed under the public-licence basis of specification §11.1. All 11 are published as metadata only.
+
+> **Update (2026-12-18, catalogue at 21 entries):** The public catalogue size is 21. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 13 are third-party entries listed under the public-licence basis of specification §11.1. All 21 are published as metadata only.
+
+> **Update (2026-12-18, catalogue at 23 entries):** The public catalogue size is 23. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 15 are third-party entries listed under the public-licence basis of specification §11.1. All 23 are published as metadata only.
+
+> **Update (2026-12-18, catalogue at 34 entries):** The public catalogue size is 34. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 26 are third-party entries listed under the public-licence basis of specification §11.1. All 34 are published as metadata only.
+
+> **Update (2026-12-18, catalogue at 51 entries):** The public catalogue size is 51. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 43 are third-party entries listed under the public-licence basis of specification §11.1. All 51 are published as metadata only.
+
+> **Update (2026-12-18, catalogue at 39 entries):** The public catalogue size is 39. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 31 are third-party entries listed under the public-licence basis of specification §11.1. All 39 are published as metadata only.
+
+> **Update (2026-12-18, catalogue at 54 entries):** The public catalogue size is 54. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 46 are third-party entries listed under the public-licence basis of specification §11.1. All 54 are published as metadata only.
+
+> **Update (2026-12-18, catalogue at 49 entries):** The public catalogue size is 49. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 41 are third-party entries listed under the public-licence basis of specification §11.1. All 49 are published as metadata only.
+
+> **Update (2026-12-20, catalogue at 76 entries):** The public catalogue size is 76. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 68 are third-party entries listed under the public-licence basis of specification §11.1. All 76 are published as metadata only.
+
+> **Update (2026-12-20, catalogue at 83 entries):** The public catalogue size is 83. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 75 are third-party entries listed under the public-licence basis of specification §11.1. All 83 are published as metadata only.
+
+> **Update (2026-12-21, catalogue at 857 entries):** The public catalogue size is 857. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 849 are third-party entries listed under the public-licence basis of specification §11.1. All 857 are published as metadata only.
+
+> **Update (2026-12-21, catalogue at 867 entries):** The public catalogue size is 867. The notes above keep their original wording. 8 entries are project-owned and authorised by the project owner; 859 are third-party entries listed under the public-licence basis of specification §11.1. All 867 are published as metadata only.
 
 ## 1. Start here
 

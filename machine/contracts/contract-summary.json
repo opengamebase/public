@@ -7,7 +7,7 @@
     "endpoints": 67,
     "enums": 26,
     "errorCodes": 78,
-    "mcpTools": 7,
+    "mcpTools": 8,
     "migrationTables": 43,
     "ormEnumChecks": 10,
     "pgTables": 41,
@@ -19,7 +19,7 @@
     "regressionChecks": 12,
     "rvUnique": 166
   },
-  "generatedOn": "2026-12-17",
+  "generatedOn": "2026-12-22",
   "kind": "opengamebase.contract-summary",
   "limitation": "This file exports verified COUNTS, not full endpoint or table-name lists. Complete lists for error codes, enums and MCP tools are separate exports. Parse the specification for the full endpoint and table inventories.",
   "note": "Static contract alignment only; it is not evidence of a running service.",

@@ -24,7 +24,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DOC = ROOT / "OpenGameBase技术规格书_v6.45_公开版.md"
+DEFAULT_DOC = ROOT / "OpenGameBase技术规格书_v6.47_公开版.md"
 CN = dict(zip("零一二三四五六七八九", range(10)))
 
 

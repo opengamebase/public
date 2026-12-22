@@ -4,9 +4,9 @@
 
 **The Infrastructure for Open Game Development.**
 
-A planned, specification-first catalog for games, art assets, and agent-ready Skills — intended to be author-submitted, license-checked, content-addressed, and signed. The public catalog contains 8 entries; all eight are project-owned, author-authorized and verified.
+A planned, specification-first catalog for games, art assets, and agent-ready Skills — intended to be author-submitted, license-checked, content-addressed, and signed. The public catalog contains 867 entries: 8 project-owned entries authorised by the project owner, and 859 third-party entries listed under the public-licence basis of specification §11.1.
 
-[![Spec v6.45](https://img.shields.io/badge/spec-v6.45-0B6E4F?style=flat-square)](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.45_%E5%85%AC%E5%BC%80%E7%89%88.md)
+[![Spec v6.47](https://img.shields.io/badge/spec-v6.47-0B6E4F?style=flat-square)](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.47_%E5%85%AC%E5%BC%80%E7%89%88.md)
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-9A6512?style=flat-square)](#status--roadmap)
 [![Contract 8/8 aligned](https://img.shields.io/badge/contract-8%2F8%20aligned-0B6E4F?style=flat-square)](tools/alignment_report.json)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
@@ -18,7 +18,7 @@ A planned, specification-first catalog for games, art assets, and agent-ready Sk
 
 ---
 
-> **Status, plainly:** OpenGameBase is **pre-alpha**. The specification is complete and the codebase is statically aligned to it, but the full service has **not** been started end-to-end on real infrastructure. There is no hosted catalog, no public API, no beta and no live catalog service. The public catalog size is **8**: the four entries are project-owned, author-authorized and verified, and discovery candidates are not listed. There is no public MCP service; the seven frozen tools have a real, locally tested stdio implementation, not a hosted endpoint. The public site at **[opengamebase.com](https://opengamebase.com/)** is a static introduction with an honest evidence surface, not a running catalog. Local tool availability and test evidence are scoped explicitly; neither is a public-service availability claim. See [Status & roadmap](#status--roadmap).
+> **Status, plainly:** OpenGameBase is **pre-alpha**. The specification is complete and the codebase is statically aligned to it, but the full service has **not** been started end-to-end on real infrastructure. There is no hosted catalog, no public API, no beta and no live catalog service. The public catalog size is **867**: 8 project-owned entries authorised by the project owner, plus 859 third-party entries listed under the public-licence basis of specification §11.1, and discovery candidates are not listed. There is no public MCP service; the eight frozen tools have a real, locally tested stdio implementation, not a hosted endpoint. The public site at **[opengamebase.com](https://opengamebase.com/)** is a static introduction with an honest evidence surface, not a running catalog. Local tool availability and test evidence are scoped explicitly; neither is a public-service availability claim. See [Status & roadmap](#status--roadmap).
 
 OpenGameBase is **open at the core and engineered to a commercial standard**: one public specification, machine-checked contracts, portable data and open licenses. It is built so studios, tool authors, researchers and future operators can adopt, fork or self-host it without asking permission — and without lock-in.
 
@@ -38,7 +38,7 @@ Most catalogs optimise for volume. OpenGameBase optimises for **what you can pro
 
 ## What the specification defines
 
-Every capability below is defined in [specification v6.45](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.45_%E5%85%AC%E5%BC%80%E7%89%88.md) **before** it is implemented. That document is the single source of truth.
+Every capability below is defined in [specification v6.47](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.47_%E5%85%AC%E5%BC%80%E7%89%88.md) **before** it is implemented. That document is the single source of truth.
 
 | Capability | What the contract guarantees | Reference |
 |---|---|---|
@@ -46,7 +46,7 @@ Every capability below is defined in [specification v6.45](OpenGameBase%E6%8A%80
 | **License-clear by construction** | An SPDX whitelist enforced at submission; `NC` / `ND`, SSPL, Commons Clause and missing `LICENSE` are rejected | §12.2 |
 | **Provenance as a file format** | Signed authorship statements, SHA-256 content hashes and external RFC 3161 timestamps bound to the artifact | §19, §21 |
 | **Tested, not self-reported** | Skills run in a network-off, read-only, non-root sandbox; the server re-runs tests; a missing test command never passes quietly | §8, RV-8.4 |
-| **An API agents can trust** | 7 stateless MCP tools with typed JSON Schemas and explicit failure semantics (errors never masquerade as empty success) | §7 |
+| **An API agents can trust** | 8 stateless MCP tools with typed JSON Schemas and explicit failure semantics (errors never masquerade as empty success) | §7 |
 | **Portable by design** | Signed `ogb-archive v1` export, `ogbctl`, self-hosting and `instanceRole=mirror` are first-class | §20, §22 |
 | **Read-only analytics** | The analytical store is separate, read-only and admin-gated; business routes never write back into it | §27, RV-27.11 |
 
@@ -58,10 +58,10 @@ These are machine-verified contract counts, not marketing estimates. They come f
 |---|---|---|---|
 | Error codes (§6.2) | 78 | 78 | **Exact match**, zero drift · 134 in-bounds references |
 | REST endpoints (§3.2) | 67 | 67 | **67/67**, missing 0 / extra 0 |
-| MCP tools (§7.1) | 7 | 7 | **7/7**, all with input/output schemas |
+| MCP tools (§7.1) | 8 | 8 | **8/8**, all with input/output schemas |
 | Protocol assertions (§7.0) | — | — | **17/17** · MCP `2026-07-28` |
 | Analytics boundary | — | — | **9/9** · zero L1 violations |
-| Database schema | v6.45: 40 PG tables + the first-class `addons` table (41 listed), 1 partition; plus 2 registered L2 extensions `source_probes`, `agent_grants` | 41 listed + 2 registered L2 | **aligned** (spec 41, migrations 43, unregistered extra 0) |
+| Database schema | v6.47: 40 PG tables + the first-class `addons` table (41 listed), 1 partition; plus 2 registered L2 extensions `source_probes`, `agent_grants` | 41 listed + 2 registered L2 | **aligned** (spec 41, migrations 43, unregistered extra 0) |
 | Enum parity | 26 PG enum names | 26 Python `StrEnum` classes | **26/26** · 42 mapped columns · 10/10 ORM checks |
 | Third-party audit regressions | — | — | **12/12** locked |
 | Contract-layer checks | — | — | `python tools/verify_spec.py` and `python scripts/check_agent_layer.py --snapshot` report from the actual run |
@@ -104,15 +104,15 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 
 | Design constraint | Where it is defined |
 |---|---|
-| One public specification is the single source of truth; eight independent contract diffs are machine-checked in strict mode | v6.45, `tools/alignment_report.json` |
+| One public specification is the single source of truth; eight independent contract diffs are machine-checked in strict mode | v6.47, `tools/alignment_report.json` |
 | MIT for code, CC BY-SA 4.0 for documentation; no obfuscation, anti-scraping or hidden interfaces | `LICENSE`, `docs/LICENSE-DOCS` |
 | Fork, mirror and self-host are first-class; signed `ogb-archive` export, `ogbctl` CLI and mirror semantics are in the contract | §20, §22 |
 | No vendor lock-in: a versioned, signed export keeps the catalog and any derived instance portable | §20, §22 |
-| Within the scope of v6.45: no checkout, billing or recurring-charge implementation, no paid placement or sponsored ranking, no paywall on core access; limits apply only to abuse quotas and sandbox compute | §1 note 8, §17.6, §18.9, §21.7 |
+| Within the scope of v6.47: no checkout, billing or recurring-charge implementation, no paid placement or sponsored ranking, no paywall on core access; limits apply only to abuse quotas and sandbox compute | §1 note 8, §17.6, §18.9, §21.7 |
 | The specification, the reference implementation and open content stay **permanently open source** under MIT / CC BY-SA 4.0 — forkable, self-hostable and exportable regardless of any future service. The reference implementation is not part of this repository | §1 note 11, `LICENSE`, `docs/LICENSE-DOCS` |
 | No promotion of unimplemented capabilities — publish status instead of promises | §17.6, V3-21 |
 
-> **Scope note.** The constraints above describe **specification v6.45**. They are engineering scope, not a declaration of the project's long-term direction, and equally not a "never commercial" promise. Any change belongs in a formal, public specification revision. What v6.45 does commit to is the open core: the published specification and open content stay permanently open source.
+> **Scope note.** The constraints above describe **specification v6.47**. They are engineering scope, not a declaration of the project's long-term direction, and equally not a "never commercial" promise. Any change belongs in a formal, public specification revision. What v6.47 does commit to is the open core: the published specification and open content stay permanently open source.
 
 > **Publication scope (adopted; carried out 2026-12-13).** On 2026-11-29 the owner recorded decision `OGB-DR-2026-11-29-01`: a contracts-first publication boundary. That decision was carried out on 2026-12-13 by publishing the generated Tier A snapshot as `opengamebase/public`; the engineering mother copy stays private. The conflict between that decision and the prior v6.1 reading notes was resolved by adopting v6.2 on 2026-12-05 (see reading notes 10–11 of the v6.2 body); the specification is now v6.4 (adopted 2026-12-13). We do not describe the decision as having been in force before 2026-12-13. See [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md).
 >
@@ -165,13 +165,13 @@ Full detail, commands and known limitations: **[Engineering status](docs/ENGINEE
 
 | Phase | State | What it means |
 |---|---|---|
-| Specification v6.44 | **Complete** | 29 chapters, 13 appendices, 166 regression verification points |
+| Specification v6.46 | **Complete** | 29 chapters, 13 appendices, 166 regression verification points |
 | Static contract alignment | Take the committed `tools/alignment_report.json` from a full `--strict` run | 8 strict sections, 12/12 audit regressions; unit-test totals come only from the current complete run, with unmet target gates left failing |
 | Runtime bring-up | **In progress** | The seven MCP tools have a real SDK 2.3 stdio smoke test; local CLI 6.1.0, Skill packaging and signed `ogb-archive v1` are implemented. The complete Docker / API / PostgreSQL / Redis / Meilisearch / live-ETL path is not accepted end-to-end. |
 | Hosted catalog & public beta | **Planned** | Open submissions, review queue, public MCP endpoint, operator docs |
 | Remaining acceptance | **Planned** | Item-by-item acceptance of the recorded audit checks and the remaining analytics routes. The contract-layer CI workflow in this repository runs `tools/verify_spec.py` and `scripts/check_agent_layer.py --snapshot`. |
 
-The repository is currently pre-alpha while contracts stabilise. The public site is a **static introduction only** — the public catalog size is 8 and no runtime is hosted. Decision `OGB-DR-2026-11-29-01` (contracts-only publication) was carried out on 2026-12-13 through `opengamebase/public`; see [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the specification-first change process and [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
+The repository is currently pre-alpha while contracts stabilise. The public site is a **static introduction only** — the public catalog size is 867 and no runtime is hosted. Decision `OGB-DR-2026-11-29-01` (contracts-only publication) was carried out on 2026-12-13 through `opengamebase/public`; see [`docs/RELEASE_SCOPE_ERRATUM.md`](docs/RELEASE_SCOPE_ERRATUM.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the specification-first change process and [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
 
 ## What you can do today
 
@@ -192,7 +192,7 @@ MCP server, and they are not evidence of a running service. See
 
 | Document | Purpose |
 |---|---|
-| [Specification v6.44](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.44_%E5%85%AC%E5%BC%80%E7%89%88.md) | **Single source of truth** — 29 chapters, 13 appendices |
+| [Specification v6.46](OpenGameBase%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6_v6.46_%E5%85%AC%E5%BC%80%E7%89%88.md) | **Single source of truth** — 29 chapters, 13 appendices |
 | [Engineering status](docs/ENGINEERING_STATUS.md) | Validation commands, alignment detail, known limitations |
 | [Batches 3-B → 5 report](docs/批次3-B至5完成报告.md) | Latest completion report and honest limitations |
 | [Third-party audit cross-study](docs/第三方审计对照研究.md) | 12 P0 findings, 6 corrections, spec errata |
@@ -238,11 +238,11 @@ content policies, and a scored risk register. These are engineering and operatio
 > No mailbox address is published; a monitored legal mailbox and registered copyright agent
 > remain open pre-launch blockers.
 >
-> **Open-source commitment (current v6.44):** the published specification
+> **Open-source commitment (current v6.46):** the published specification
 > and open content stay permanently open source. Decision
 > `OGB-DR-2026-11-29-01` (contracts-first publication) was carried out on 2026-12-13 through `opengamebase/public`;
 > see `docs/RELEASE_SCOPE_ERRATUM.md` and the v6.2 adoption record
-> `docs/SPEC_V6.2_DRAFT.md`. Statements about v6.44 scope
+> `docs/SPEC_V6.2_DRAFT.md`. Statements about v6.46 scope
 > are not a long-term direction pledge either way.
 
 ## Contributing
@@ -264,3 +264,12 @@ OpenGameBase is pre-alpha and the specification is the source of truth: a behavi
 *The Infrastructure for Open Game Development — an open, portable foundation built in the open.*
 
 </div>
+
+> **Status note (2026-12-18, v6.46).** The specification advanced to v6.46 on 2026-12-18 through
+> `docs/SPEC_ERRATUM_2026-12-18.md`: two owner-authorised policies are adopted — 「公开许可即收录授权」 in §11.1 and
+> 「system reviewer（自动审核员）」 in §25.0 / §11.5. **This revises the v6.45 §25.0 line that auto-approve does not
+> exist; it is a widening of a previously absolute prohibition, not a clarification.** RV-25.6 is not revoked.
+> **No table, column, enum type, enum value, error code, endpoint, MCP tool, permission or RV was added, and no
+> migration is made in this batch**; contract counts are unchanged (41 / 67 / 78 / 26 / 7 / 166). This batch is
+> specification and design only. The notes above record earlier states and are not rewritten.
+> **Status note (2026-12-22, v6.47).** The specification advanced to v6.47 on 2026-12-22 through `docs/SPEC_ERRATUM_2026-12-22-03.md`: §7.1 grows from 7 to **8** MCP tools with the new `ogb_list_types` (legal filter values plus local public-catalogue counts, **no HTTP endpoint**), §7.3 gains its inputSchema / outputSchema and six contract MUSTs, and RV-7.1's count changes from 7 to 8. **No endpoint, error code, enum type, enum value, table, column, permission or RV was added**; contract counts are 41 / 67 / 78 / 26 / **8** / 166. The note above records the earlier state and is not rewritten.

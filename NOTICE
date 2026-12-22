@@ -109,12 +109,16 @@ on 2026-12-13: the Chinese v6.4 body is the single source of truth for the contr
 > `OpenGameBase技术规格书_v6.44_公开版.md` (Chinese).
 > **Status note (2026-12-16, v6.45).** The notes above record earlier states and are **not
 > rewritten**. The current single source of truth is
-> `OpenGameBase技术规格书_v6.45_公开版.md` (Chinese).
+> `OpenGameBase技术规格书_v6.47_公开版.md` (Chinese).
 Counsel review of the publication history and of the revised long-term wording has
 not been performed; on 2026-12-13 the owner recorded that it is no longer a gate for
 publishing this repository and accepts the residual risk.
 
 This project is pre-alpha. The candidate public snapshot contains contract
 definitions and static verification evidence; no API, catalog, account system
-or hosted service is running. The public catalog size is 8. See README.md,
+or hosted service is running. The public catalog size is 867. See README.md,
 docs/LEGAL.md and docs/RISK_ASSESSMENT.md.
+
+> **Status note (2026-12-18, v6.46).** The specification advanced to v6.46 on 2026-12-18 through
+> `docs/SPEC_ERRATUM_2026-12-18.md` (owner decision `docs/DECISION_2026-12-18-01.md`). The notes above
+> record earlier states and are **not rewritten**.

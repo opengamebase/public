@@ -126,7 +126,7 @@ def verify_archive(directory: Path, *, public_key: Path | None = None, allow_uns
                     continue
                 item_id = item.get("id") if isinstance(item, dict) else None
                 if (not isinstance(item_id, str) or not item_id.strip()
-                        or _type(item) not in {"game", "asset", "skill"}):
+                        or _type(item) not in {"game", "asset", "skill", "addon"}):
                     _issue(issues, "CHUNK_ITEM_INVALID", "Each item requires a string id and valid itemType", location)
                     continue
                 if item_id in seen_item_ids:
@@ -259,7 +259,7 @@ def verify_archive(directory: Path, *, public_key: Path | None = None, allow_uns
     if manifest.get("bytes") != total_bytes:
         _issue(issues, "BYTE_COUNT_MISMATCH", f"manifest={manifest.get('bytes')} actual={total_bytes}", MANIFEST_NAME)
     try:
-        declared_items = sum(int(counts.get(kind, 0)) for kind in ("games", "assets", "skills"))
+        declared_items = sum(int(counts.get(kind, 0)) for kind in ("games", "assets", "skills", "addons"))
     except (TypeError, ValueError) as exc:
         declared_items = -1
         _issue(issues, "ITEM_COUNT_INVALID", str(exc), MANIFEST_NAME)
@@ -299,19 +299,19 @@ def create_archive(
             raise ValueError("Every catalog item must be an object")
         if raw.get("status", "approved") != "approved" or raw.get("deletedAt") or raw.get("deleted_at"):
             continue
-        if not raw.get("id") or _type(raw) not in {"game", "asset", "skill"}:
-            raise ValueError("Approved items require id and itemType game/asset/skill")
+        if not raw.get("id") or _type(raw) not in {"game", "asset", "skill", "addon"}:
+            raise ValueError("Approved items require id and itemType game/asset/skill/addon")
         approved.append(copy.deepcopy(raw))
 
     exported_at = datetime.now(timezone.utc).isoformat()
-    counts = {"games": 0, "assets": 0, "skills": 0, "files": 0}
+    counts = {"games": 0, "assets": 0, "skills": 0, "addons": 0, "files": 0}
     chunks: list[dict[str, Any]] = []
     file_index: list[dict[str, Any]] = []
     attestations: list[dict[str, Any]] = []
     exported_hashes: set[str] = set()
     payload_hash_cache: dict[tuple[Path, str, int, int, int], str] = {}
     total_bytes = 0
-    for kind in ("game", "asset", "skill"):
+    for kind in ("game", "asset", "skill", "addon"):
         rows = [item for item in approved if _type(item) == kind]
         counts[kind + "s"] = len(rows)
         if not rows:
@@ -456,7 +456,7 @@ def import_archive(
         seen.add(key)
         merged.append(item)
         imported += 1
-    counts = {kind: sum(1 for item in merged if _type(item) == kind) for kind in ("game", "asset", "skill")}
+    counts = {kind: sum(1 for item in merged if _type(item) == kind) for kind in ("game", "asset", "skill", "addon")}
     catalog = {
         "format": "ogb-public-catalog-v1", "example": False, "public": False,
         "note": "Local migration catalog. Pending or unsigned-trust entries are excluded; nothing was uploaded.",

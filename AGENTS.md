@@ -2,21 +2,21 @@
 
 This file is for coding agents and automated assistants reading this repository. It is
 **advisory project guidance**, not a contract. The technical specification
-`OpenGameBase技术规格书_v6.45_公开版.md` is the single source of truth.
+`OpenGameBase技术规格书_v6.47_公开版.md` is the single source of truth.
 
-> Last reviewed: 2026-12-16 · Specification v6.45 · Status: **pre-alpha** · Public catalog size: **8**
+> Last reviewed: 2026-12-22 · Specification v6.47 · Status: **pre-alpha** · Public catalog size: **867**
 
 ---
 
 ## 1. Read this before doing anything
 
 1. **English is the primary outward and working language.** Chinese is a full parallel
-   user-facing language. The v6.45 specification is currently authoritative **in Chinese
+   user-facing language. The v6.47 specification is currently authoritative **in Chinese
    only**; `docs/SPECIFICATION-en.md` is a non-normative English companion, not a
    translation. A reviewed full translation has **not started**.
 2. **No hosted service exists.** There is no public API, catalogue, account system, public
    MCP server, sandbox runner, ETL pipeline or hosted database. The public catalog size
-   is **8**. The seven frozen MCP tools exist as a **local** reference implementation
+   is **867**. The eight frozen MCP tools exist as a **local** reference implementation
    only; do not publish `/.well-known/mcp.json`. The public site at
    `https://opengamebase.com` is a static introduction with an honest evidence
    surface, not a UI prototype on the public URL. Interface prototypes live under
@@ -37,7 +37,7 @@ This file is for coding agents and automated assistants reading this repository.
 
 | Path | What it is |
 |---|---|
-| `OpenGameBase技术规格书_v6.45_公开版.md` | **Single source of truth**, Chinese, 29 chapters / 13 appendices / 166 RV |
+| `OpenGameBase技术规格书_v6.47_公开版.md` | **Single source of truth**, Chinese, 29 chapters / 13 appendices / 166 RV |
 | `docs/SPECIFICATION-en.md` | Non-normative English guide: chapter map, verified numbers, terminology |
 | `docs/README.md` | English index covering every `docs/*.md`, including Chinese historical reports |
 | `docs/LEGAL.md`, `COPYRIGHT.md`, `PRIVACY.md`, `TERMS.md`, `TRADEMARK.md`, `CONTENT_POLICY.md`, `RISK_ASSESSMENT.md` | Pre-alpha legal and compliance baseline |
@@ -70,7 +70,7 @@ A local loopback stack is **not** part of ``make check``. After
 Meilisearch and MinIO on loopback only), run ``make test-integration`` or
 ``make check-local``. Set ``DATABASE_URL_SYNC`` in the gitignored root ``.env``.
 Missing environment must fail clearly, not skip. This still does not mean a
-public service is running; the public catalog size is 8.
+public service is running; the public catalog size is 867.
 
 
 ```bash
@@ -83,6 +83,9 @@ python tools/check_alignment.py --strict
 python scripts/build_site.py --check
 python scripts/check_site_ui.py
 python scripts/check_public_web.py
+python scripts/check_public_catalog_fields.py
+python scripts/check_public_catalog_fields.py --self-test
+python scripts/check_staged_scope.py --self-test
 python scripts/check_codegen_guard.py
 python scripts/check_brand_guard.py
 python scripts/check_lockfiles.py
@@ -108,9 +111,23 @@ python internal/agent-trust/freeze_batch5_evidence.py --check
 python -m unittest discover -s tests/unit
 python -m pytest tests/unit -q --timeout=300
 python -m pytest packages/shared_schemas/tests -q --timeout=60
+python -m pytest packages/ogb-scan/tests -q --timeout=60
+python -m pytest packages/ogb-licence-identification/tests -q --timeout=60
+python scripts/check_approved_catalog_offline.py
+python scripts/check_approved_catalog_offline.py --self-test
 ```
 
 Rules that are not optional:
+
+- **Stage by path, then declare the whole staged delta.** `git add -- <path>` only keeps
+  other *files* out; it cannot keep another session's uncommitted edits inside the *same*
+  file out (measured on 2026-12-22: one specification batch swept another session's whole
+  in-flight WP-10 edit). Before committing, write `var/staged-scope.txt` (one line per path,
+  `<path> +<added> -<deleted>`, or `<path> binary`) and run
+  `python scripts/check_staged_scope.py`: it fails on a swept-in file, on a swept-in hunk
+  inside a declared file, on a declared path that is not staged, and on an empty stage or
+  an empty declaration. `make check` runs its `--self-test`, which proves the checker still
+  turns red on all nine deviations.
 
 - **A check that parses nothing is a failure.** Validators have minimum-target and
   empty-parse protections. Never loosen a rule to make a diff disappear; fix the content.
@@ -119,9 +136,9 @@ Rules that are not optional:
   It is not the specification version date, and `--check` does not advance it.
 - A registered L2 schema extension (see `docs/SPEC_GAP_REGISTER.md` G-20 and
   `machine/registered-gaps.json`) may exist in migrations without being in the
-  v6.45 table list. Alignment must stay honest: the v6.45 specification lists 40 PG
+  v6.46 table list. Alignment must stay honest: the v6.46 specification lists 40 PG
   tables plus the `addons` first-class table (G-01) and the `source_probes` L2
-  extension; do not overstate the authoritative table count, and keep v6.45 as the
+  extension; do not overstate the authoritative table count, and keep v6.46 as the
   single source of truth.
 - `tools/check_alignment.py` is the only command that writes the authoritative
   `tools/alignment_report.json`. Section runs write `alignment_report_<section>.json`.
@@ -144,7 +161,7 @@ Rules that are not optional:
 - Do not insert placeholder records to make a count pass.
 - Do not invent a monitored legal/contact address, a registered copyright agent, a
   trademark registration, or a counsel approval. These are open pre-launch blockers.
-- Do not add v6.45-scope concepts to implementation code or README
+- Do not add v6.46-scope concepts to implementation code or README
   (`scripts/check_codegen_guard.py` enforces the word list from specification §18.9).
   This is a **version scope guard**, not a statement about the project's long-term
   direction.
@@ -183,7 +200,7 @@ Rules that are not optional:
 ## 7. 中文摘要（给中文协作Agent）
 
 本项目处于 **Pre-alpha**：没有线上 API、目录、账号、对公网提供的 MCP 服务或托管数据库。
-公开目录规模为 **8**；冻结的 MCP 工具仅限本地参考实现。决策 `OGB-DR-2026-11-29-01`
+公开目录规模为 **867**；冻结的 MCP 工具仅限本地参考实现。决策 `OGB-DR-2026-11-29-01`
 （只公开契约）已于 2026-12-13 通过公开仓库 `opengamebase/public` 落地执行，见 `docs/RELEASE_SCOPE_ERRATUM.md`；预备仓库 `opengamebase/opengamebase` 仍为私有。
 规格书已于 2026-12-05 采纳 v6.2、2026-12-07 升版至 v6.3、2026-12-13 升版至 **v6.4**：`OpenGameBase技术规格书_v6.4_公开版.md`（中文）是唯一
 事实来源；英文是主要对外与协作语言，英文规格书导览是**非规范性**配套，全量审校英译尚未开始。
@@ -239,3 +256,12 @@ Rules that are not optional:
 铁律：解析为空即失败、不放宽检查器消 diff、不造数据、不把静态对齐说成运行时可用、
 不编造联系邮箱或法律结论、不宣传未实现能力、历史中文审计报告原文保留。
 任何行为变更先改规格书，再单独批次改校验器与回归测试，改动前后都跑全套校验。
+
+规格书已于 2026-12-18 升版至 **v6.46**：`OpenGameBase技术规格书_v6.46_公开版.md`（中文）取代 v6.45 成为唯一事实来源，见 `docs/SPEC_ERRATUM_2026-12-18.md` 与 `docs/DECISION_2026-12-18-01.md`——按所有者 2026-12-18 授权采纳两项政策：§11.1 新增「公开许可即收录授权」、§25.0 与 §11.5 新增「system reviewer（自动审核员）」，**原「自动通过永远不做」条款据此修订，这是一次对既有绝对禁止的放宽，不是澄清**；RV-25.6 不变（approved 仍必须有一条 reviews 记录）；**无新增表、列、枚举类型、枚举值、错误码、端点、MCP 工具、权限项或 RV，不做迁移**；契约计数不变（41 表 / 67 端点 / 78 错误码 / 26 枚举类型 / 7 MCP 工具 / 166 RV）；**本批只改规格与设计，不写实现代码**；带日期状态注记一律未改写，改为追加。
+
+决策记录 `docs/DECISION_2026-12-19-01.md`（2026-12-19，ADOPTED）已取代 `docs/DECISION_2026-12-13-01.md` 第 2 节与第 4 节的两项约束：
+**可信带条目可以进入公开目录**，授权依据仍是 §11.1 的「公开许可即收录授权」（许可证即作者意志，不新增授权来源），
+并须通过 §16.2 白名单门、重新取证、与公开许可路径同一套质量门，且**必须显著标明尚未获得作者授权、如实展示信任档位与授权状态**。
+见 `docs/SPEC_ERRATUM_2026-12-19.md` 与 §11.1 新增条款。**该批只改规格与文档**；校验器与回归的新口径属独立批次（登记为 G-87），
+不得只删除旧断言而不给出新口径的回归测试。契约计数不变（41 表 / 67 端点 / 78 错误码 / 26 枚举类型 / 7 MCP 工具 / 166 RV）。
+规格书已于 2026-12-22 升版至 **v6.47**：`OpenGameBase技术规格书_v6.47_公开版.md`（中文）取代 v6.46 成为唯一事实来源，见 `docs/SPEC_ERRATUM_2026-12-22-03.md` 与 `docs/DECISION_2026-12-22-03.md`——**WP-10 的第 8 个 MCP 工具**：§7.1 工具清单由 7 个扩为 **8 个**，新增 `ogb_list_types`（列出过滤字段的合法取值与本地公开目录计数，不调用 `api`、不写使用审计账本与本地 receipts），§7.3 给出它的 inputSchema / outputSchema 与六条契约 MUST，RV-7.1 的计数由 7 改为 8；**不新增任何 HTTP 端点**（§3.2 仍为 67 个端点）、错误码、枚举类型、枚举值、表、列、权限项，**不新增 RV**（RV 总数仍为 166），不做迁移；契约计数 41 表 / 67 端点 / 78 错误码 / 26 枚举类型 / **8 MCP 工具** / 166 RV；带日期状态注记一律未改写，改为追加。

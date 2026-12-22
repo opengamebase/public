@@ -5038,3 +5038,335 @@ applied item stays `PROPOSED`; nothing here is described as shipped.
 2026-12-16（**G-33 实现批**，所有者裁决 ①：校验放提交 schema 层，Pydantic 判别式，同 record_facets 先例；四条「不得」做负向断言）：**新增** `apps/api/app/schemas/ai_provenance.py`——`coerce_provenance`（缺失即 `undetermined`、**显式拒绝布尔**、非五值即拒）与 `validate_ai_provenance_pair`（`partially_ai_generated` 须 scope 非空且不得为纯空白；`human_authored` / `undetermined` 须 scope 为空；其余两值任意）。**接线**：`SubmitGameBody` / `SubmitAssetBody` / `SubmitSkillBody` 各加 `aiProvenance` / `aiProvenanceScope` 两字段与 `model_validator`；`app/api/v1/submit.py` 新增 `_provenance()`，把规范化后的二元组带进 `data`（`create_submission` 以 `model(**data)` 落库），**批量入口传裸 dict 不走 Pydantic，因此同函数再校验一次**并以 `VALIDATION_ERROR` 拒绝。**四条「不得」的负向断言**：§11.1 准入（五个取值下 `is_admitted` 判定完全一致，且 `policy_v61.py` 不引用 provenance）、§3.3 排序与过滤（`search.py` 不引用 provenance）、§19.6 署名（`build_attribution` 无 provenance 参数且输出不含该词）、`items` 投影（`Item` 表列不含 provenance）。**回归** `tests/unit/test_ai_provenance_semantics.py` 14 条。**变异回测八组全部变红、全部按字节还原**（M1 去掉 partially 的 scope 必填 / M2 去掉 human·undetermined 的 scope 禁填 / M3 缺失默认改 human_authored / M4 去掉布尔拒绝 / M5 搜索引入 provenance / M6 署名新增参数 / M7 items 新增列 / M8 准入策略读取 provenance）。**如实记录两处过程缺陷**：首轮 M4 与 M7 显示「无牙齿」——M4 是因为字段类型 `AiProvenanceType | None` 已先拒绝布尔、掩盖了显式守卫，**已把断言改为要求错误消息含 boolean**，复测变红；M7 是**我的变异锚点打错了类**（`last_accessed_at` 在多个模型出现），改用 `__tablename__ = "items"` 作锚点后复测变红。**边界**：四张实体表里 `addons` **没有提交端点**，因此 schema 层校验只覆盖 games / assets / skills（addons 有列但无投稿入口）；同一批提交体里声明的五许可分面（`licenseCode` 等）**同样未被带进 `data`**，属既有缺口，本批未动；本机无 PostgreSQL，未实跑任何迁移或写入。**未改**：任何规格行、契约字段、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
 
 2026-12-16（**G-21 记 DONE + 登记 G-76**）：按所有者裁决 ①——**G-21 转为 `DONE`**：规格侧（v6.18 pin 更新、v6.19 收窄 G-63、G-64 修复、v6.43 更正前端框架行并新增权威来源 MUST）与校验器/回归侧（`scripts/check_lockfiles.py` 12 → 45 项、`tests/unit/test_spec_stack_table.py` 5 条、六组变异回测）均已落地，§0 图例的两个条件都满足。**同批更正三处过期表述**：①台账 G-21 summary 末句「Validators and tests for that MUST are a separate later batch, so this entry is not DONE」——门禁批已落地，改为如实记录该批已落地，并保留「此前状态注记记录的是门禁批之前」；②台账 `doesNotAmend` 的 `v6.1 §1.2` 前提——v6.1 早已不是现行正文；③登记册 2026-12-16 的「G-21's status is unchanged」注记——**按「带日期注记不改写」红线不直接改写**，改为追加闭合声明并在其中指明该注记描述的是门禁批之前的状态。**新增 G-76**（§4.16）：§1.2 门禁的「未覆盖行」检查只读「锁定版本」单元格；实测今天没有漏检（13 个声明行全部已路由，3 个未路由行两格皆无声明），但将来只在「说明」单元格声明版本的行不会被判为未路由。**② 的收紧口径（是否让该检查同时扫描「说明」单元格）另行再议，本批不做**——代价是说明里的散文版本号（`v2 API` / `2.0 风格` / 协议日期）会让未路由行变成「已声明」，可能产生假红。**未改**任何 §1.2 行、RV 文本、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
+
+2026-12-19（**登记 G-87**，所有者裁决 `OGB-DR-2026-12-19-01`）：**可信带条目进入公开目录后，「内部信任清单身份不得与公开身份重合」的回归不变式与新规则冲突**。
+现状：`tests/unit/test_trust_pipeline.py::test_committed_review_is_internal_only_and_matches_script` 断言 `trust-list.json` 的 `public` / `approved` / `listed` / `written_to_public_catalog` 全为 `False`、每条 `source_url` 不得出现在 `site/catalog.json`，并调用 `invariants.assert_disjoint_from_published(ids, "internal trust list")`；`scripts/run_trust_pipeline.py --check` 是 34 门禁之一。**本批（规格与文档）不改这些断言**——按 `OGB-DR-2026-12-13-01` 第 5 节「两批不得合并」的要求，校验器与回归的新口径属独立批次，且必须同时给出「新口径」的回归测试，不得只删旧断言。
+同时登记数据现实：样本库 7,306 条中约 1,349 条许可证不在 §16.2 白名单（GPL-3.0 736、GPL-2.0 104、AGPL 101、MPL 55、LGPL 41 等），不能用 `public_licence` basis；样例条目的 `facets.media` 为「认领时再确认各资源说明」、`font` 为 `undetermined`，按现行 `schema_valid` 门会直接失败；非 GitHub 来源（gitlab 109、kenney 52、opengameart 18 等）需另行判定取证路径；GitHub API 限额 5,000/小时，逐条重新取证必须分批。
+状态：`PROPOSED / NOT APPLIED`（规格侧已由 2026-12-19 勘误采纳；校验器与回归侧未做）。
+
+2026-12-19（**登记 G-88**，所有者裁决 R51：B 与 C 按「实现向规格对齐」做，A 如实报 blocked）：**实现缺口三项**——
+① 许可门未分侧：`scripts/trust_public.py` 用 `flywheel_collect.DEFAULT_WHITELIST`（14 值）判所有分面，而该集合**恰好等于 §11.1 白名单表的素材列**（实测两集合相等），
+于是代码分面被按素材侧判（`Unlicense` 与全部 copyleft 被误拒）、`OFL-1.1` 在代码与媒体分面被误收（§16.2 该行 `font_only`）；
+② §16.2.1 受限表达式整串被拒（实测样本库 code 分面 29 条表达式、media 2 条，其中 `MIT OR Apache-2.0` 17 条）；
+③ 已声明但不可收录的分面值会被根 LICENSE 推导**静默覆盖**。
+**本批改为委托 `apps/api/app/core/licensing/policy_v61.py`**（28 行含 `applicable` 侧 + §16.2.1 语法），按分面所在侧判定，并规定「已声明即严判、只有不可判定才推导」；新增回归 `tests/unit/test_trust_licence_gate.py`。
+**A) `data_freedom` = blocked**：§2.1 `data_freedom_type` 只有 `open` / `free` / `swappable` / `commercial` 四值且列 `NOT NULL`（`0001_baseline` 同）；
+§11.1 明写「本例外明确不解决 `data_freedom` 判定——那需要读取仓库树与素材清单」；§16.3 第 2 条「未声明的分面按 unknown 处理，不得默认放行」。
+样本库 7,306 条中只有 **558** 条取值在枚举内：`undetermined` **6,701**、`mixed` 26、`restricted` 11、`user-generated` 5、`excluded` 2、`engine-only` 2、`open-with-restricted-optional-tileset` 1。
+**现行门只判「非空」，等于放行数据库枚举里根本不存在的值**——已在 `trust_public` 与 `build_site.approved_entries()` 两侧收紧为四值。
+**未新增能力**：不读仓库树、不读素材清单、不推导 `data_freedom`；该能力需所有者另行裁决。
+**两项未做、需裁决**：① 已上架 49 条中有 **2 条**（`pixel-ui-starter`、`ui-tone-pack`，均为 asset）的 `license_code` 为 `CC-BY-SA-4.0`，
+按「代码分面按代码侧判」属不可收录；本批**不动线上 49 条**，仅登记；
+② `OGB-DR-2026-12-19-02` 推导的前提「该 LICENSE 覆盖全仓」**从未被验证**，而样本库约 6,700 条 media 分面自述「根许可不自动闭合第三方素材」——推导是否仍成立需裁决。
+**未改**：任何规格行（仅追加带日期注记）、契约字段、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
+状态：B 与 C 已落地（实现 + 回归）；A 为 `BLOCKED`；上述两项待所有者裁决。
+
+2026-12-19（**G-88 两项待裁决的处置**，所有者裁决 R52；上文状态行记录的是裁决之前的状态，按红线不改写）：
+① 已上架 2 条的 `license_code` 为 `CC-BY-SA-4.0`：**裁决为「移除脚本后再改」**——两个包的生成脚本已移除，`license_code` 改为 `not-applicable`，
+详见 `docs/DECISION_2026-12-13-05.md` 第 7 节的带日期注记；
+② 推导前提「该 LICENSE 覆盖全仓」未验证：**裁决为「维持现状，仅登记风险」**——推导口径不变，本条的风险记录继续有效，
+即样本库约 6,700 条 media 分面自述「根许可不自动闭合第三方素材」，而推导仍按 `OGB-DR-2026-12-19-02` 执行。
+同时 A 项由 `BLOCKED` 转为「已新增只读仓库树判定能力」（见 G-89），其残余缺口见 G-90。
+**未改**：任何规格行、契约字段、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
+
+2026-12-19（**登记 G-89**，所有者裁决 R52）：新增「读仓库树与素材清单判定 `data_freedom`」的能力。
+现状：R51 的 A 项为 `BLOCKED`——§11.1 核验读取例外明写不读仓库树与素材清单，因此 `data_freedom` 无来源；样本库 7,306 条只有 558 条取值在 §2.1 四值枚举内。
+本批（规格与文档）：§11.1 追加带日期注记，放开**只读目录树 + 素材范围许可类文本文件**的读取，条件为只读、不下载二进制、不执行上游代码、不产生新条目、
+必须记录可离线复算的证据、失败关闭、镜像黑名单优先、频率上限与禁止多 token 轮换、读取不是授权。**不改变** §2.1 的四值枚举。
+实现与回归为独立批次，本批不含。
+**未做**：非 GitHub 主机的目录树适配（GitLab / Codeberg / Gitea 一律按无法判定拒绝）；`data_freedom` 的语义映射仍以 §2.1 的四值定义为准，
+实现只在证据充分时给出 `open`，`free` / `swappable` / `commercial` 描述的是白名单根许可不可能产生的限制，因此一律不给结论、只拒绝并附机器可读原因。
+**未改**：任何规格行（仅追加带日期注记）、契约字段、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
+状态：规格侧已落地；实现与回归为独立批次。
+
+2026-12-19（**登记 G-90**，R52 实现批实测发现）：§2.1 的 `data_freedom_type` 四个取值**无法表达「数据可自由再分发、但源数据不可用」**这一常见情形。
+现状：`open` 要求「数据可自由再分发**且源数据可用**」；`free` 要求「数据免费但**不可**自由再分发」；`swappable` 要求「可用自由数据替换原数据」；`commercial` 要求「数据受商业限制」。
+实测（50 条真实重取，2026-12-19）：此前唯一被 `data_freedom` 挡住的 4 条中，**3 条**的仓库树可读、根许可可覆盖数据，但**树内没有任何源数据格式文件**（只有 PNG / WAV 等成品），
+因此既不是 `open` 也不是 `free` —— 按现行四值**无法收录**，尽管内容本身完全合规。第 4 条因目录树响应被网络截断（`IncompleteRead`）而失败关闭。
+这不是实现缺陷，而是枚举语义缺口：需要所有者裁决（例如新增第五个取值，或重新解释 `open` 的「源数据可用」条件）。
+本批**不擅自**新增枚举值、**不**放宽 `open` 的定义。
+**未改**：任何规格行、枚举类型、枚举值、错误码、端点、MCP 工具或 RV；契约计数不变（枚举类型仍 26）。
+状态：`BLOCKED`（需所有者裁决）。
+
+2026-12-20（**登记 G-91**，R57 记账，本轮不动）：`scripts/flywheel_discover.py` 的「应用或站点版式」规则在 1053 条 grok 候选中拒掉 **589 条（55.9%）**，是全部拒因中最大的一项。
+现状：规则命中根目录的 `css` / `index.html` / `package.json` / `.claude` 等信号即拒。1053 条候选中 27 条过门（2.56%），其余 1026 条里 589 条只卡在这一条规则。
+问题：网页小游戏（HTML5）本身带 `index.html` 与 `package.json`，规则可能把「可玩网页游戏」与「应用 / 站点」混为一谈；`tree-grow-game` 即因 `css, index.html, package.json` 被拒。
+本轮**不改规则**——放宽会直接影响公开面准入，属闸门变更，需所有者裁决并按两批流程走。
+**未改**：任何规格行、契约字段、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
+状态：`PROPOSED / NOT APPLIED`。
+
+2026-12-20（**G-91 实测分布与建议**，R60 追加；上文记录的是当日早些时候的状态，按红线不改写）：**只登记、不改规则**。
+实测基础：两次交付（`86d3bca5748c` 与 `cf185ba87231`）合并后共 **1914 条**该规则拒因，去重后 **1325 个仓库**（589 条为两份交付间的重复）。
+按信号类别（唯一仓库）：只有弱信号（`index.html` / `package.json` / `css` / `site`）**1102**（83.2%）；带静态站 / 托管配置（`mkdocs.yml` / `_config.yml` / `gemfile` / `vercel.json` / `netlify.toml` / `wrangler.jsonc` / `.nojekyll`）**209**（15.8%）；
+**只有 AI / 开发配置**（`.claude` / `.codex` / `.cursor` / `.devcontainer`）**14**（1.1%）。信号频次（按行）：`index.html` 1539、`package.json` 1168、`.claude` 185、`css` 176、`.nojekyll` 116、`vercel.json` 80、`wrangler.jsonc` 56。
+抽样分类（150 条，跨 1914 均匀抽样）：**149 条是游戏、0 条非游戏站点、0 条模糊、1 条读不到**。
+边界：输入总体本来就是采集端按 games 归类的，因此「非游戏站点≈0」部分反映输入总体；但「规则是否在杀真游戏」的答案是明确的——是，且大规模杀的是网页游戏。
+对照测量（把 `APP_SIGNALS` **在内存内置空**后跑其余全部门，120 条样本，跑完已还原并验证）：**20 条（16.7%）能过其余全部门**；
+100 条仍被拒，其中 41 条卡 `data_freedom`（G-90）、37 条 README 第三方信号、7 条根许可不可收录、3 条库 / 插件信号。
+按类别的解锁率：弱信号 13.9%（14/101）、带托管配置 **29.4%**（5/17）、仅 AI 配置 50%（1/2）。**带托管配置的解锁率反而更高**——网页游戏部署到 Vercel / Cloudflare Pages 本来就带这些文件。
+外推：1325 个唯一仓库 × 16.7% ≈ **220 个**（按 1914 行算约 320）。
+建议（**均未实施**）：① 删掉 `.claude` / `.codex` / `.cursor` / `.devcontainer` 四个信号——与「是不是站点 / 应用」无关，14 个仓库仅因它们被拒；
+② `index.html` / `package.json` / `css` / 托管配置不应作为硬拒，把硬拒收窄到静态站生成器配置（`mkdocs.yml` / `docusaurus.config.js` / `gemfile` / `_config.yml`），其余落到 README 第三方、IP、库 / 插件、正向 game/asset 信号去判；
+③ 最保守版：只保留生成器配置，并额外要求树内没有引擎工程文件（`project.godot` / `.uproject` / `.sln`）。
+耦合：即便 G-91 全放开，样本里仍有 41/120 会卡在 G-90；两条一起解的产出远大于只解一条。
+**未改**：任何规格行、契约字段、规则实现、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
+状态：仍为 `PROPOSED / NOT APPLIED`；改法等所有者口径。
+
+2026-12-20（**G-90 与 G-91 的所有者裁决 R62**，本条为规格批）：**G-90 = 新增第五个枚举值 `open-no-source`**（数据可自由再分发但源数据不可用）；
+**G-91 = 把「应用 / 站点版式」硬拒收窄到静态站生成器配置**（`mkdocs.yml` / `docusaurus.config.js` / `gemfile` / `_config.yml`），其余信号不再硬拒，落到 README 第三方、IP、库 / 插件、正向 game/asset 信号去判。
+规格侧：§2.1 的 `CREATE TYPE data_freedom_type` 扩为五值；§2.4 补注记写明 `open-no-source` **不进入**「开源游戏」徽章取值集合；§16.3 的接口取值集合同步扩为五值。均按红线以带日期注记追加，不改写历史注记。
+契约计数：**枚举类型数仍 26，枚举值 +1**；未新增表、列、错误码、端点、MCP 工具、权限项或 RV。
+实现与回归为独立批次（`0001_baseline` 注册表、新迁移 `0020`、`app/db/enums.py`、`scripts/build_site.py`、`scripts/trust_public.py`、`scripts/trust_tree.py`、`scripts/flywheel_discover.py` 与回归），本批不含。
+**仍未解**：G-90 的 B 类（树内无任何素材文件，55 条样本中 9 条）在五值下仍无值可填——本次只解 A 类；是否再加 `not-applicable` 需另行裁决。
+状态：G-90 与 G-91 的规格侧已落地；实现与回归为独立批次。
+
+2026-12-20（**登记 G-92 与 G-93**，R62 落地后的只读审查发现；**本条只登记，不改任何规则**）：
+
+**G-92 —— 引擎工程文件未计入源数据**：`scripts/trust_tree.py` 的 `SOURCE_EXT` 只认创作工具工程格式
+（`.blend` / `.xcf` / `.psd` / `.kra` / `.ai` / `.aseprite` / `.ase` / `.flp` / `.aup` / `.als` / `.rpp` / `.svg`），
+不含引擎工程文件（`project.godot` / `.tscn` / `.tres` / `.gd` / `.unity` / `.prefab` / `.cs`）。
+后果：仓库里**已含完整源码**的 Godot / Unity 工程会被判成 `open-no-source`（源数据不可用），**低估了实际状态**。
+实测样本：`aicommands79-debug/kul-vadisi`（Godot 4，含 `project.godot` + 场景 + 脚本）、`mudassirboss/star-catcher`（Godot 4，含 `project.godot` + 场景 + 脚本 + 音效）均属此类。
+这是 R62 新增第五个取值后**引入的误判风险**——旧规则下它们是「无法判定」，不会产生错误标签。
+**未改**：`SOURCE_EXT`、任何规格行、契约字段。是否把引擎工程文件计入源数据需所有者裁决。
+
+**G-93 —— make.fun 悬赏批量产出仓库**：R62 之后，**9 个仓库会通过全部门**（旧规则下它们**只卡在** `data_freedom`，新规则给 `open-no-source` 后不再拒）。
+共同特征：homepage 全部指向 `https://make.fun/bounty/best-card-game-20261218-0000`；topics 含 `makefun`，其中 3 条含 `ai-agents` 与 `bounties`；
+结构一致（`.makefun/owner.json`、`vendor/makefun-game.ts`、`main.ts`、`serve.ts`、`shots.json`、`screenshots/1..4-*.jpg`）；全部建于 2026-12-18 同日；0 star / 0 fork。
+判断：**高度疑似 AI 代理生成的悬赏参赛作品**，而非有机项目。许可（MIT）与内容（确为卡牌游戏）本身合规。
+**风险**：列入公开目录会使目录性质失真；且 `aiProvenance` 按规格**只能由提交者声明、系统不得推断**，因此只能记 `undetermined`，等于**低报**一个很强的 AI 生成信号。
+**未改**：任何规则、任何条目；**这 9 条不在任何 apply 清单里**。是否收录需所有者裁决。
+
+**未改**：任何规格行、契约字段、规则实现、表数、端点、错误码、枚举类型、MCP 工具或 RV；契约计数不变。
+状态：G-92 与 G-93 均为 `PROPOSED / NOT APPLIED`，等所有者口径。
+
+2026-12-20（**G-92 落地 + G-90 B 类口径更正**，所有者裁决 R66）：
+
+**G-92 已采纳**：`scripts/trust_tree.py` 的源数据扩展名增列引擎创作的场景 / 资源格式（`.tscn` / `.tres` / `.unity` / `.prefab`）；
+纯代码（`.gd` / `.cs`）与工程配置（`project.godot`）**故意不计入**——它们无法证明二进制素材是否有源数据，计入会过度主张。
+实测：两个 Godot 工程（`kul-vadisi`、`star-catcher`）由 `open-no-source` 修正为 `open`（依据各自的 `.tscn` 场景文件）。
+
+**G-90 B 类：口径更正（实测结论与原判断相反）**。所有者裁决为「先扩素材检测再测」；实测后：
+- **宽口径**（任意目录认数据文件）会误判：把 `.github/workflows/godot-tests.yml`（CI）、`docker-compose.yml`、`db/password.txt`（疑似凭据文件）、`export_presets.cfg` 当成游戏数据，**3 个仓库仅凭一个 CI / 配置文件就翻案**；
+- **路径受限口径**（数据文件必须位于 `data/` 类目录下）干净：只认 `game/data/*.json`、`data/opponents/*.json`、`data/story/chapter1.json` 等真实游戏数据；两个仓库由「无素材文件」变为 `open`；
+- 因此**只采用路径受限口径**：`DATA_EXT` + `DATA_DIRS` + `CONFIG_BASENAMES` 三者同时生效；
+- **B 类多数不是检测漏了**：`ldgame58` 仅 2 个文件、`time_thief` 3 个、`pirategamebrowser` 3 个、`dork` 5 个——是近乎空的仓库，「无素材文件」拒掉它们是正确的，**不需要 `not-applicable` 枚举值**。
+
+**未改**：任何规格行、契约字段、枚举类型或枚举值、表数、端点、错误码、MCP 工具、权限项或 RV；契约计数不变。
+状态：G-92 `DONE`（实现 + 4 条回归 + 34 门禁全绿）；G-90 B 类按路径受限口径收窄，**不新增枚举值**；G-93 仍为「暂不收录、暂不新增规则」。
+
+2026-12-20（**G-90 B 类表述更正**，紧接上一条；上一条按红线不改写，本条为追加更正）：上一条写「B 类**多数**不是检测漏了」，这个措辞**过强**。
+按路径受限口径重测 10 个 B 类样本后的准确分布是：**2 个**变为 `open`（`mohalla`、`battleboard-game`，依据 `game/data/*.json` 与 `data/opponents/*.json` 等真实游戏数据）、
+**1 个**被素材范围许可文件挡下（`mafiasource`）、**7 个**仍是「无素材文件」。
+这 7 个当中，**4 个确实近乎空仓库**（`ldgame58` 2 个文件、`time_thief` 3 个、`pirategamebrowser` 3 个、`dork` 5 个）——拒掉是对的；
+**另外 3 个不是空仓库**（`walking-house` 75 个文件、`text-game2` 45 个、`space-colony` 15 个），它们的数据若存在也不在可识别的位置，**仍可能是检测盲区**。
+因此「不需要 `not-applicable` 枚举值」的结论**只对那 4 个空仓库成立**；对另外 3 个，本轮**不下结论**，留作后续核实。
+**未改**：任何规则、规格行、契约字段、枚举类型或枚举值；契约计数不变。
+
+2026-12-22（**登记 G-94 与 G-95**，R96 对 opengame.io/gui 的只读研究后自查发现；**本条只登记，不改任何规则、规格行或契约字段**）：
+
+**G-94 —— MCP 搜索过滤：规格 §7.3 的参数文本与两条后端的实测行为分歧**
+
+规格 §7.3 的 `ogb_search_skills` 基准 inputSchema 写明 `engine`「逗号分隔，须为 engine_type 成员」、`license`「逗号分隔 SPDX ID」、`tags`「逗号分隔，AND 语义」，并把 `sort` 的 enum 固定为 `relevance|newest|oldest|downloads|name`。2026-12-22 实测，两条后端都不满足其中一部分：
+
+- **local**（用 `docs/catalog.json` 的 867 条实跑 `apps/mcp/local_backend.py` 的 `_matches()`）：`engine` 与 `license` 按整串比对，逗号串永不命中；`tags` 才是逗号切分 + AND。
+- **http**（用最小 FastAPI 应用复现 `apps/api/app/api/v1/search.py` 的端点签名，**未连数据库**）：`engine` 单值精确匹配，逗号串不命中；`tags` 的端点签名是 `list[str]`，`tags=a,b` 到达时是 `["a,b"]`（不切分），SQL 路径用 `overlap`（任一命中即 OR）；`license` 由 `parse_license_values` 切分并 OR，是唯一两条后端语义不同的参数。
+- `GET /search/games` 的签名里没有 `kind` / `platform`，`GET /search/assets` 的签名里没有 `engine`：未知查询参数实测返回 200 并被静默忽略。
+- `sort`：local 只有 `name` 会真正改变顺序（`publishedAt` / `downloadCount` 不在公开投影里，newest / oldest / downloads 等于不排序）；http 侧 games 无 q 时支持 newest / downloads / name 而 `oldest` 退化为最新在前，assets 与 skills 端点完全忽略 sort，games 带 q 时走 Meilisearch 而其 `sortableAttributes` 不含 oldest / downloads / name。
+- 公开目录 867 条里 `engine` / `tags` / `kind` / `platform` / `platforms` / `assetType` / `format` / `category` / `testStatus` **全部为 0 条**；只有 `license_code` / `license_media` / `license_font` 是 867/867。
+
+本轮处置：只改 `apps/mcp/tools/catalog.py` 的 `description` 字符串，如实标注两条后端各自的行为（零契约变更；`machine/contracts/mcp-tools.json` 只导出 7 个工具名，不含描述）。**副作用**：工具描述现在与 §7.3 的描述文本不一致，这正是登记本条的原因。
+
+**未决**：规格文本与实现谁向谁对齐（方向 A：改实现以支持逗号多值与 AND；方向 B：改 §7.3 文本）；`sort` 的 5 个 enum 值在两条后端各自的可支持性；以及「本地后端对无法兑现的 `sort` 显式报错」是否可采纳——它会让 §7.3 固定的 enum 中的合法值返回错误，属行为变更，按本仓库规则须先改规格，故**本轮未实现**。
+
+**G-95 —— 参数未生效的结构化回传（`not_understood` / `did_you_mean` / `hint` 等价物）提案**
+
+G-94 的七处失败模式都是**静默**的：参数被忽略或整串不匹配时，调用方拿到的是一个看起来正常的结果。外部参考（opengame.io/gui，2026-12-22 实测）给出另一种做法：`type=hudz` 返回 `not_understood: ["type \"hudz\""]` + `did_you_mean: {"type \"hudz\"": "hud"}` + 一句可执行的 `hint`（指向 `/v1/types` 或 `list_types`），**同时仍返回未过滤的全量并说明剔除了什么**；未知参数则把全部合法参数名列出。其 README 的原话是「so a typo never reads as everything」。
+
+提案方向：三个搜索工具在参数未生效时回传结构化说明，而不是静默。**需要裁决**：是否新增 §7.2 / §7.3 的回传字段（**契约变更**）；复用现有错误码还是新增（现有 78 个错误码不变）；回传时是否仍返回结果。
+
+**未改**：任何规格行、契约字段、规则实现、枚举类型或枚举值、错误码、端点、MCP 工具名与数量、表数、RV；本轮未实现任何回传；契约计数不变。
+状态：G-94 与 G-95 均为 `PROPOSED / NOT APPLIED`，等所有者口径。
+
+2026-12-22（**登记 G-96 … G-102**，R99 裁决「先修实测发现的崩溃」；依据 WP-01 的端到端实测，
+见 `internal/G94-MEASURED-2026-12-22.md`；**本条只登记，不改任何规则、规格行或契约字段**）：
+
+**G-96 —— `tags` 过滤在四个搜索端点全部 500**
+
+`GET /search/{games,assets,skills,addons}?tags=…` 一律 **500 / 5001**（单值、逗号串、重复参数都一样）。
+真实异常：`AttributeError: Neither 'InstrumentedAttribute' object nor 'Comparator' object associated with
+Game.tags has an attribute 'overlap'`（`apps/api/app/api/v1/search.py:84`）。
+根因：`app/models/entities.py:13` 从 `sqlalchemy` 导入的是**通用** `ARRAY`，其 `Comparator` **没有**
+`overlap`（实测 `hasattr(sqlalchemy.ARRAY.Comparator, 'overlap') is False`，而
+`sqlalchemy.dialects.postgresql.ARRAY.Comparator` 为 `True`）。
+影响：匿名可触发，四个端点全中。
+
+**G-97 —— `engine` 任何非枚举成员都 500（含大写）**
+
+`sqlalchemy.exc.StatementError: (builtins.LookupError) 'GODOT' is not among the defined enum values.
+Enum name: engine_type`。`engine` 列是 `pg_enum(EngineType)`，SQLAlchemy 在 Python 侧校验，异常未捕获。
+`games` / `skills` / `addons` 三个端点都会；只有精确小写枚举成员返回 200。
+§7.3 写「逗号分隔」，而逗号串必然触发它。
+
+**G-98 —— `GET /search/all` 无 q 也 500**
+
+`search.py:85` 的 `order` 字典是**立即求值**的，`model.download_count` 对 `Skill` / `Addon` 不存在，
+因此 `/search/all`（对 games/assets/skills 循环调用 `_search`）**必然 500**，与 `sort` 取值无关。
+注：`_card` 对同一问题用了 `getattr(item, "download_count", None)` 兜底并写了注释，`order` 里没有。
+
+**G-99 —— Meilisearch 索引从未创建，且两份索引配置互相矛盾、且都不符合 §2.16**
+
+- 实测：`games` 任何非空 `q` → **503 / 5021**，`details={"reason":"unavailable","http":404}`；
+  直接查 Meilisearch 得 `indexes: []`、`total: 0`。
+- `scripts/init_meili.py` **存在**（stdlib 写的初始化脚本），但这套 dev 栈从未运行过它；
+  `app/services/search_index.ensure_indexes()` **全仓无调用点**（`docs/审计报告_2026-11-28_复核.md` 的 P1-7 已预警）。
+- **两份配置互相矛盾**：`init_meili.py` 的 `sortableAttributes` 是 `createdAt / downloads / name`
+  （这三个字段在 `public_doc()` 写出的文档里**都不存在**），`filterableAttributes` 用 `licenseSpdx` 且
+  **缺 `licenseCode`**——而 `search()` 正是按 `licenseCode` 过滤；`ensure_indexes()` 用的是另一套。
+- **两者都不符合 §2.16**：规格要求四个索引（含 `addons`），而两处都只有三个；
+  §2.16 的可过滤字段含 `licenseMedia` / `licenseFont` / `dataFreedom` / `kind` / `platforms` / `addonKind`，
+  两处都缺；`ensure_indexes()` 还多出规格已废弃的 `licenseSpdx`。
+- 因此「跑一下初始化脚本」**不是**本条的修复：按现状跑 `init_meili.py` 会建出 `search()` 用不了的索引。
+
+**G-100 —— `games` 的 `cursor` 被接受但从未使用**
+
+`?cursor=notbase64` → **200**（不校验也不生效）。`search_games` 声明了 `cursor` 形参，
+但调用 `_search(...)` 时没有传；`search_assets` / `search_skills` 则各自调用 `_cursor_page(cursor)`。
+即 games 的游标分页**静默退化为第 1 页**。
+
+**G-101 —— `sort` / `q` 入参缺校验，部署签名与 §3.2 示例不一致**
+
+§3.2 的示例签名写 `sort: Annotated[str, Query(pattern="^(relevance|newest|oldest|downloads|name)$")]`
+与 `q` 1–200 字符；部署签名里 `sort` 是裸 `string`（无 enum 无 pattern，`?sort=bogus` → **200**），
+`q` 无 `maxLength`（201 字符未被 422 拒绝）。§3.2 参数表同样写明 `q` 1–200 与 `sort` 五值。
+
+**G-102 —— Meilisearch 路径的 `sort` 映射对 `oldest` / `downloads` / `name` 都不正确**
+
+`search_index.search()` 的映射是
+`body["sort"] = [f"{'publishedAt' if sort == 'newest' else sort}:desc"]`：
+`oldest` → `oldest:desc`（字段不存在，且方向应为 asc）、`downloads` → `downloads:desc`
+（§2.16 的排序字段是 `downloadCount`）、`name` → `name:desc`（§2.16 的可排序字段里没有 `name`，
+且方向应为 asc）。只有 `newest` 映射正确。**与 G-99 独立**：即使索引按 §2.16 建好，这三个值仍会失败。
+
+**未改**：任何规格行、契约字段、规则实现、枚举类型或枚举值、错误码、端点、MCP 工具名与数量、表数、RV；
+本轮未实现任何修复；契约计数不变。
+状态：G-96 … G-102 均为 `PROPOSED / NOT APPLIED`，修复批次待批准。
+
+2026-12-22（**G-94 关闭 + 登记 G-103**，所有者裁决 R102 选方向 A「改实现向 §7.3 / §3.2」；
+**本条只追加，不改写任何既有行**）：
+
+**G-94 转为 `DONE`**（按本登记册 §0 状态图例）。规格文本未改——§7.3 / §3.2 本来就写明
+`engine` 逗号分隔、`license` 逗号分隔 OR、`tags` 逗号分隔 AND 语义，是实现没有兑现。
+
+本批按方向 A 改实现：
+
+- `engine`：逗号多值逐值按 `engine_type` 校验（任一非法 → `2004 INVALID_ENUM_VALUE`），
+  SQL 用 `IN`（命中任一），Meilisearch 用 `engine IN [...]`；三个声明了该参数的端点一致。
+- `license`：两条后端都切分，OR；HTTP 侧仍按 §16.2 校验每个值（非法 → `2003`）。
+- `tags`：HTTP 侧把 `tags=a,b` 再切一次并用 `@>`（**全部命中**，此前是 `&&` 任一命中）；
+  本地后端本来就是 AND。
+- Meilisearch 过滤值统一加引号并转义（此前 `tags = {t}` 未加引号，含空格或逗号的值会直接 400）。
+- MCP 工具描述同步改写：`d9afd6c` 写的「只接受单值 / 逗号串不命中」在方向 A 之后已不成立。
+
+**未改**：任何规格行、契约字段、枚举类型或枚举值、错误码、端点、MCP 工具名与数量、表数、RV；
+契约计数不变。
+
+**两项残余，不折叠进本条**：
+
+1. **engine 的多值组合语义是规格空白**。§3.2 只写「逗号分隔多值，须为 `engine_type` 成员」，
+   **没有写 AND 还是 OR**；本批按 `IN`（OR）实现。这是对规格空白的填补，是否补一条带日期勘误由所有者决定。
+2. **`kind` / `platform` 仍未实现**，另登记为 G-103。
+
+**G-103 —— §7.3 与 §3.2 对 games 的 `kind` / `platform` 不一致**
+
+§7.3 的注记写 `ogb_search_games` 的差异字段是 `kind`、`platform`、`license`；
+§3.2 的 games 端点参数表只列 `q` / `engine` / `license` / `osi_only` / `tags` / `sort` /
+`cursor` / `page` / `perPage`，**没有** `kind` 与 `platform`；部署签名同样没有。
+现状：MCP 工具声明了这两个参数，本地后端实现了它们（公开目录无该字段 → 空结果），
+HTTP 端点把它们当作未知查询参数静默忽略。
+
+方向 A 没有动它们：给 HTTP 端点加这两个参数会**超出 §3.2 自己的表**，改 §7.3 的注记则是规格变更。
+两条路都需要所有者裁决。
+
+**未改**：任何规格行、契约字段、规则实现、枚举类型或枚举值、错误码、端点、MCP 工具或 RV；契约计数不变。
+状态：G-94 `DONE`；G-103 为 `PROPOSED / NOT APPLIED`。
+
+
+2026-12-22（**G-103 表述更正**，紧接 G-94 关闭那条；按红线不改写，本条为追加更正）：
+上一条把分歧写成「§3.2 的 games 端点参数表只列 q / engine / license / osi_only / tags / sort / cursor /
+page / perPage，没有 kind 与 platform」。**实测更正**：参数表在 **§3.3**（不是 §3.2），而且 §3.3
+**列了 `platform`（仅 games）**，只有 `kind` 没有列。分歧的准确形状因此是两条：
+
+- `platform`：§3.3 写明「仅 games」，但 `GET /search/games` 的签名与部署签名都没有它 → **实现缺口**
+  （方向 A「改实现向规格」的口径下应补实现）。
+- `kind`：§7.3 的注记把 `kind` 列为 games 的差异字段，而 §3.3 的参数表没有它 → **规格内部不一致**。
+
+两条都需要所有者裁决，不再合并为同一条结论。
+
+**未改**：任何规格行、契约字段、规则实现、枚举类型或枚举值、错误码、端点、MCP 工具或 RV；契约计数不变。
+
+
+2026-12-22（**G-103 规格侧裁决与落地**，R112；本条只追加，不改写任何既有行）：
+
+所有者裁决：**规格侧两条都补齐**（不补端点实现）。落地内容：
+
+- §3.3 参数表新增 `kind` 一行（仅 games），并把 `platform` 一行改为「仅 games；**【预留】端点未实现**」，
+  两行都指向本节新增的 2026-12-22 注记。
+- §3.3 新增 2026-12-22 状态注记：两个参数在 `GET /api/v1/search/games` 上**均未实现**，端点签名与部署签名
+  都不接受；请求携带时进入 `meta.notUnderstood`（`reason = unknown_parameter`），**不参与过滤**；
+  §7.3 的 `ogb_search_games` 声明这两个字段，其本地后端已实现（本地目录无该字段时产出 `field_not_in_catalog`）。
+- §7.3 在既有「注意」块之后追加 2026-12-22 状态注记（不改写该块，也不改任何冻结块）。
+
+**已核实**（本批实读代码，未实跑任何端点）：`apps/api/app/api/v1/search.py` 的 `_DECLARED_PARAMS["games"]` 为
+`q / engine / license / osi_only / tags / sort / cursor / page / perPage`，**不含** `kind` 与 `platform`；
+`apps/mcp/local_backend.py` 的 `_matches` 直接映射 `kind` / `platform`，`_missing_field_notes` 对两者产出
+`field_not_in_catalog`。
+
+**未关闭**：端点实现缺口仍在——`kind` / `platform` 在 HTTP 端点上没有实现，本条**不**把 G-103 记为 `DONE`；
+G-103 保持 `PROPOSED / NOT APPLIED`（实现侧），规格内部不一致这一半已消除。
+
+**未改**：任何契约字段、规则实现、枚举类型或枚举值、错误码、端点、MCP 工具名与数量、表数、RV；不做迁移；
+契约计数不变（41 表 / 67 端点 / 78 错误码 / 26 枚举类型 / 7 MCP 工具 / 166 RV）。
+
+**本批新增观察（未登记为缺口，待裁决）**：§3.3 的参数表**没有 `cursor` 一行**，但五个搜索端点的
+`_DECLARED_PARAMS` 都接受 `cursor`（F-4 修复后 games 也实际使用它）。这是与 G-103 同类的
+「端点接受而 §3.3 参数表未列」分歧；本批**未**改写 §3.3 的 `cursor` 状况，是否登记为新缺口由所有者决定。
+
+
+2026-12-22（**WP-10 落地：第 8 个 MCP 工具 `ogb_list_types`，规格书升版 v6.47**；本条只追加，不改写任何既有行）：
+
+所有者裁决（R113/R114）：**升版到 v6.47**；**计数仅来自本地后端**的公开目录投影，**不新增 HTTP 端点**；
+工具名 `ogb_list_types`，可零参调用。落地内容：
+
+- 规格：新增 `OpenGameBase技术规格书_v6.47_公开版.md`（§7.1 第 8 行、§7.3 的 inputSchema / outputSchema 与六条契约 MUST、
+  RV-7.1 计数 7 → 8）；v6.46 加历史版本注记，正文未改写；`scripts/build_agent_layer.py` 的 `SPEC_VERSION` 升为 `6.47`。
+- 实现：`apps/mcp/local_backend.py` 的 `list_types()` 与 `apps/mcp/tools/catalog.py` 的工具注册；
+  不调用 `api`、不写使用审计账本与本地 receipts。
+- 计数断言 7→8：`tools/check_alignment.py`、`scripts/check_agent_layer.py`、`scripts/build_agent_layer.py`、
+  `scripts/benchmark_local_mcp*.py`、`scripts/verify_agent_infrastructure.py`、`scripts/smoke_mcp_stdio.py`、
+  `tests/unit/test_benchmark_local_mcp.py`、`tests/unit/test_mcp_local_and_config.py`。
+- 守卫更新：`tests/unit/test_not_understood.py` 不再禁止 hint 出现 `ogb_list_types`（该工具已存在），
+  `/v1/types` 端点仍不存在，继续禁止。
+
+**实测**（本批实跑）：本地公开目录 867 条；`license` 字段 867/867 携带，28 个 §16.2 合法取值，
+`unlistedValues` 命中 `not-applicable`（2 条）；其余八个过滤字段 `inCatalog = false`。
+
+**未改**：任何表、列、枚举类型、枚举值、错误码、端点、权限项或 RV；端点仍为 67；RV 总数仍为 166。
+契约计数 41 表 / 67 端点 / 78 错误码 / 26 枚举类型 / **8 MCP 工具** / 166 RV。
+
+**残余**：站点社交卡的光栅 PNG 仍显示 v6.46（本批只改了矢量 SVG）；§3.3 参数表缺 `cursor` 一行的观察仍未裁决。
+
+
+2026-12-22（**S5 自托管固化**，本条只追加，不改写任何既有行）：
+
+本条记录一处**规格与实现的分歧及其处置**：
+
+- 现行规格 v6.47 的两处 compose 片段（CI services 片段与部署片段）仍写 `image: minio/minio:latest`；
+  按项目 2026-12-17 自托管实跑记录，该镜像已从 Docker Hub 下架、上游归档，`docker pull` 返回 pull access denied。
+- 参考实现 `deploy/docker-compose.yml` 已改用 `pgsty/silo:latest`（同一 S3 API 与同一 `/minio/health/live` 探针）。
+- 处置：**不改写规格片段**（历史文本），在两处各追加一条 2026-12-22 带日期注记说明替代关系；
+  `docs/ENGINEERING_STATUS.md` 追加同日运维注记。
+- `ogbctl selfhost up` 成功后自动执行 `alembic upgrade head`（幂等），`_doctor` 以 UTF-8 解码 docker 输出；
+  两者此前已在实现中，本批补上回归测试 `tests/unit/test_selfhost_cli.py`（5 项）。
+
+**未改**：任何契约字段、表、列、枚举类型或枚举值、错误码、端点、MCP 工具、权限项或 RV；契约计数不变。
